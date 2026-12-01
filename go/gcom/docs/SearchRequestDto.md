@@ -10,6 +10,8 @@ Name | Type | Description | Notes
 **PageNum** | Pointer to **int32** |  | [optional] 
 **Bindings** | Pointer to **map[string]string** |  | [optional] 
 **FilterCriteria** | Pointer to [**[]EntityMatcherDto**](EntityMatcherDto.md) |  | [optional] 
+**ResultFilterCriteria** | Pointer to [**[]EntityMatcherDto**](EntityMatcherDto.md) |  | [optional] 
+**IncludeTraffic** | Pointer to **bool** | Whether to enrich graph edges with measured traffic (&#x60;trafficPresent&#x60;, &#x60;callsPerMinute&#x60;). Optional; omitted or null means true. &#x60;false&#x60; skips the traffic query while the &#x60;asserts.searchOptionalTraffic&#x60; flag is enabled for the stack; edge traffic fields then keep their unmeasured defaults. Entities, insights and edges are unaffected. | [optional] [default to false]
 
 ## Methods
 
@@ -179,6 +181,56 @@ SetFilterCriteria sets FilterCriteria field to given value.
 `func (o *SearchRequestDto) HasFilterCriteria() bool`
 
 HasFilterCriteria returns a boolean if a field has been set.
+
+### GetResultFilterCriteria
+
+`func (o *SearchRequestDto) GetResultFilterCriteria() []EntityMatcherDto`
+
+GetResultFilterCriteria returns the ResultFilterCriteria field if non-nil, zero value otherwise.
+
+### GetResultFilterCriteriaOk
+
+`func (o *SearchRequestDto) GetResultFilterCriteriaOk() (*[]EntityMatcherDto, bool)`
+
+GetResultFilterCriteriaOk returns a tuple with the ResultFilterCriteria field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetResultFilterCriteria
+
+`func (o *SearchRequestDto) SetResultFilterCriteria(v []EntityMatcherDto)`
+
+SetResultFilterCriteria sets ResultFilterCriteria field to given value.
+
+### HasResultFilterCriteria
+
+`func (o *SearchRequestDto) HasResultFilterCriteria() bool`
+
+HasResultFilterCriteria returns a boolean if a field has been set.
+
+### GetIncludeTraffic
+
+`func (o *SearchRequestDto) GetIncludeTraffic() bool`
+
+GetIncludeTraffic returns the IncludeTraffic field if non-nil, zero value otherwise.
+
+### GetIncludeTrafficOk
+
+`func (o *SearchRequestDto) GetIncludeTrafficOk() (*bool, bool)`
+
+GetIncludeTrafficOk returns a tuple with the IncludeTraffic field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIncludeTraffic
+
+`func (o *SearchRequestDto) SetIncludeTraffic(v bool)`
+
+SetIncludeTraffic sets IncludeTraffic field to given value.
+
+### HasIncludeTraffic
+
+`func (o *SearchRequestDto) HasIncludeTraffic() bool`
+
+HasIncludeTraffic returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

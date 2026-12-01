@@ -36,6 +36,7 @@ export * from './LogDrilldownConfigControllerApi.js';
 export * from './MetricDrilldownConfigControllerApi.js';
 export * from './MimirRelabelRulesConfigControllerApi.js';
 export * from './ModelMappingControllerApi.js';
+export * from './ModelRulePreviewControllerApi.js';
 export * from './ModelRulesConfigurationApi.js';
 export * from './MonitoringStatusControllerApi.js';
 export * from './PinnedFiltersConfigControllerApi.js';

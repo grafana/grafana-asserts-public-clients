@@ -3,7 +3,7 @@ Asserts, Inc
 
 Asserts Public API
 
-API version: 2026.11.17-134232
+API version: 2.187.1
 Contact: support@asserts.ai
 */
 
@@ -41,7 +41,7 @@ var (
 	queryDescape    = strings.NewReplacer("%5B", "[", "%5D", "]")
 )
 
-// APIClient manages communication with the Asserts, Inc API v2026.11.17-134232
+// APIClient manages communication with the Asserts, Inc API v2.187.1
 // In most cases there should be only one, shared, APIClient.
 type APIClient struct {
 	cfg    *Configuration
@@ -120,6 +120,8 @@ type APIClient struct {
 	MimirRelabelRulesConfigControllerAPI *MimirRelabelRulesConfigControllerAPIService
 
 	ModelMappingControllerAPI *ModelMappingControllerAPIService
+
+	ModelRulePreviewControllerAPI *ModelRulePreviewControllerAPIService
 
 	ModelRulesConfigurationAPI *ModelRulesConfigurationAPIService
 
@@ -216,6 +218,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.MetricDrilldownConfigControllerAPI = (*MetricDrilldownConfigControllerAPIService)(&c.common)
 	c.MimirRelabelRulesConfigControllerAPI = (*MimirRelabelRulesConfigControllerAPIService)(&c.common)
 	c.ModelMappingControllerAPI = (*ModelMappingControllerAPIService)(&c.common)
+	c.ModelRulePreviewControllerAPI = (*ModelRulePreviewControllerAPIService)(&c.common)
 	c.ModelRulesConfigurationAPI = (*ModelRulesConfigurationAPIService)(&c.common)
 	c.MonitoringStatusControllerAPI = (*MonitoringStatusControllerAPIService)(&c.common)
 	c.PinnedFiltersConfigControllerAPI = (*PinnedFiltersConfigControllerAPIService)(&c.common)

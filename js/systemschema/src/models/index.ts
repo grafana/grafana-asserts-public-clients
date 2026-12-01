@@ -176,6 +176,12 @@ export interface ApiValidationError {
     rejectedValue?: any | null;
     /**
      * 
+     * @type {string}
+     * @memberof ApiValidationError
+     */
+    code?: string;
+    /**
+     * 
      * @type {ApiValidationErrorType}
      * @memberof ApiValidationError
      */

@@ -39,6 +39,7 @@ api_log_drilldown_config_controller.go
 api_metric_drilldown_config_controller.go
 api_mimir_relabel_rules_config_controller.go
 api_model_mapping_controller.go
+api_model_rule_preview_controller.go
 api_model_rules_configuration.go
 api_monitoring_status_controller.go
 api_pinned_filters_config_controller.go
@@ -137,7 +138,9 @@ docs/DatasetsSanityChecksDto.md
 docs/DefaultHttpStatusCode.md
 docs/DefinedByDto.md
 docs/DefinedByMetricsDto.md
+docs/DefinedByMetricsDtoSource.md
 docs/DefinedByPropertyMatchDto.md
+docs/DefinedByPropertyMatchDtoSource.md
 docs/DisabledAlertConfigDto.md
 docs/DisabledAlertConfigsDto.md
 docs/DisabledRulesDto.md
@@ -168,12 +171,14 @@ docs/EntityKpiControllerAPI.md
 docs/EntityKpiScopeDto.md
 docs/EntityMatcherDto.md
 docs/EntityMonitoringStatusDto.md
+docs/EntityPreviewDto.md
 docs/EntityPropertyDto.md
 docs/EntityPropertyValuesDto.md
 docs/EntityPropertyValuesRequestDto.md
 docs/EntityReadResponseDto.md
 docs/EntityRefDto.md
 docs/EntityRuleDto.md
+docs/EntitySampleDto.md
 docs/EntityScopeControllerAPI.md
 docs/EntityScopesRequestDto.md
 docs/EntityScopesResponseDto.md
@@ -279,6 +284,9 @@ docs/ModelMappingRequestRateDto.md
 docs/ModelMappingSignalDto.md
 docs/ModelMappingSignalFilterDto.md
 docs/ModelRuleNamesDto.md
+docs/ModelRulePreviewControllerAPI.md
+docs/ModelRulePreviewRequestDto.md
+docs/ModelRulePreviewResponseDto.md
 docs/ModelRulesConfigurationAPI.md
 docs/ModelRulesDto.md
 docs/ModelRulesSearchMatchDto.md
@@ -467,7 +475,9 @@ model_datasets_sanity_checks_dto.go
 model_default_http_status_code.go
 model_defined_by_dto.go
 model_defined_by_metrics_dto.go
+model_defined_by_metrics_dto_source.go
 model_defined_by_property_match_dto.go
+model_defined_by_property_match_dto_source.go
 model_disabled_alert_config_dto.go
 model_disabled_alert_configs_dto.go
 model_disabled_rules_dto.go
@@ -493,12 +503,14 @@ model_entity_key_dto.go
 model_entity_kpi_scope_dto.go
 model_entity_matcher_dto.go
 model_entity_monitoring_status_dto.go
+model_entity_preview_dto.go
 model_entity_property_dto.go
 model_entity_property_values_dto.go
 model_entity_property_values_request_dto.go
 model_entity_read_response_dto.go
 model_entity_ref_dto.go
 model_entity_rule_dto.go
+model_entity_sample_dto.go
 model_entity_scopes_request_dto.go
 model_entity_scopes_response_dto.go
 model_entity_scopes_v2_response_dto.go
@@ -587,6 +599,8 @@ model_model_mapping_request_rate_dto.go
 model_model_mapping_signal_dto.go
 model_model_mapping_signal_filter_dto.go
 model_model_rule_names_dto.go
+model_model_rule_preview_request_dto.go
+model_model_rule_preview_response_dto.go
 model_model_rules_dto.go
 model_model_rules_search_match_dto.go
 model_model_rules_search_result_dto.go
@@ -727,6 +741,7 @@ test/api_log_drilldown_config_controller_test.go
 test/api_metric_drilldown_config_controller_test.go
 test/api_mimir_relabel_rules_config_controller_test.go
 test/api_model_mapping_controller_test.go
+test/api_model_rule_preview_controller_test.go
 test/api_model_rules_configuration_test.go
 test/api_monitoring_status_controller_test.go
 test/api_pinned_filters_config_controller_test.go

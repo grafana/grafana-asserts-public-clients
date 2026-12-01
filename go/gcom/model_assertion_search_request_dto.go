@@ -3,7 +3,7 @@ Asserts, Inc
 
 Asserts Public API
 
-API version: 2026.11.17-134232
+API version: 2.187.1
 Contact: support@asserts.ai
 */
 
@@ -20,18 +20,21 @@ var _ MappedNullable = &AssertionSearchRequestDto{}
 
 // AssertionSearchRequestDto struct for AssertionSearchRequestDto
 type AssertionSearchRequestDto struct {
-	DefinitionId                                  *int32             `json:"definitionId,omitempty"`
-	TimeCriteria                                  *TimeCriteriaDto   `json:"timeCriteria,omitempty"`
-	ScopeCriteria                                 *ScopeCriteriaDto  `json:"scopeCriteria,omitempty"`
-	PageNum                                       *int32             `json:"pageNum,omitempty"`
-	Bindings                                      map[string]string  `json:"bindings,omitempty"`
-	FilterCriteria                                []EntityMatcherDto `json:"filterCriteria,omitempty"`
-	HideAssertionsOlderThanNHours                 *int32             `json:"hideAssertionsOlderThanNHours,omitempty"`
-	AlertCategories                               []string           `json:"alertCategories,omitempty"`
-	SeverityFilter                                []string           `json:"severityFilter,omitempty"`
-	Query                                         *string            `json:"query,omitempty"`
-	CurrentWBEntityCount                          *int32             `json:"currentWBEntityCount,omitempty"`
-	HideAssertionsPresentMoreThanPercentageOfTime *int32             `json:"hideAssertionsPresentMoreThanPercentageOfTime,omitempty"`
+	DefinitionId         *int32             `json:"definitionId,omitempty"`
+	TimeCriteria         *TimeCriteriaDto   `json:"timeCriteria,omitempty"`
+	ScopeCriteria        *ScopeCriteriaDto  `json:"scopeCriteria,omitempty"`
+	PageNum              *int32             `json:"pageNum,omitempty"`
+	Bindings             map[string]string  `json:"bindings,omitempty"`
+	FilterCriteria       []EntityMatcherDto `json:"filterCriteria,omitempty"`
+	ResultFilterCriteria []EntityMatcherDto `json:"resultFilterCriteria,omitempty"`
+	// Whether to enrich graph edges with measured traffic (`trafficPresent`, `callsPerMinute`). Optional; omitted or null means true. `false` skips the traffic query while the `asserts.searchOptionalTraffic` flag is enabled for the stack; edge traffic fields then keep their unmeasured defaults. Entities, insights and edges are unaffected.
+	IncludeTraffic                                *bool    `json:"includeTraffic,omitempty"`
+	HideAssertionsOlderThanNHours                 *int32   `json:"hideAssertionsOlderThanNHours,omitempty"`
+	AlertCategories                               []string `json:"alertCategories,omitempty"`
+	SeverityFilter                                []string `json:"severityFilter,omitempty"`
+	Query                                         *string  `json:"query,omitempty"`
+	CurrentWBEntityCount                          *int32   `json:"currentWBEntityCount,omitempty"`
+	HideAssertionsPresentMoreThanPercentageOfTime *int32   `json:"hideAssertionsPresentMoreThanPercentageOfTime,omitempty"`
 	AdditionalProperties                          map[string]interface{}
 }
 
@@ -43,6 +46,8 @@ type _AssertionSearchRequestDto AssertionSearchRequestDto
 // will change when the set of required properties is changed
 func NewAssertionSearchRequestDto() *AssertionSearchRequestDto {
 	this := AssertionSearchRequestDto{}
+	var includeTraffic bool = false
+	this.IncludeTraffic = &includeTraffic
 	return &this
 }
 
@@ -51,6 +56,8 @@ func NewAssertionSearchRequestDto() *AssertionSearchRequestDto {
 // but it doesn't guarantee that properties required by API are set
 func NewAssertionSearchRequestDtoWithDefaults() *AssertionSearchRequestDto {
 	this := AssertionSearchRequestDto{}
+	var includeTraffic bool = false
+	this.IncludeTraffic = &includeTraffic
 	return &this
 }
 
@@ -244,6 +251,70 @@ func (o *AssertionSearchRequestDto) HasFilterCriteria() bool {
 // SetFilterCriteria gets a reference to the given []EntityMatcherDto and assigns it to the FilterCriteria field.
 func (o *AssertionSearchRequestDto) SetFilterCriteria(v []EntityMatcherDto) {
 	o.FilterCriteria = v
+}
+
+// GetResultFilterCriteria returns the ResultFilterCriteria field value if set, zero value otherwise.
+func (o *AssertionSearchRequestDto) GetResultFilterCriteria() []EntityMatcherDto {
+	if o == nil || IsNil(o.ResultFilterCriteria) {
+		var ret []EntityMatcherDto
+		return ret
+	}
+	return o.ResultFilterCriteria
+}
+
+// GetResultFilterCriteriaOk returns a tuple with the ResultFilterCriteria field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AssertionSearchRequestDto) GetResultFilterCriteriaOk() ([]EntityMatcherDto, bool) {
+	if o == nil || IsNil(o.ResultFilterCriteria) {
+		return nil, false
+	}
+	return o.ResultFilterCriteria, true
+}
+
+// HasResultFilterCriteria returns a boolean if a field has been set.
+func (o *AssertionSearchRequestDto) HasResultFilterCriteria() bool {
+	if o != nil && !IsNil(o.ResultFilterCriteria) {
+		return true
+	}
+
+	return false
+}
+
+// SetResultFilterCriteria gets a reference to the given []EntityMatcherDto and assigns it to the ResultFilterCriteria field.
+func (o *AssertionSearchRequestDto) SetResultFilterCriteria(v []EntityMatcherDto) {
+	o.ResultFilterCriteria = v
+}
+
+// GetIncludeTraffic returns the IncludeTraffic field value if set, zero value otherwise.
+func (o *AssertionSearchRequestDto) GetIncludeTraffic() bool {
+	if o == nil || IsNil(o.IncludeTraffic) {
+		var ret bool
+		return ret
+	}
+	return *o.IncludeTraffic
+}
+
+// GetIncludeTrafficOk returns a tuple with the IncludeTraffic field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AssertionSearchRequestDto) GetIncludeTrafficOk() (*bool, bool) {
+	if o == nil || IsNil(o.IncludeTraffic) {
+		return nil, false
+	}
+	return o.IncludeTraffic, true
+}
+
+// HasIncludeTraffic returns a boolean if a field has been set.
+func (o *AssertionSearchRequestDto) HasIncludeTraffic() bool {
+	if o != nil && !IsNil(o.IncludeTraffic) {
+		return true
+	}
+
+	return false
+}
+
+// SetIncludeTraffic gets a reference to the given bool and assigns it to the IncludeTraffic field.
+func (o *AssertionSearchRequestDto) SetIncludeTraffic(v bool) {
+	o.IncludeTraffic = &v
 }
 
 // GetHideAssertionsOlderThanNHours returns the HideAssertionsOlderThanNHours field value if set, zero value otherwise.
@@ -466,6 +537,12 @@ func (o AssertionSearchRequestDto) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.FilterCriteria) {
 		toSerialize["filterCriteria"] = o.FilterCriteria
 	}
+	if !IsNil(o.ResultFilterCriteria) {
+		toSerialize["resultFilterCriteria"] = o.ResultFilterCriteria
+	}
+	if !IsNil(o.IncludeTraffic) {
+		toSerialize["includeTraffic"] = o.IncludeTraffic
+	}
 	if !IsNil(o.HideAssertionsOlderThanNHours) {
 		toSerialize["hideAssertionsOlderThanNHours"] = o.HideAssertionsOlderThanNHours
 	}
@@ -512,6 +589,8 @@ func (o *AssertionSearchRequestDto) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "pageNum")
 		delete(additionalProperties, "bindings")
 		delete(additionalProperties, "filterCriteria")
+		delete(additionalProperties, "resultFilterCriteria")
+		delete(additionalProperties, "includeTraffic")
 		delete(additionalProperties, "hideAssertionsOlderThanNHours")
 		delete(additionalProperties, "alertCategories")
 		delete(additionalProperties, "severityFilter")
