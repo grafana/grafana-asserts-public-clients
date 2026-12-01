@@ -320,6 +320,12 @@ export interface ApiValidationError {
     rejectedValue?: any | null;
     /**
      * 
+     * @type {string}
+     * @memberof ApiValidationError
+     */
+    code?: string;
+    /**
+     * 
      * @type {ApiValidationErrorType}
      * @memberof ApiValidationError
      */
@@ -672,6 +678,18 @@ export interface AssertionSearchRequestDto {
      * @memberof AssertionSearchRequestDto
      */
     filterCriteria?: Array<EntityMatcherDto>;
+    /**
+     * 
+     * @type {Array<EntityMatcherDto>}
+     * @memberof AssertionSearchRequestDto
+     */
+    resultFilterCriteria?: Array<EntityMatcherDto>;
+    /**
+     * Whether to enrich graph edges with measured traffic (`trafficPresent`, `callsPerMinute`). Optional; omitted or null means true. `false` skips the traffic query while the `asserts.searchOptionalTraffic` flag is enabled for the stack; edge traffic fields then keep their unmeasured defaults. Entities, insights and edges are unaffected.
+     * @type {boolean}
+     * @memberof AssertionSearchRequestDto
+     */
+    includeTraffic?: boolean;
     /**
      * 
      * @type {number}
@@ -1713,7 +1731,23 @@ export interface DefinedByMetricsDto extends DefinedByDto {
      * @memberof DefinedByMetricsDto
      */
     endEntityMatchers?: { [key: string]: string; };
+    /**
+     * 
+     * @type {DefinedByMetricsDtoSource}
+     * @memberof DefinedByMetricsDto
+     */
+    source: DefinedByMetricsDtoSource;
 }
+
+/**
+ * 
+ * @export
+ */
+export const DefinedByMetricsDtoSource = {
+    Metrics: 'METRICS'
+} as const;
+export type DefinedByMetricsDtoSource = typeof DefinedByMetricsDtoSource[keyof typeof DefinedByMetricsDtoSource];
+
 /**
  * Property-match based relation definition
  * @export
@@ -1732,7 +1766,23 @@ export interface DefinedByPropertyMatchDto extends DefinedByDto {
      * @memberof DefinedByPropertyMatchDto
      */
     endEntityProperties?: Array<string>;
+    /**
+     * 
+     * @type {DefinedByPropertyMatchDtoSource}
+     * @memberof DefinedByPropertyMatchDto
+     */
+    source: DefinedByPropertyMatchDtoSource;
 }
+
+/**
+ * 
+ * @export
+ */
+export const DefinedByPropertyMatchDtoSource = {
+    PropertyMatch: 'PROPERTY_MATCH'
+} as const;
+export type DefinedByPropertyMatchDtoSource = typeof DefinedByPropertyMatchDtoSource[keyof typeof DefinedByPropertyMatchDtoSource];
+
 /**
  * 
  * @export
@@ -2492,6 +2542,61 @@ export interface EntityMonitoringStatusDto {
 /**
  * 
  * @export
+ * @interface EntityPreviewDto
+ */
+export interface EntityPreviewDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof EntityPreviewDto
+     */
+    domain?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof EntityPreviewDto
+     */
+    type?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof EntityPreviewDto
+     */
+    status?: string;
+    /**
+     * 
+     * @type {number}
+     * @memberof EntityPreviewDto
+     */
+    matched?: number;
+    /**
+     * 
+     * @type {number}
+     * @memberof EntityPreviewDto
+     */
+    wouldCreate?: number;
+    /**
+     * 
+     * @type {number}
+     * @memberof EntityPreviewDto
+     */
+    alreadyActive?: number;
+    /**
+     * 
+     * @type {number}
+     * @memberof EntityPreviewDto
+     */
+    wouldRevive?: number;
+    /**
+     * 
+     * @type {Array<EntitySampleDto>}
+     * @memberof EntityPreviewDto
+     */
+    samples?: Array<EntitySampleDto>;
+}
+/**
+ * 
+ * @export
  * @interface EntityPropertyDto
  */
 export interface EntityPropertyDto {
@@ -2758,6 +2863,31 @@ export interface EntityRuleDto {
      * @memberof EntityRuleDto
      */
     disabled?: boolean;
+}
+/**
+ * 
+ * @export
+ * @interface EntitySampleDto
+ */
+export interface EntitySampleDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof EntitySampleDto
+     */
+    name?: string;
+    /**
+     * 
+     * @type {{ [key: string]: any; }}
+     * @memberof EntitySampleDto
+     */
+    scope?: { [key: string]: any; };
+    /**
+     * 
+     * @type {string}
+     * @memberof EntitySampleDto
+     */
+    action?: string;
 }
 /**
  * 
@@ -4688,6 +4818,18 @@ export interface LlmRcaSummarySearchReqDto {
     filterCriteria?: Array<EntityMatcherDto>;
     /**
      * 
+     * @type {Array<EntityMatcherDto>}
+     * @memberof LlmRcaSummarySearchReqDto
+     */
+    resultFilterCriteria?: Array<EntityMatcherDto>;
+    /**
+     * Whether to enrich graph edges with measured traffic (`trafficPresent`, `callsPerMinute`). Optional; omitted or null means true. `false` skips the traffic query while the `asserts.searchOptionalTraffic` flag is enabled for the stack; edge traffic fields then keep their unmeasured defaults. Entities, insights and edges are unaffected.
+     * @type {boolean}
+     * @memberof LlmRcaSummarySearchReqDto
+     */
+    includeTraffic?: boolean;
+    /**
+     * 
      * @type {number}
      * @memberof LlmRcaSummarySearchReqDto
      */
@@ -5702,6 +5844,62 @@ export interface ModelRuleNamesDto {
     ruleNames?: Array<string>;
 }
 /**
+ * 
+ * @export
+ * @interface ModelRulePreviewRequestDto
+ */
+export interface ModelRulePreviewRequestDto {
+    /**
+     * 
+     * @type {ModelRulesDto}
+     * @memberof ModelRulePreviewRequestDto
+     */
+    rules?: ModelRulesDto;
+    /**
+     * 
+     * @type {number}
+     * @memberof ModelRulePreviewRequestDto
+     */
+    sampleSize?: number;
+}
+/**
+ * 
+ * @export
+ * @interface ModelRulePreviewResponseDto
+ */
+export interface ModelRulePreviewResponseDto {
+    /**
+     * 
+     * @type {number}
+     * @memberof ModelRulePreviewResponseDto
+     */
+    evaluatedAt?: number;
+    /**
+     * 
+     * @type {string}
+     * @memberof ModelRulePreviewResponseDto
+     */
+    status?: string;
+    /**
+     * 
+     * @type {number}
+     * @memberof ModelRulePreviewResponseDto
+     */
+    queriesExecuted?: number;
+    /**
+     * 
+     * @type {Array<EntityPreviewDto>}
+     * @memberof ModelRulePreviewResponseDto
+     */
+    entities?: Array<EntityPreviewDto>;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof ModelRulePreviewResponseDto
+     */
+    warnings?: Array<string>;
+}
+/**
  * Model rules configuration defining entities and their relationships
  * @export
  * @interface ModelRulesDto
@@ -5990,7 +6188,8 @@ export const ProductActivationDtoProductEnum = {
     Appo11y: 'appo11y',
     K8so11y: 'k8so11y',
     Hosto11y: 'hosto11y',
-    Dbo11y: 'dbo11y'
+    Dbo11y: 'dbo11y',
+    Networko11y: 'networko11y'
 } as const;
 export type ProductActivationDtoProductEnum = typeof ProductActivationDtoProductEnum[keyof typeof ProductActivationDtoProductEnum];
 
@@ -6519,7 +6718,7 @@ export interface RelationRuleDto {
  * Relation definition (polymorphic: METRICS or PROPERTY_MATCH)
  * @export
  */
-export type RelationRuleDtoDefinedBy = DefinedByMetricsDto | DefinedByPropertyMatchDto;
+export type RelationRuleDtoDefinedBy = { source: 'METRICS' } & DefinedByMetricsDto | { source: 'PROPERTY_MATCH' } & DefinedByPropertyMatchDto;
 /**
  * 
  * @export
@@ -7261,6 +7460,18 @@ export interface SearchRequestDto {
      * @memberof SearchRequestDto
      */
     filterCriteria?: Array<EntityMatcherDto>;
+    /**
+     * 
+     * @type {Array<EntityMatcherDto>}
+     * @memberof SearchRequestDto
+     */
+    resultFilterCriteria?: Array<EntityMatcherDto>;
+    /**
+     * Whether to enrich graph edges with measured traffic (`trafficPresent`, `callsPerMinute`). Optional; omitted or null means true. `false` skips the traffic query while the `asserts.searchOptionalTraffic` flag is enabled for the stack; edge traffic fields then keep their unmeasured defaults. Entities, insights and edges are unaffected.
+     * @type {boolean}
+     * @memberof SearchRequestDto
+     */
+    includeTraffic?: boolean;
 }
 /**
  * 
@@ -7969,6 +8180,7 @@ export const StackDatasetDtoDatasetTypeEnum = {
     Hosto11y: 'hosto11y',
     Feo11y: 'feo11y',
     Dbo11y: 'dbo11y',
+    Networko11y: 'networko11y',
     Aws: 'aws',
     Azure: 'azure',
     Gcp: 'gcp',

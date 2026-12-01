@@ -6,6 +6,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**DeleteEntity**](KnowledgeGraphWriteAPIAPI.md#DeleteEntity) | **Delete** /apis/kg.grafana.com/v1alpha1/namespaces/{namespace}/entities | Delete a custom entity
 [**DeleteRelationship**](KnowledgeGraphWriteAPIAPI.md#DeleteRelationship) | **Delete** /apis/kg.grafana.com/v1alpha1/namespaces/{namespace}/relationships | Delete a custom relationship
+[**PatchEntity**](KnowledgeGraphWriteAPIAPI.md#PatchEntity) | **Patch** /apis/kg.grafana.com/v1alpha1/namespaces/{namespace}/entities | Patch a custom entity
 [**UpsertEntity**](KnowledgeGraphWriteAPIAPI.md#UpsertEntity) | **Post** /apis/kg.grafana.com/v1alpha1/namespaces/{namespace}/entities | Create or update a custom entity
 [**UpsertRelationship**](KnowledgeGraphWriteAPIAPI.md#UpsertRelationship) | **Post** /apis/kg.grafana.com/v1alpha1/namespaces/{namespace}/relationships | Create or update a custom relationship
 [**WriteGraph**](KnowledgeGraphWriteAPIAPI.md#WriteGraph) | **Post** /apis/kg.grafana.com/v1alpha1/namespaces/{namespace}/graph | Write a batch of custom entities and relationships
@@ -173,6 +174,82 @@ No authorization required
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json, application/x-yml, application/x-yaml
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## PatchEntity
+
+> EntityWriteResponseDto PatchEntity(ctx, namespace).EntityPatchRequestDto(entityPatchRequestDto).AllowUndeclared(allowUndeclared).XScopeOrgID(xScopeOrgID).Execute()
+
+Patch a custom entity
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/grafana/grafana-asserts-public-clients/go/kgwrite"
+)
+
+func main() {
+	namespace := "namespace_example" // string | Tenant namespace, formatted as stacks-<stackId>; must match the request tenant
+	entityPatchRequestDto := *openapiclient.NewEntityPatchRequestDto("Domain_example", "Type_example", "Name_example", map[string]KgPropertyValue{"key": openapiclient.KgPropertyValue{ArrayOfKgPropertyScalar: new([]KgPropertyScalar)}}) // EntityPatchRequestDto | 
+	allowUndeclared := true // bool | Permit undeclared types, properties and scope keys. Declared constraints still apply. (optional) (default to false)
+	xScopeOrgID := "2944" // string | Grafana Tenant/Stack ID (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.KnowledgeGraphWriteAPIAPI.PatchEntity(context.Background(), namespace).EntityPatchRequestDto(entityPatchRequestDto).AllowUndeclared(allowUndeclared).XScopeOrgID(xScopeOrgID).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `KnowledgeGraphWriteAPIAPI.PatchEntity``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `PatchEntity`: EntityWriteResponseDto
+	fmt.Fprintf(os.Stdout, "Response from `KnowledgeGraphWriteAPIAPI.PatchEntity`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**namespace** | **string** | Tenant namespace, formatted as stacks-&lt;stackId&gt;; must match the request tenant | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiPatchEntityRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **entityPatchRequestDto** | [**EntityPatchRequestDto**](EntityPatchRequestDto.md) |  | 
+ **allowUndeclared** | **bool** | Permit undeclared types, properties and scope keys. Declared constraints still apply. | [default to false]
+ **xScopeOrgID** | **string** | Grafana Tenant/Stack ID | 
+
+### Return type
+
+[**EntityWriteResponseDto**](EntityWriteResponseDto.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json, application/x-yml, application/x-yaml
 - **Accept**: application/json, application/x-yml, application/x-yaml
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

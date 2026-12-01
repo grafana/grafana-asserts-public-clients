@@ -3,7 +3,7 @@ Asserts, Inc
 
 Asserts Public API
 
-API version: 2026.11.17-134232
+API version: 2.187.1
 Contact: support@asserts.ai
 */
 
@@ -26,6 +26,9 @@ type SearchRequestDto struct {
 	PageNum              *int32             `json:"pageNum,omitempty"`
 	Bindings             map[string]string  `json:"bindings,omitempty"`
 	FilterCriteria       []EntityMatcherDto `json:"filterCriteria,omitempty"`
+	ResultFilterCriteria []EntityMatcherDto `json:"resultFilterCriteria,omitempty"`
+	// Whether to enrich graph edges with measured traffic (`trafficPresent`, `callsPerMinute`). Optional; omitted or null means true. `false` skips the traffic query while the `asserts.searchOptionalTraffic` flag is enabled for the stack; edge traffic fields then keep their unmeasured defaults. Entities, insights and edges are unaffected.
+	IncludeTraffic       *bool `json:"includeTraffic,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -37,6 +40,8 @@ type _SearchRequestDto SearchRequestDto
 // will change when the set of required properties is changed
 func NewSearchRequestDto() *SearchRequestDto {
 	this := SearchRequestDto{}
+	var includeTraffic bool = false
+	this.IncludeTraffic = &includeTraffic
 	return &this
 }
 
@@ -45,6 +50,8 @@ func NewSearchRequestDto() *SearchRequestDto {
 // but it doesn't guarantee that properties required by API are set
 func NewSearchRequestDtoWithDefaults() *SearchRequestDto {
 	this := SearchRequestDto{}
+	var includeTraffic bool = false
+	this.IncludeTraffic = &includeTraffic
 	return &this
 }
 
@@ -240,6 +247,70 @@ func (o *SearchRequestDto) SetFilterCriteria(v []EntityMatcherDto) {
 	o.FilterCriteria = v
 }
 
+// GetResultFilterCriteria returns the ResultFilterCriteria field value if set, zero value otherwise.
+func (o *SearchRequestDto) GetResultFilterCriteria() []EntityMatcherDto {
+	if o == nil || IsNil(o.ResultFilterCriteria) {
+		var ret []EntityMatcherDto
+		return ret
+	}
+	return o.ResultFilterCriteria
+}
+
+// GetResultFilterCriteriaOk returns a tuple with the ResultFilterCriteria field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SearchRequestDto) GetResultFilterCriteriaOk() ([]EntityMatcherDto, bool) {
+	if o == nil || IsNil(o.ResultFilterCriteria) {
+		return nil, false
+	}
+	return o.ResultFilterCriteria, true
+}
+
+// HasResultFilterCriteria returns a boolean if a field has been set.
+func (o *SearchRequestDto) HasResultFilterCriteria() bool {
+	if o != nil && !IsNil(o.ResultFilterCriteria) {
+		return true
+	}
+
+	return false
+}
+
+// SetResultFilterCriteria gets a reference to the given []EntityMatcherDto and assigns it to the ResultFilterCriteria field.
+func (o *SearchRequestDto) SetResultFilterCriteria(v []EntityMatcherDto) {
+	o.ResultFilterCriteria = v
+}
+
+// GetIncludeTraffic returns the IncludeTraffic field value if set, zero value otherwise.
+func (o *SearchRequestDto) GetIncludeTraffic() bool {
+	if o == nil || IsNil(o.IncludeTraffic) {
+		var ret bool
+		return ret
+	}
+	return *o.IncludeTraffic
+}
+
+// GetIncludeTrafficOk returns a tuple with the IncludeTraffic field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SearchRequestDto) GetIncludeTrafficOk() (*bool, bool) {
+	if o == nil || IsNil(o.IncludeTraffic) {
+		return nil, false
+	}
+	return o.IncludeTraffic, true
+}
+
+// HasIncludeTraffic returns a boolean if a field has been set.
+func (o *SearchRequestDto) HasIncludeTraffic() bool {
+	if o != nil && !IsNil(o.IncludeTraffic) {
+		return true
+	}
+
+	return false
+}
+
+// SetIncludeTraffic gets a reference to the given bool and assigns it to the IncludeTraffic field.
+func (o *SearchRequestDto) SetIncludeTraffic(v bool) {
+	o.IncludeTraffic = &v
+}
+
 func (o SearchRequestDto) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -267,6 +338,12 @@ func (o SearchRequestDto) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.FilterCriteria) {
 		toSerialize["filterCriteria"] = o.FilterCriteria
+	}
+	if !IsNil(o.ResultFilterCriteria) {
+		toSerialize["resultFilterCriteria"] = o.ResultFilterCriteria
+	}
+	if !IsNil(o.IncludeTraffic) {
+		toSerialize["includeTraffic"] = o.IncludeTraffic
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -296,6 +373,8 @@ func (o *SearchRequestDto) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "pageNum")
 		delete(additionalProperties, "bindings")
 		delete(additionalProperties, "filterCriteria")
+		delete(additionalProperties, "resultFilterCriteria")
+		delete(additionalProperties, "includeTraffic")
 		o.AdditionalProperties = additionalProperties
 	}
 

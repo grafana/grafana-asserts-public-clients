@@ -3,7 +3,7 @@ Asserts, Inc
 
 Asserts Public API
 
-API version: 2026.11.17-134232
+API version: 2.187.1
 Contact: support@asserts.ai
 */
 
@@ -23,6 +23,7 @@ type ApiValidationError struct {
 	Message              *string                `json:"message,omitempty"`
 	Field                *string                `json:"field,omitempty"`
 	RejectedValue        interface{}            `json:"rejectedValue,omitempty"`
+	Code                 *string                `json:"code,omitempty"`
 	Type                 ApiValidationErrorType `json:"@type"`
 	AdditionalProperties map[string]interface{}
 }
@@ -144,6 +145,38 @@ func (o *ApiValidationError) SetRejectedValue(v interface{}) {
 	o.RejectedValue = v
 }
 
+// GetCode returns the Code field value if set, zero value otherwise.
+func (o *ApiValidationError) GetCode() string {
+	if o == nil || IsNil(o.Code) {
+		var ret string
+		return ret
+	}
+	return *o.Code
+}
+
+// GetCodeOk returns a tuple with the Code field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ApiValidationError) GetCodeOk() (*string, bool) {
+	if o == nil || IsNil(o.Code) {
+		return nil, false
+	}
+	return o.Code, true
+}
+
+// HasCode returns a boolean if a field has been set.
+func (o *ApiValidationError) HasCode() bool {
+	if o != nil && !IsNil(o.Code) {
+		return true
+	}
+
+	return false
+}
+
+// SetCode gets a reference to the given string and assigns it to the Code field.
+func (o *ApiValidationError) SetCode(v string) {
+	o.Code = &v
+}
+
 // GetType returns the Type field value
 func (o *ApiValidationError) GetType() ApiValidationErrorType {
 	if o == nil {
@@ -187,6 +220,9 @@ func (o ApiValidationError) ToMap() (map[string]interface{}, error) {
 	if o.RejectedValue != nil {
 		toSerialize["rejectedValue"] = o.RejectedValue
 	}
+	if !IsNil(o.Code) {
+		toSerialize["code"] = o.Code
+	}
 	toSerialize["@type"] = o.Type
 
 	for key, value := range o.AdditionalProperties {
@@ -221,6 +257,7 @@ func (o *ApiValidationError) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "message")
 		delete(additionalProperties, "field")
 		delete(additionalProperties, "rejectedValue")
+		delete(additionalProperties, "code")
 		delete(additionalProperties, "@type")
 		o.AdditionalProperties = additionalProperties
 	}

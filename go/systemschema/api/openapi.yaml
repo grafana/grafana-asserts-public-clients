@@ -7,7 +7,7 @@ info:
   description: Asserts Public API
   termsOfService: https://www.asserts.ai/terms-of-service
   title: "Asserts, Inc"
-  version: 2.157.1
+  version: 2.187.1
 servers:
 - description: Generated server url
   url: http://localhost:8030
@@ -195,6 +195,8 @@ components:
           field:
             type: string
           rejectedValue: {}
+          code:
+            type: string
       - properties:
           '@type':
             $ref: '#/components/schemas/ApiValidationErrorType'
@@ -235,7 +237,8 @@ components:
       properties:
         types:
           items:
-            pattern: "^([a-z][a-z0-9]*\\.)?[A-Z][A-Za-z0-9]*$"
+            pattern: "^(([a-z][a-z0-9]*\\.)?[A-Z][A-Za-z0-9]*|[a-z][a-z0-9]*\\.\\\
+              *)$"
             type: string
           type: array
         cardinality:

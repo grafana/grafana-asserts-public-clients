@@ -18,6 +18,7 @@ docs/ApiSubErrorType.md
 docs/ApiValidationError.md
 docs/ApiValidationErrorType.md
 docs/ConnectedEntitiesResponseDto.md
+docs/EntityPatchRequestDto.md
 docs/EntityReadResponseDto.md
 docs/EntityRefDto.md
 docs/EntityWriteRequestDto.md
@@ -54,6 +55,7 @@ model_api_sub_error_type.go
 model_api_validation_error.go
 model_api_validation_error_type.go
 model_connected_entities_response_dto.go
+model_entity_patch_request_dto.go
 model_entity_read_response_dto.go
 model_entity_ref_dto.go
 model_entity_write_request_dto.go

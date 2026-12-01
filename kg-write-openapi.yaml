@@ -7,7 +7,7 @@ info:
     name: Support
     url: "https://www.grafana.com"
     email: support@asserts.ai
-  version: 2.157.1
+  version: 2.187.1
 servers:
   - url: http://localhost:8030
     description: Generated server url
@@ -697,6 +697,124 @@ paths:
             application/x-yaml:
               schema:
                 $ref: "#/components/schemas/ApiError"
+    patch:
+      tags:
+        - Knowledge Graph Write API
+      summary: Patch a custom entity
+      description: "Merges the given properties into an existing entity identified by (domain, type, name, scope). Properties not named in the request are kept. The entity must exist and be active; the request never creates one. The expiry changes only when ttlSeconds is given, which is accepted only for API-origin entities; otherwise the request returns 422. The merged entity must still satisfy the published schema. A patch cannot remove a property."
+      operationId: patchEntity
+      parameters:
+        - name: namespace
+          in: path
+          description: "Tenant namespace, formatted as stacks-<stackId>; must match the request tenant"
+          required: true
+          schema:
+            type: string
+        - name: allowUndeclared
+          in: query
+          description: "Permit undeclared types, properties and scope keys. Declared constraints still apply."
+          required: false
+          schema:
+            type: boolean
+            default: false
+        - $ref: "#/components/parameters/TenantId"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EntityPatchRequestDto"
+          application/x-yml:
+            schema:
+              $ref: "#/components/schemas/EntityPatchRequestDto"
+          application/x-yaml:
+            schema:
+              $ref: "#/components/schemas/EntityPatchRequestDto"
+        required: true
+      responses:
+        "200":
+          description: Entity patched; the body holds the merged properties
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EntityWriteResponseDto"
+            application/x-yml:
+              schema:
+                $ref: "#/components/schemas/EntityWriteResponseDto"
+            application/x-yaml:
+              schema:
+                $ref: "#/components/schemas/EntityWriteResponseDto"
+        "400":
+          description: Missing tenant context or malformed namespace
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+            application/x-yml:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+            application/x-yaml:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: "Tenant write flag is disabled, namespace does not match the request tenant"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+            application/x-yml:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+            application/x-yaml:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Entity not found or already expired
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+            application/x-yml:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+            application/x-yaml:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "409":
+          description: "Graph writes are paused for a migration, or the graph is missing and enableGraphForAll is off (KG_NOT_PROVISIONED)"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+            application/x-yml:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+            application/x-yaml:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: "Request body failed validation, the merged entity violates the schema, or ttlSeconds was sent for an entity that is not API-origin"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+            application/x-yml:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+            application/x-yaml:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "503":
+          description: Schema lookup unavailable; retry the request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+            application/x-yml:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+            application/x-yaml:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /apis/kg.grafana.com/v1alpha1/namespaces/{namespace}/schemas:
     get:
       tags:
@@ -978,6 +1096,8 @@ components:
             field:
               type: string
             rejectedValue: {}
+            code:
+              type: string
         - type: object
           properties:
             '@type':
@@ -1075,6 +1195,41 @@ components:
           additionalProperties:
             $ref: "#/components/schemas/KgPropertyValue"
           description: "Properties stored on the entity: scalar values (string, boolean, int64, or double) or arrays of scalars."
+    EntityPatchRequestDto:
+      type: object
+      properties:
+        domain:
+          type: string
+          minLength: 1
+          pattern: "^(?:tenant/[a-z][a-z0-9]*|(?!kg$)(?!metrics$)[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)$"
+        type:
+          type: string
+          minLength: 1
+          pattern: "^[A-Za-z][A-Za-z0-9_]*$"
+        name:
+          type: string
+          minLength: 1
+        scope:
+          type: object
+          additionalProperties:
+            type: string
+          description: "Scope keys and values that, with the type, name and domain, identify the entity to patch. They must match the stored entity exactly."
+        properties:
+          type: object
+          additionalProperties:
+            $ref: "#/components/schemas/KgPropertyValue"
+          description: "Properties to merge into the entity. A key that already exists is overwritten and every other stored property is kept. Values must be scalars (string, boolean, or number) or arrays of scalars; nested objects, nested arrays, and null values are rejected. A patch cannot remove a property."
+          minProperties: 1
+        ttlSeconds:
+          type: integer
+          format: int64
+          description: "Optional time-to-live in seconds. When omitted, the entity keeps its current expiry. Positive values expire the entity after that many seconds, 0 expires it immediately, and negative values mean no expiry. Accepted only for entities with _origin=api; other origins return 422."
+          example: 3600
+      required:
+        - domain
+        - name
+        - properties
+        - type
     KgSchemaDto:
       type: object
       properties:
@@ -1152,7 +1307,7 @@ components:
           type: array
           items:
             type: string
-            pattern: "^([a-z][a-z0-9]*\\.)?[A-Z][A-Za-z0-9]*$"
+            pattern: "^(([a-z][a-z0-9]*\\.)?[A-Z][A-Za-z0-9]*|[a-z][a-z0-9]*\\.\\*)$"
         cardinality:
           type: string
           pattern: ^(one|many)$

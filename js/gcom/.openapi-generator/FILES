@@ -38,6 +38,7 @@ src/apis/LogDrilldownConfigControllerApi.ts
 src/apis/MetricDrilldownConfigControllerApi.ts
 src/apis/MimirRelabelRulesConfigControllerApi.ts
 src/apis/ModelMappingControllerApi.ts
+src/apis/ModelRulePreviewControllerApi.ts
 src/apis/ModelRulesConfigurationApi.ts
 src/apis/MonitoringStatusControllerApi.ts
 src/apis/PinnedFiltersConfigControllerApi.ts

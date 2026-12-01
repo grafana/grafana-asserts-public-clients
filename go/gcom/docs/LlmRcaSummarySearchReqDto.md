@@ -10,6 +10,8 @@ Name | Type | Description | Notes
 **PageNum** | Pointer to **int32** |  | [optional] 
 **Bindings** | Pointer to **map[string]string** |  | [optional] 
 **FilterCriteria** | Pointer to [**[]EntityMatcherDto**](EntityMatcherDto.md) |  | [optional] 
+**ResultFilterCriteria** | Pointer to [**[]EntityMatcherDto**](EntityMatcherDto.md) |  | [optional] 
+**IncludeTraffic** | Pointer to **bool** | Whether to enrich graph edges with measured traffic (&#x60;trafficPresent&#x60;, &#x60;callsPerMinute&#x60;). Optional; omitted or null means true. &#x60;false&#x60; skips the traffic query while the &#x60;asserts.searchOptionalTraffic&#x60; flag is enabled for the stack; edge traffic fields then keep their unmeasured defaults. Entities, insights and edges are unaffected. | [optional] [default to false]
 **HideAssertionsOlderThanNHours** | Pointer to **int32** |  | [optional] 
 **AlertCategories** | Pointer to **[]string** |  | [optional] 
 **SeverityFilter** | Pointer to **[]string** |  | [optional] 
@@ -187,6 +189,56 @@ SetFilterCriteria sets FilterCriteria field to given value.
 `func (o *LlmRcaSummarySearchReqDto) HasFilterCriteria() bool`
 
 HasFilterCriteria returns a boolean if a field has been set.
+
+### GetResultFilterCriteria
+
+`func (o *LlmRcaSummarySearchReqDto) GetResultFilterCriteria() []EntityMatcherDto`
+
+GetResultFilterCriteria returns the ResultFilterCriteria field if non-nil, zero value otherwise.
+
+### GetResultFilterCriteriaOk
+
+`func (o *LlmRcaSummarySearchReqDto) GetResultFilterCriteriaOk() (*[]EntityMatcherDto, bool)`
+
+GetResultFilterCriteriaOk returns a tuple with the ResultFilterCriteria field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetResultFilterCriteria
+
+`func (o *LlmRcaSummarySearchReqDto) SetResultFilterCriteria(v []EntityMatcherDto)`
+
+SetResultFilterCriteria sets ResultFilterCriteria field to given value.
+
+### HasResultFilterCriteria
+
+`func (o *LlmRcaSummarySearchReqDto) HasResultFilterCriteria() bool`
+
+HasResultFilterCriteria returns a boolean if a field has been set.
+
+### GetIncludeTraffic
+
+`func (o *LlmRcaSummarySearchReqDto) GetIncludeTraffic() bool`
+
+GetIncludeTraffic returns the IncludeTraffic field if non-nil, zero value otherwise.
+
+### GetIncludeTrafficOk
+
+`func (o *LlmRcaSummarySearchReqDto) GetIncludeTrafficOk() (*bool, bool)`
+
+GetIncludeTrafficOk returns a tuple with the IncludeTraffic field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIncludeTraffic
+
+`func (o *LlmRcaSummarySearchReqDto) SetIncludeTraffic(v bool)`
+
+SetIncludeTraffic sets IncludeTraffic field to given value.
+
+### HasIncludeTraffic
+
+`func (o *LlmRcaSummarySearchReqDto) HasIncludeTraffic() bool`
+
+HasIncludeTraffic returns a boolean if a field has been set.
 
 ### GetHideAssertionsOlderThanNHours
 

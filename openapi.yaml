@@ -7,7 +7,7 @@ info:
     name: Support
     url: "https://www.grafana.com"
     email: support@asserts.ai
-  version: 2026.11.17-134232
+  version: 2.187.1
 servers:
   - url: http://localhost:8030
     description: Generated server url
@@ -863,6 +863,7 @@ paths:
                     - hosto11y
                     - feo11y
                     - dbo11y
+                    - networko11y
                     - aws
                     - azure
                     - gcp
@@ -2565,6 +2566,34 @@ paths:
       responses:
         "200":
           description: OK
+  /asserts/api-server/v1/config/model-rules/preview:
+    post:
+      tags:
+        - model-rule-preview-controller
+      summary: Preview draft entity discovery without writing
+      operationId: previewModelRules
+      parameters:
+        - in: header
+          $ref: "#/components/parameters/TenantId"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ModelRulePreviewRequestDto"
+          application/x-yaml:
+            schema:
+              $ref: "#/components/schemas/ModelRulePreviewRequestDto"
+          application/x-yml:
+            schema:
+              $ref: "#/components/schemas/ModelRulePreviewRequestDto"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ModelRulePreviewResponseDto"
   /asserts/api-server/v1/config/model-rules-validate:
     post:
       tags:
@@ -3698,6 +3727,7 @@ paths:
               - hosto11y
               - feo11y
               - dbo11y
+              - networko11y
               - aws
               - azure
               - gcp
@@ -3729,6 +3759,7 @@ paths:
               - hosto11y
               - feo11y
               - dbo11y
+              - networko11y
               - aws
               - azure
               - gcp
@@ -3760,6 +3791,7 @@ paths:
               - hosto11y
               - feo11y
               - dbo11y
+              - networko11y
               - aws
               - azure
               - gcp
@@ -3947,6 +3979,7 @@ paths:
               - k8so11y
               - hosto11y
               - dbo11y
+              - networko11y
         - in: header
           $ref: "#/components/parameters/TenantId"
       responses:
@@ -5343,6 +5376,7 @@ components:
             - hosto11y
             - feo11y
             - dbo11y
+            - networko11y
             - aws
             - azure
             - gcp
@@ -5490,6 +5524,8 @@ components:
             field:
               type: string
             rejectedValue: {}
+            code:
+              type: string
         - type: object
           properties:
             '@type':
@@ -5862,6 +5898,7 @@ components:
             - k8so11y
             - hosto11y
             - dbo11y
+            - networko11y
         enabled:
           type: boolean
         createdAt:
@@ -6664,6 +6701,14 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/EntityMatcherDto"
+        resultFilterCriteria:
+          type: array
+          items:
+            $ref: "#/components/schemas/EntityMatcherDto"
+        includeTraffic:
+          type: boolean
+          default: false
+          description: "Whether to enrich graph edges with measured traffic (`trafficPresent`, `callsPerMinute`). Optional; omitted or null means true. `false` skips the traffic query while the `asserts.searchOptionalTraffic` flag is enabled for the stack; edge traffic fields then keep their unmeasured defaults. Entities, insights and edges are unaffected."
     TimeCriteriaDto:
       type: object
       properties:
@@ -6966,6 +7011,14 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/EntityMatcherDto"
+        resultFilterCriteria:
+          type: array
+          items:
+            $ref: "#/components/schemas/EntityMatcherDto"
+        includeTraffic:
+          type: boolean
+          default: false
+          description: "Whether to enrich graph edges with measured traffic (`trafficPresent`, `callsPerMinute`). Optional; omitted or null means true. `false` skips the traffic query while the `asserts.searchOptionalTraffic` flag is enabled for the stack; edge traffic fields then keep their unmeasured defaults. Entities, insights and edges are unaffected."
         hideAssertionsOlderThanNHours:
           type: integer
           format: int32
@@ -7143,6 +7196,14 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/EntityMatcherDto"
+        resultFilterCriteria:
+          type: array
+          items:
+            $ref: "#/components/schemas/EntityMatcherDto"
+        includeTraffic:
+          type: boolean
+          default: false
+          description: "Whether to enrich graph edges with measured traffic (`trafficPresent`, `callsPerMinute`). Optional; omitted or null means true. `false` skips the traffic query while the `asserts.searchOptionalTraffic` flag is enabled for the stack; edge traffic fields then keep their unmeasured defaults. Entities, insights and edges are unaffected."
         hideAssertionsOlderThanNHours:
           type: integer
           format: int32
@@ -8004,6 +8065,319 @@ components:
           items:
             type: string
           uniqueItems: true
+    DefinedByDto:
+      type: object
+      default: null
+      description: Base class for relation definitions
+      discriminator:
+        propertyName: source
+      properties:
+        staticProperties:
+          type: object
+          additionalProperties: {}
+          description: Static properties to attach to the relation
+        startDomain:
+          type: string
+          default: ""
+          description: "KG domain the start entity must be in. Omit to address the default telemetry domain — omitting the field is the only spelling for it, so the reserved telemetry domain values are rejected here rather than treated as the default. Set this to bind entities written through the KG Write API, which can never live in the default domain. Required when the endpoint type is declared only by a published kg schema and not by any entity rule, since without it the rule would be accepted and then match nothing. PROPERTY_MATCH only — rejected on a METRICS relation."
+          pattern: "^(?!kg$)(?!metrics$)[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$"
+        endDomain:
+          type: string
+          default: ""
+          description: KG domain the end entity must be in. Same semantics as startDomain.
+          pattern: "^(?!kg$)(?!metrics$)[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$"
+        source:
+          type: string
+      required:
+        - source
+    DefinedByMetricsDto:
+      allOf:
+        - $ref: "#/components/schemas/DefinedByDto"
+        - type: object
+          properties:
+            pattern:
+              type: string
+              default: ""
+              description: PromQL pattern to match metrics
+            startEntityMatchers:
+              type: object
+              additionalProperties:
+                type: string
+              description: Label matchers for start entity
+            endEntityMatchers:
+              type: object
+              additionalProperties:
+                type: string
+              description: Label matchers for end entity
+        - type: object
+          properties:
+            source:
+              $ref: "#/components/schemas/DefinedByMetricsDtoSource"
+          required:
+            - source
+      description: Metrics-based relation definition
+      required:
+        - pattern
+    DefinedByPropertyMatchDto:
+      allOf:
+        - $ref: "#/components/schemas/DefinedByDto"
+        - type: object
+          properties:
+            startEntityProperties:
+              type: array
+              description: Properties from start entity to match
+              items:
+                type: string
+            endEntityProperties:
+              type: array
+              description: Properties from end entity to match
+              items:
+                type: string
+        - type: object
+          properties:
+            source:
+              $ref: "#/components/schemas/DefinedByPropertyMatchDtoSource"
+          required:
+            - source
+      description: Property-match based relation definition
+    EntityRuleDto:
+      type: object
+      default: null
+      description: Entity type rule definition
+      properties:
+        domain:
+          type: string
+          default: ""
+          description: Domain for entities produced by this rule. Omit for the default domain.
+          pattern: "^(?!kg$)[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$"
+        type:
+          type: string
+          default: ""
+          description: "Entity type name (e.g., 'Service', 'Pod', 'Jvm')"
+        name:
+          type: string
+          default: ""
+          description: Entity name pattern
+        scope:
+          type: object
+          additionalProperties:
+            type: string
+          description: Scope definitions for the entity
+        lookup:
+          type: object
+          additionalProperties:
+            type: string
+          description: Lookup mappings
+        definedBy:
+          type: array
+          description: Query/metric definitions that define this entity
+          items:
+            $ref: "#/components/schemas/PropertyRuleDto"
+        enrichedBy:
+          type: array
+          description: Enrichment rules for this entity
+          items:
+            $ref: "#/components/schemas/PropertyRuleDto"
+        definedStatically:
+          type: array
+          description: Literal entity records that create and keep this type alive (mutually exclusive with definedBy)
+          items:
+            $ref: "#/components/schemas/StaticEntityDto"
+        enrichedStatically:
+          type: array
+          description: Literal enrichment records that patch existing entities of this type without keeping them alive
+          items:
+            $ref: "#/components/schemas/StaticEnrichmentDto"
+        disabled:
+          type: boolean
+          default: false
+          description: Whether this entity rule is disabled
+      required:
+        - name
+        - type
+    ModelRulePreviewRequestDto:
+      type: object
+      properties:
+        rules:
+          $ref: "#/components/schemas/ModelRulesDto"
+        sampleSize:
+          type: integer
+          format: int32
+    ModelRulesDto:
+      type: object
+      default: null
+      description: Model rules configuration defining entities and their relationships
+      properties:
+        name:
+          type: string
+          default: ""
+          description: Configuration name
+        entities:
+          type: array
+          description: Entity type definitions
+          items:
+            $ref: "#/components/schemas/EntityRuleDto"
+        relations:
+          type: array
+          description: Relationship rules between entities
+          items:
+            $ref: "#/components/schemas/RelationRuleDto"
+        managedBy:
+          type: string
+          default: ""
+          description: "Management source: 'terraform' for Terraform-managed, null for UI-managed"
+      required:
+        - name
+    PropertyRuleDto:
+      type: object
+      properties:
+        query:
+          type: string
+        labelValues:
+          type: object
+          additionalProperties:
+            type: string
+        literals:
+          type: object
+          additionalProperties:
+            type: string
+        metricValue:
+          type: string
+        disabled:
+          type: boolean
+    RelationRuleDto:
+      type: object
+      default: null
+      description: Relationship rule definition between entities
+      properties:
+        domain:
+          type: string
+          default: ""
+          description: "Domain that owns this relationship type. Omit to use the type's default: metrics for CONSUMES, CONTROLS, HOSTS, MONITORED_BY, PRODUCES, PROVIDES, ROUTES, RUNS_ON and USES; core for every other type. Owner stamping must be deployed before this field affects discovery. Owner-aware matching must be activated before different owners produce separate edges."
+          pattern: "^(?!kg$)[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$"
+        type:
+          type: string
+          default: ""
+          description: "Relation type (e.g., 'CALLS', 'HOSTS', 'ROUTES')"
+        startEntityType:
+          type: string
+          default: ""
+          description: Source entity type
+        endEntityType:
+          type: string
+          default: ""
+          description: Target entity type
+        definedBy:
+          description: "Relation definition (polymorphic: METRICS or PROPERTY_MATCH)"
+          discriminator:
+            propertyName: source
+            mapping:
+              METRICS: "#/components/schemas/DefinedByMetricsDto"
+              PROPERTY_MATCH: "#/components/schemas/DefinedByPropertyMatchDto"
+          oneOf:
+            - $ref: "#/components/schemas/DefinedByMetricsDto"
+            - $ref: "#/components/schemas/DefinedByPropertyMatchDto"
+      required:
+        - definedBy
+        - endEntityType
+        - startEntityType
+        - type
+    StaticEnrichmentDto:
+      type: object
+      default: null
+      description: Literal enrichment record contributed by 'enrichedStatically'. Patches an existing entity but does not create or keep it alive.
+      properties:
+        name:
+          type: string
+          default: ""
+          description: Literal value used to match the target entity's name property
+        scope:
+          type: object
+          additionalProperties:
+            type: string
+          description: Literal scope label values used to match the target entity
+        properties:
+          type: object
+          additionalProperties:
+            type: string
+          description: Literal property keys and values to patch onto the target entity
+      required:
+        - name
+    StaticEntityDto:
+      type: object
+      default: null
+      description: Literal entity record contributed by 'definedStatically'.
+      properties:
+        name:
+          type: string
+          default: ""
+          description: Literal value for the entity's name property
+        scope:
+          type: object
+          additionalProperties:
+            type: string
+          description: Literal scope label values; may be empty when the type has no scope
+        properties:
+          type: object
+          additionalProperties:
+            type: string
+          description: Literal property keys and values to set on the upserted entity
+      required:
+        - name
+    EntityPreviewDto:
+      type: object
+      properties:
+        domain:
+          type: string
+        type:
+          type: string
+        status:
+          type: string
+        matched:
+          type: integer
+          format: int32
+        wouldCreate:
+          type: integer
+          format: int32
+        alreadyActive:
+          type: integer
+          format: int32
+        wouldRevive:
+          type: integer
+          format: int32
+        samples:
+          type: array
+          items:
+            $ref: "#/components/schemas/EntitySampleDto"
+    EntitySampleDto:
+      type: object
+      properties:
+        name:
+          type: string
+        scope:
+          type: object
+          additionalProperties: {}
+        action:
+          type: string
+    ModelRulePreviewResponseDto:
+      type: object
+      properties:
+        evaluatedAt:
+          type: integer
+          format: int64
+        status:
+          type: string
+        queriesExecuted:
+          type: integer
+          format: int32
+        entities:
+          type: array
+          items:
+            $ref: "#/components/schemas/EntityPreviewDto"
+        warnings:
+          type: array
+          items:
+            type: string
     ConfigImportResultDto:
       type: object
       properties:
@@ -9451,240 +9825,6 @@ components:
           type: array
           items:
             type: string
-    DefinedByDto:
-      type: object
-      default: null
-      description: Base class for relation definitions
-      discriminator:
-        propertyName: source
-      properties:
-        staticProperties:
-          type: object
-          additionalProperties: {}
-          description: Static properties to attach to the relation
-        startDomain:
-          type: string
-          default: ""
-          description: "KG domain the start entity must be in. Omit to address the default telemetry domain — omitting the field is the only spelling for it, so the reserved telemetry domain values are rejected here rather than treated as the default. Set this to bind entities written through the KG Write API, which can never live in the default domain. Required when the endpoint type is declared only by a published kg schema and not by any entity rule, since without it the rule would be accepted and then match nothing. PROPERTY_MATCH only — rejected on a METRICS relation."
-          pattern: "^(?!kg$)(?!metrics$)[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$"
-        endDomain:
-          type: string
-          default: ""
-          description: KG domain the end entity must be in. Same semantics as startDomain.
-          pattern: "^(?!kg$)(?!metrics$)[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$"
-        source:
-          type: string
-      required:
-        - source
-    DefinedByMetricsDto:
-      allOf:
-        - $ref: "#/components/schemas/DefinedByDto"
-        - type: object
-          properties:
-            pattern:
-              type: string
-              default: ""
-              description: PromQL pattern to match metrics
-            startEntityMatchers:
-              type: object
-              additionalProperties:
-                type: string
-              description: Label matchers for start entity
-            endEntityMatchers:
-              type: object
-              additionalProperties:
-                type: string
-              description: Label matchers for end entity
-      description: Metrics-based relation definition
-      required:
-        - pattern
-    DefinedByPropertyMatchDto:
-      allOf:
-        - $ref: "#/components/schemas/DefinedByDto"
-        - type: object
-          properties:
-            startEntityProperties:
-              type: array
-              description: Properties from start entity to match
-              items:
-                type: string
-            endEntityProperties:
-              type: array
-              description: Properties from end entity to match
-              items:
-                type: string
-      description: Property-match based relation definition
-    EntityRuleDto:
-      type: object
-      default: null
-      description: Entity type rule definition
-      properties:
-        domain:
-          type: string
-          default: ""
-          description: Domain for entities produced by this rule. Omit for the default domain.
-          pattern: "^(?!kg$)[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$"
-        type:
-          type: string
-          default: ""
-          description: "Entity type name (e.g., 'Service', 'Pod', 'Jvm')"
-        name:
-          type: string
-          default: ""
-          description: Entity name pattern
-        scope:
-          type: object
-          additionalProperties:
-            type: string
-          description: Scope definitions for the entity
-        lookup:
-          type: object
-          additionalProperties:
-            type: string
-          description: Lookup mappings
-        definedBy:
-          type: array
-          description: Query/metric definitions that define this entity
-          items:
-            $ref: "#/components/schemas/PropertyRuleDto"
-        enrichedBy:
-          type: array
-          description: Enrichment rules for this entity
-          items:
-            $ref: "#/components/schemas/PropertyRuleDto"
-        definedStatically:
-          type: array
-          description: Literal entity records that create and keep this type alive (mutually exclusive with definedBy)
-          items:
-            $ref: "#/components/schemas/StaticEntityDto"
-        enrichedStatically:
-          type: array
-          description: Literal enrichment records that patch existing entities of this type without keeping them alive
-          items:
-            $ref: "#/components/schemas/StaticEnrichmentDto"
-        disabled:
-          type: boolean
-          default: false
-          description: Whether this entity rule is disabled
-      required:
-        - name
-        - type
-    ModelRulesDto:
-      type: object
-      default: null
-      description: Model rules configuration defining entities and their relationships
-      properties:
-        name:
-          type: string
-          default: ""
-          description: Configuration name
-        entities:
-          type: array
-          description: Entity type definitions
-          items:
-            $ref: "#/components/schemas/EntityRuleDto"
-        relations:
-          type: array
-          description: Relationship rules between entities
-          items:
-            $ref: "#/components/schemas/RelationRuleDto"
-        managedBy:
-          type: string
-          default: ""
-          description: "Management source: 'terraform' for Terraform-managed, null for UI-managed"
-      required:
-        - name
-    PropertyRuleDto:
-      type: object
-      properties:
-        query:
-          type: string
-        labelValues:
-          type: object
-          additionalProperties:
-            type: string
-        literals:
-          type: object
-          additionalProperties:
-            type: string
-        metricValue:
-          type: string
-        disabled:
-          type: boolean
-    RelationRuleDto:
-      type: object
-      default: null
-      description: Relationship rule definition between entities
-      properties:
-        domain:
-          type: string
-          default: ""
-          description: "Domain that owns this relationship type. Omit to use the type's default: metrics for CONSUMES, CONTROLS, HOSTS, MONITORED_BY, PRODUCES, PROVIDES, ROUTES, RUNS_ON and USES; core for every other type. Owner stamping must be deployed before this field affects discovery. Owner-aware matching must be activated before different owners produce separate edges."
-          pattern: "^(?!kg$)[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$"
-        type:
-          type: string
-          default: ""
-          description: "Relation type (e.g., 'CALLS', 'HOSTS', 'ROUTES')"
-        startEntityType:
-          type: string
-          default: ""
-          description: Source entity type
-        endEntityType:
-          type: string
-          default: ""
-          description: Target entity type
-        definedBy:
-          description: "Relation definition (polymorphic: METRICS or PROPERTY_MATCH)"
-          oneOf:
-            - $ref: "#/components/schemas/DefinedByMetricsDto"
-            - $ref: "#/components/schemas/DefinedByPropertyMatchDto"
-      required:
-        - definedBy
-        - endEntityType
-        - startEntityType
-        - type
-    StaticEnrichmentDto:
-      type: object
-      default: null
-      description: Literal enrichment record contributed by 'enrichedStatically'. Patches an existing entity but does not create or keep it alive.
-      properties:
-        name:
-          type: string
-          default: ""
-          description: Literal value used to match the target entity's name property
-        scope:
-          type: object
-          additionalProperties:
-            type: string
-          description: Literal scope label values used to match the target entity
-        properties:
-          type: object
-          additionalProperties:
-            type: string
-          description: Literal property keys and values to patch onto the target entity
-      required:
-        - name
-    StaticEntityDto:
-      type: object
-      default: null
-      description: Literal entity record contributed by 'definedStatically'.
-      properties:
-        name:
-          type: string
-          default: ""
-          description: Literal value for the entity's name property
-        scope:
-          type: object
-          additionalProperties:
-            type: string
-          description: Literal scope label values; may be empty when the type has no scope
-        properties:
-          type: object
-          additionalProperties:
-            type: string
-          description: Literal property keys and values to set on the upserted entity
-      required:
-        - name
     ModelRulesSearchMatchDto:
       type: object
       default: null
@@ -9850,6 +9990,14 @@ components:
       type: string
       enum:
         - ApiValidationError
+    DefinedByMetricsDtoSource:
+      type: string
+      enum:
+        - METRICS
+    DefinedByPropertyMatchDtoSource:
+      type: string
+      enum:
+        - PROPERTY_MATCH
   parameters:
     TenantId:
       name: X-Scope-OrgID
