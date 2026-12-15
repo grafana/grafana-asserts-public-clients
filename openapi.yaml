@@ -10689,8 +10689,8 @@ components:
         - required: [sourceChatId]
         - required: [sourceAnalysisId]
       properties:
-        version: {type: integer, enum: [1]}
-        agentId: {type: string, enum: [insights-tuning, business-insights]}
+        version: {$ref: '#/components/schemas/GraphAgentDiscoveryVersion'}
+        agentId: {$ref: '#/components/schemas/GraphAgentDiscoveryAgentId'}
         summary: {type: string, maxLength: 4000}
         sourceChatId: {type: string, format: uuid}
         sourceAnalysisId: {type: string, format: uuid, description: Must equal the owned scan analysisId. Used only for SDK results without a public Assistant chat receipt.}
@@ -10757,6 +10757,8 @@ components:
             ruleName: {type: string}
             yaml: {type: string, maxLength: 50000}
             previousYaml: {type: string, maxLength: 50000}
+    GraphAgentDiscoveryVersion: {type: integer, enum: [1]}
+    GraphAgentDiscoveryAgentId: {type: string, enum: [insights-tuning, business-insights]}
   parameters:
     TenantId:
       name: X-Scope-OrgID
