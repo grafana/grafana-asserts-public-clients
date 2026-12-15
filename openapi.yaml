@@ -2657,7 +2657,7 @@ paths:
       requestBody:
         content:
           application/json:
-            schema: {\$ref: '#/components/schemas/DiscoveryReport'}
+            schema: {$ref: '#/components/schemas/DiscoveryReport'}
         required: true
       responses:
         "200":
@@ -10799,8 +10799,8 @@ components:
               - required: [claimToken]
               - required: [sourceAnalysisId]
       properties:
-        version: {\$ref: '#/components/schemas/GraphAgentDiscoveryVersion'}
-        agentId: {\$ref: '#/components/schemas/GraphAgentDiscoveryAgentId'}
+        version: {$ref: '#/components/schemas/GraphAgentDiscoveryVersion'}
+        agentId: {$ref: '#/components/schemas/GraphAgentDiscoveryAgentId'}
         summary: {type: string, maxLength: 4000}
         sourceChatId: {type: string, format: uuid}
         sourceAnalysisId: {type: string, format: uuid, description: Must equal the owned scan analysisId. Used only for SDK results without a public Assistant chat receipt.}
