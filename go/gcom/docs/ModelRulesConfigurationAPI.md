@@ -38,7 +38,7 @@ import (
 )
 
 func main() {
-	name := "name_example" // string | The name of the model rules configuration to delete (default to "")
+	name := "name_example" // string | The name of the model rules configuration to delete
 	xScopeOrgID := "2944" // string | Grafana Tenant/Stack ID (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -57,7 +57,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**name** | **string** | The name of the model rules configuration to delete | [default to &quot;&quot;]
+**name** | **string** | The name of the model rules configuration to delete | 
 
 ### Other Parameters
 
@@ -108,7 +108,7 @@ import (
 )
 
 func main() {
-	name := "name_example" // string | The name of the model rules configuration to retrieve (default to "")
+	name := "name_example" // string | The name of the model rules configuration to retrieve
 	xScopeOrgID := "2944" // string | Grafana Tenant/Stack ID (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -129,7 +129,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**name** | **string** | The name of the model rules configuration to retrieve | [default to &quot;&quot;]
+**name** | **string** | The name of the model rules configuration to retrieve | 
 
 ### Other Parameters
 
@@ -180,7 +180,7 @@ import (
 )
 
 func main() {
-	type_ := "type__example" // string | Rule set selector. (default to "")
+	type_ := "type__example" // string | Rule set selector.
 	xScopeOrgID := "2944" // string | Grafana Tenant/Stack ID (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -201,7 +201,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**type_** | **string** | Rule set selector. | [default to &quot;&quot;]
+**type_** | **string** | Rule set selector. | 
 
 ### Other Parameters
 
@@ -233,7 +233,7 @@ No authorization required
 
 ## GetModelRulesOntology
 
-> map[string]interface{} GetModelRulesOntology(ctx).XScopeOrgID(xScopeOrgID).Execute()
+> string GetModelRulesOntology(ctx).XScopeOrgID(xScopeOrgID).Execute()
 
 Get OWL ontology for active model rules
 
@@ -261,7 +261,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `ModelRulesConfigurationAPI.GetModelRulesOntology``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetModelRulesOntology`: map[string]interface{}
+	// response from `GetModelRulesOntology`: string
 	fmt.Fprintf(os.Stdout, "Response from `ModelRulesConfigurationAPI.GetModelRulesOntology`: %v\n", resp)
 }
 ```
@@ -281,7 +281,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**map[string]interface{}**
+**string**
 
 ### Authorization
 
@@ -431,7 +431,7 @@ No authorization required
 
 ## PutModelRules
 
-> PutModelRules(ctx).Body(body).XScopeOrgID(xScopeOrgID).Execute()
+> PutModelRules(ctx).ModelRulesDto(modelRulesDto).XScopeOrgID(xScopeOrgID).Execute()
 
 Create or update custom model rules
 
@@ -450,12 +450,12 @@ import (
 )
 
 func main() {
-	body := "body_example" // string | 
+	modelRulesDto := *openapiclient.NewModelRulesDto("Name_example") // ModelRulesDto | 
 	xScopeOrgID := "2944" // string | Grafana Tenant/Stack ID (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	r, err := apiClient.ModelRulesConfigurationAPI.PutModelRules(context.Background()).Body(body).XScopeOrgID(xScopeOrgID).Execute()
+	r, err := apiClient.ModelRulesConfigurationAPI.PutModelRules(context.Background()).ModelRulesDto(modelRulesDto).XScopeOrgID(xScopeOrgID).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ModelRulesConfigurationAPI.PutModelRules``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -474,7 +474,7 @@ Other parameters are passed through a pointer to a apiPutModelRulesRequest struc
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **body** | **string** |  | 
+ **modelRulesDto** | [**ModelRulesDto**](ModelRulesDto.md) |  | 
  **xScopeOrgID** | **string** | Grafana Tenant/Stack ID | 
 
 ### Return type
@@ -497,7 +497,7 @@ No authorization required
 
 ## PutModelRulesByName
 
-> PutModelRulesByName(ctx, name).Body(body).XScopeOrgID(xScopeOrgID).Execute()
+> PutModelRulesByName(ctx, name).ModelRulesDto(modelRulesDto).XScopeOrgID(xScopeOrgID).Execute()
 
 Create or update custom model rules by name
 
@@ -516,13 +516,13 @@ import (
 )
 
 func main() {
-	name := "name_example" // string | The name of the model rules configuration (default to "")
-	body := "body_example" // string | 
+	name := "name_example" // string | The name of the model rules configuration
+	modelRulesDto := *openapiclient.NewModelRulesDto("Name_example") // ModelRulesDto | 
 	xScopeOrgID := "2944" // string | Grafana Tenant/Stack ID (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	r, err := apiClient.ModelRulesConfigurationAPI.PutModelRulesByName(context.Background(), name).Body(body).XScopeOrgID(xScopeOrgID).Execute()
+	r, err := apiClient.ModelRulesConfigurationAPI.PutModelRulesByName(context.Background(), name).ModelRulesDto(modelRulesDto).XScopeOrgID(xScopeOrgID).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ModelRulesConfigurationAPI.PutModelRulesByName``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -536,7 +536,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**name** | **string** | The name of the model rules configuration | [default to &quot;&quot;]
+**name** | **string** | The name of the model rules configuration | 
 
 ### Other Parameters
 
@@ -546,7 +546,7 @@ Other parameters are passed through a pointer to a apiPutModelRulesByNameRequest
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **body** | **string** |  | 
+ **modelRulesDto** | [**ModelRulesDto**](ModelRulesDto.md) |  | 
  **xScopeOrgID** | **string** | Grafana Tenant/Stack ID | 
 
 ### Return type
@@ -588,7 +588,7 @@ import (
 )
 
 func main() {
-	q := "redis" // string | Search query. (default to "")
+	q := "redis" // string | Search query.
 	xScopeOrgID := "2944" // string | Grafana Tenant/Stack ID (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -614,7 +614,7 @@ Other parameters are passed through a pointer to a apiSearchModelRulesRequest st
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **q** | **string** | Search query. | [default to &quot;&quot;]
+ **q** | **string** | Search query. | 
  **xScopeOrgID** | **string** | Grafana Tenant/Stack ID | 
 
 ### Return type
@@ -637,7 +637,7 @@ No authorization required
 
 ## ValidateModelRules
 
-> ValidateModelRules(ctx).Body(body).XScopeOrgID(xScopeOrgID).Execute()
+> ValidateModelRules(ctx).ModelRulesDto(modelRulesDto).XScopeOrgID(xScopeOrgID).Execute()
 
 Validate custom model rules without persisting
 
@@ -656,12 +656,12 @@ import (
 )
 
 func main() {
-	body := "body_example" // string | 
+	modelRulesDto := *openapiclient.NewModelRulesDto("Name_example") // ModelRulesDto | 
 	xScopeOrgID := "2944" // string | Grafana Tenant/Stack ID (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	r, err := apiClient.ModelRulesConfigurationAPI.ValidateModelRules(context.Background()).Body(body).XScopeOrgID(xScopeOrgID).Execute()
+	r, err := apiClient.ModelRulesConfigurationAPI.ValidateModelRules(context.Background()).ModelRulesDto(modelRulesDto).XScopeOrgID(xScopeOrgID).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ModelRulesConfigurationAPI.ValidateModelRules``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -680,7 +680,7 @@ Other parameters are passed through a pointer to a apiValidateModelRulesRequest 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **body** | **string** |  | 
+ **modelRulesDto** | [**ModelRulesDto**](ModelRulesDto.md) |  | 
  **xScopeOrgID** | **string** | Grafana Tenant/Stack ID | 
 
 ### Return type

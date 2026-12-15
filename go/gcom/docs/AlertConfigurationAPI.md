@@ -48,7 +48,7 @@ import (
 )
 
 func main() {
-	name := "name_example" // string | The name of the alert configuration to delete (default to "")
+	name := "name_example" // string | The name of the alert configuration to delete
 	xScopeOrgID := "2944" // string | Grafana Tenant/Stack ID (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -67,7 +67,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**name** | **string** | The name of the alert configuration to delete | [default to &quot;&quot;]
+**name** | **string** | The name of the alert configuration to delete | 
 
 ### Other Parameters
 
@@ -118,7 +118,7 @@ import (
 )
 
 func main() {
-	name := "name_example" // string | The name of the disabled alert to re-enable (default to "")
+	name := "name_example" // string | The name of the disabled alert to re-enable
 	xScopeOrgID := "2944" // string | Grafana Tenant/Stack ID (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -137,7 +137,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**name** | **string** | The name of the disabled alert to re-enable | [default to &quot;&quot;]
+**name** | **string** | The name of the disabled alert to re-enable | 
 
 ### Other Parameters
 
@@ -518,8 +518,8 @@ import (
 )
 
 func main() {
-	customFailureRules := "customFailureRules_example" // string | Set to true to fetch only custom failure rules (optional) (default to "")
-	allFailureRuleGroups := "allFailureRuleGroups_example" // string | Set to true to fetch all failure rule groups (custom and default) (optional) (default to "")
+	customFailureRules := true // bool | Set to true to fetch only custom failure rules (optional)
+	allFailureRuleGroups := true // bool | Set to true to fetch all failure rule groups (custom and default) (optional)
 	xScopeOrgID := "2944" // string | Grafana Tenant/Stack ID (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -545,8 +545,8 @@ Other parameters are passed through a pointer to a apiGetFailureRuleGroupsReques
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **customFailureRules** | **string** | Set to true to fetch only custom failure rules | [default to &quot;&quot;]
- **allFailureRuleGroups** | **string** | Set to true to fetch all failure rule groups (custom and default) | [default to &quot;&quot;]
+ **customFailureRules** | **bool** | Set to true to fetch only custom failure rules | 
+ **allFailureRuleGroups** | **bool** | Set to true to fetch all failure rule groups (custom and default) | 
  **xScopeOrgID** | **string** | Grafana Tenant/Stack ID | 
 
 ### Return type

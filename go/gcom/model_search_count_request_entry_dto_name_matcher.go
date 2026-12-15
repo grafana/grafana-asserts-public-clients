@@ -3,7 +3,7 @@ Asserts, Inc
 
 Asserts Public API
 
-API version: 2026.11.17-134232
+API version: 2.236.3
 Contact: support@asserts.ai
 */
 
@@ -21,8 +21,8 @@ var _ MappedNullable = &SearchCountRequestEntryDtoNameMatcher{}
 // SearchCountRequestEntryDtoNameMatcher struct for SearchCountRequestEntryDtoNameMatcher
 type SearchCountRequestEntryDtoNameMatcher struct {
 	Name                 string      `json:"name"`
-	Value                interface{} `json:"value,omitempty"`
 	Op                   string      `json:"op"`
+	Value                interface{} `json:"value,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -71,6 +71,30 @@ func (o *SearchCountRequestEntryDtoNameMatcher) SetName(v string) {
 	o.Name = v
 }
 
+// GetOp returns the Op field value
+func (o *SearchCountRequestEntryDtoNameMatcher) GetOp() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Op
+}
+
+// GetOpOk returns a tuple with the Op field value
+// and a boolean to check if the value has been set.
+func (o *SearchCountRequestEntryDtoNameMatcher) GetOpOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Op, true
+}
+
+// SetOp sets field value
+func (o *SearchCountRequestEntryDtoNameMatcher) SetOp(v string) {
+	o.Op = v
+}
+
 // GetValue returns the Value field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *SearchCountRequestEntryDtoNameMatcher) GetValue() interface{} {
 	if o == nil {
@@ -104,30 +128,6 @@ func (o *SearchCountRequestEntryDtoNameMatcher) SetValue(v interface{}) {
 	o.Value = v
 }
 
-// GetOp returns the Op field value
-func (o *SearchCountRequestEntryDtoNameMatcher) GetOp() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Op
-}
-
-// GetOpOk returns a tuple with the Op field value
-// and a boolean to check if the value has been set.
-func (o *SearchCountRequestEntryDtoNameMatcher) GetOpOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Op, true
-}
-
-// SetOp sets field value
-func (o *SearchCountRequestEntryDtoNameMatcher) SetOp(v string) {
-	o.Op = v
-}
-
 func (o SearchCountRequestEntryDtoNameMatcher) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -139,10 +139,10 @@ func (o SearchCountRequestEntryDtoNameMatcher) MarshalJSON() ([]byte, error) {
 func (o SearchCountRequestEntryDtoNameMatcher) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["name"] = o.Name
+	toSerialize["op"] = o.Op
 	if o.Value != nil {
 		toSerialize["value"] = o.Value
 	}
-	toSerialize["op"] = o.Op
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -174,8 +174,8 @@ func (o *SearchCountRequestEntryDtoNameMatcher) UnmarshalJSON(data []byte) (err 
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "name")
-		delete(additionalProperties, "value")
 		delete(additionalProperties, "op")
+		delete(additionalProperties, "value")
 		o.AdditionalProperties = additionalProperties
 	}
 

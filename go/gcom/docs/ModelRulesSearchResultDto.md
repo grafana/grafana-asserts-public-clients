@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Query** | Pointer to **string** | The search query that was used | [optional] [default to ""]
+**Query** | Pointer to **string** | The search query that was used | [optional] 
 **Results** | Pointer to [**[]ModelRulesSearchMatchDto**](ModelRulesSearchMatchDto.md) | List of matching model rule files | [optional] 
 
 ## Methods

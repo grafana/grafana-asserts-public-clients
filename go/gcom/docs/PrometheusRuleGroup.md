@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | Pointer to **string** |  | [optional] 
 **Interval** | Pointer to **string** |  | [optional] 
-**Rules** | Pointer to [**[]PrometheusRule**](PrometheusRule.md) |  | [optional] 
+**Rules** | Pointer to [**PrometheusRuleGroupRules**](PrometheusRuleGroupRules.md) |  | [optional] 
 **QueryOffset** | Pointer to **string** |  | [optional] 
 
 ## Methods
@@ -80,20 +80,20 @@ HasInterval returns a boolean if a field has been set.
 
 ### GetRules
 
-`func (o *PrometheusRuleGroup) GetRules() []PrometheusRule`
+`func (o *PrometheusRuleGroup) GetRules() PrometheusRuleGroupRules`
 
 GetRules returns the Rules field if non-nil, zero value otherwise.
 
 ### GetRulesOk
 
-`func (o *PrometheusRuleGroup) GetRulesOk() (*[]PrometheusRule, bool)`
+`func (o *PrometheusRuleGroup) GetRulesOk() (*PrometheusRuleGroupRules, bool)`
 
 GetRulesOk returns a tuple with the Rules field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRules
 
-`func (o *PrometheusRuleGroup) SetRules(v []PrometheusRule)`
+`func (o *PrometheusRuleGroup) SetRules(v PrometheusRuleGroupRules)`
 
 SetRules sets Rules field to given value.
 

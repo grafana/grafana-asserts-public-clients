@@ -3,7 +3,7 @@ Asserts, Inc
 
 Asserts Public API
 
-API version: 2026.11.17-134232
+API version: 2.236.3
 Contact: support@asserts.ai
 */
 
@@ -850,19 +850,19 @@ func (a *AlertConfigurationAPIService) GetDisabledResourceAlertConfigsExecute(r 
 type ApiGetFailureRuleGroupsRequest struct {
 	ctx                  context.Context
 	ApiService           *AlertConfigurationAPIService
-	customFailureRules   *string
-	allFailureRuleGroups *string
+	customFailureRules   *bool
+	allFailureRuleGroups *bool
 	xScopeOrgID          *string
 }
 
 // Set to true to fetch only custom failure rules
-func (r ApiGetFailureRuleGroupsRequest) CustomFailureRules(customFailureRules string) ApiGetFailureRuleGroupsRequest {
+func (r ApiGetFailureRuleGroupsRequest) CustomFailureRules(customFailureRules bool) ApiGetFailureRuleGroupsRequest {
 	r.customFailureRules = &customFailureRules
 	return r
 }
 
 // Set to true to fetch all failure rule groups (custom and default)
-func (r ApiGetFailureRuleGroupsRequest) AllFailureRuleGroups(allFailureRuleGroups string) ApiGetFailureRuleGroupsRequest {
+func (r ApiGetFailureRuleGroupsRequest) AllFailureRuleGroups(allFailureRuleGroups bool) ApiGetFailureRuleGroupsRequest {
 	r.allFailureRuleGroups = &allFailureRuleGroups
 	return r
 }
@@ -916,15 +916,9 @@ func (a *AlertConfigurationAPIService) GetFailureRuleGroupsExecute(r ApiGetFailu
 
 	if r.customFailureRules != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "customFailureRules", r.customFailureRules, "")
-	} else {
-		var defaultValue string = ""
-		r.customFailureRules = &defaultValue
 	}
 	if r.allFailureRuleGroups != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "allFailureRuleGroups", r.allFailureRuleGroups, "")
-	} else {
-		var defaultValue string = ""
-		r.allFailureRuleGroups = &defaultValue
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}

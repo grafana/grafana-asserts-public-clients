@@ -3,7 +3,7 @@ Asserts, Inc
 
 Asserts Public API
 
-API version: 2026.11.17-134232
+API version: 2.236.3
 Contact: support@asserts.ai
 */
 
@@ -18,7 +18,7 @@ import (
 // checks if the ModelRulesDto type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ModelRulesDto{}
 
-// ModelRulesDto Model rules configuration defining entities and their relationships
+// ModelRulesDto The model rules configuration to validate
 type ModelRulesDto struct {
 	// Configuration name
 	Name string `json:"name"`
@@ -40,8 +40,6 @@ type _ModelRulesDto ModelRulesDto
 func NewModelRulesDto(name string) *ModelRulesDto {
 	this := ModelRulesDto{}
 	this.Name = name
-	var managedBy string = ""
-	this.ManagedBy = &managedBy
 	return &this
 }
 
@@ -50,10 +48,6 @@ func NewModelRulesDto(name string) *ModelRulesDto {
 // but it doesn't guarantee that properties required by API are set
 func NewModelRulesDtoWithDefaults() *ModelRulesDto {
 	this := ModelRulesDto{}
-	var name string = ""
-	this.Name = name
-	var managedBy string = ""
-	this.ManagedBy = &managedBy
 	return &this
 }
 

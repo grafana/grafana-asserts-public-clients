@@ -3,7 +3,7 @@ Asserts, Inc
 
 Asserts Public API
 
-API version: 2026.11.17-134232
+API version: 2.236.3
 Contact: support@asserts.ai
 */
 
@@ -51,12 +51,8 @@ type _EntityRuleDto EntityRuleDto
 // will change when the set of required properties is changed
 func NewEntityRuleDto(type_ string, name string) *EntityRuleDto {
 	this := EntityRuleDto{}
-	var domain string = ""
-	this.Domain = &domain
 	this.Type = type_
 	this.Name = name
-	var disabled bool = false
-	this.Disabled = &disabled
 	return &this
 }
 
@@ -65,14 +61,6 @@ func NewEntityRuleDto(type_ string, name string) *EntityRuleDto {
 // but it doesn't guarantee that properties required by API are set
 func NewEntityRuleDtoWithDefaults() *EntityRuleDto {
 	this := EntityRuleDto{}
-	var domain string = ""
-	this.Domain = &domain
-	var type_ string = ""
-	this.Type = type_
-	var name string = ""
-	this.Name = name
-	var disabled bool = false
-	this.Disabled = &disabled
 	return &this
 }
 

@@ -3,7 +3,7 @@ Asserts, Inc
 
 Asserts Public API
 
-API version: 2026.11.17-134232
+API version: 2.236.3
 Contact: support@asserts.ai
 */
 
@@ -236,14 +236,14 @@ func (a *ProfileDrilldownConfigControllerAPIService) GetTenantProfileConfigExecu
 }
 
 type ApiReorderProfileConfigPrioritiesRequest struct {
-	ctx         context.Context
-	ApiService  *ProfileDrilldownConfigControllerAPIService
-	body        *string
-	xScopeOrgID *string
+	ctx                     context.Context
+	ApiService              *ProfileDrilldownConfigControllerAPIService
+	reorderConfigRequestDto *ReorderConfigRequestDto
+	xScopeOrgID             *string
 }
 
-func (r ApiReorderProfileConfigPrioritiesRequest) Body(body string) ApiReorderProfileConfigPrioritiesRequest {
-	r.body = &body
+func (r ApiReorderProfileConfigPrioritiesRequest) ReorderConfigRequestDto(reorderConfigRequestDto ReorderConfigRequestDto) ApiReorderProfileConfigPrioritiesRequest {
+	r.reorderConfigRequestDto = &reorderConfigRequestDto
 	return r
 }
 
@@ -293,8 +293,8 @@ func (a *ProfileDrilldownConfigControllerAPIService) ReorderProfileConfigPriorit
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.body == nil {
-		return localVarReturnValue, nil, reportError("body is required and must be specified")
+	if r.reorderConfigRequestDto == nil {
+		return localVarReturnValue, nil, reportError("reorderConfigRequestDto is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -318,7 +318,7 @@ func (a *ProfileDrilldownConfigControllerAPIService) ReorderProfileConfigPriorit
 		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Scope-OrgID", r.xScopeOrgID, "")
 	}
 	// body params
-	localVarPostBody = r.body
+	localVarPostBody = r.reorderConfigRequestDto
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -367,14 +367,14 @@ func (a *ProfileDrilldownConfigControllerAPIService) ReorderProfileConfigPriorit
 }
 
 type ApiUpsertProfileDrilldownConfigRequest struct {
-	ctx         context.Context
-	ApiService  *ProfileDrilldownConfigControllerAPIService
-	body        *string
-	xScopeOrgID *string
+	ctx                       context.Context
+	ApiService                *ProfileDrilldownConfigControllerAPIService
+	profileDrilldownConfigDto *ProfileDrilldownConfigDto
+	xScopeOrgID               *string
 }
 
-func (r ApiUpsertProfileDrilldownConfigRequest) Body(body string) ApiUpsertProfileDrilldownConfigRequest {
-	r.body = &body
+func (r ApiUpsertProfileDrilldownConfigRequest) ProfileDrilldownConfigDto(profileDrilldownConfigDto ProfileDrilldownConfigDto) ApiUpsertProfileDrilldownConfigRequest {
+	r.profileDrilldownConfigDto = &profileDrilldownConfigDto
 	return r
 }
 
@@ -421,8 +421,8 @@ func (a *ProfileDrilldownConfigControllerAPIService) UpsertProfileDrilldownConfi
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.body == nil {
-		return nil, reportError("body is required and must be specified")
+	if r.profileDrilldownConfigDto == nil {
+		return nil, reportError("profileDrilldownConfigDto is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -446,7 +446,7 @@ func (a *ProfileDrilldownConfigControllerAPIService) UpsertProfileDrilldownConfi
 		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Scope-OrgID", r.xScopeOrgID, "")
 	}
 	// body params
-	localVarPostBody = r.body
+	localVarPostBody = r.profileDrilldownConfigDto
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return nil, err

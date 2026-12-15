@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **Column** | Pointer to **int32** |  | [optional] 
 **Field** | Pointer to **string** |  | [optional] 
 **RejectedValue** | Pointer to **interface{}** |  | [optional] 
+**Code** | Pointer to **string** |  | [optional] 
 
 ## Methods
 
@@ -185,6 +186,31 @@ HasRejectedValue returns a boolean if a field has been set.
 `func (o *ApiErrorSubErrorsInner) UnsetRejectedValue()`
 
 UnsetRejectedValue ensures that no value is present for RejectedValue, not even an explicit nil
+### GetCode
+
+`func (o *ApiErrorSubErrorsInner) GetCode() string`
+
+GetCode returns the Code field if non-nil, zero value otherwise.
+
+### GetCodeOk
+
+`func (o *ApiErrorSubErrorsInner) GetCodeOk() (*string, bool)`
+
+GetCodeOk returns a tuple with the Code field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCode
+
+`func (o *ApiErrorSubErrorsInner) SetCode(v string)`
+
+SetCode sets Code field to given value.
+
+### HasCode
+
+`func (o *ApiErrorSubErrorsInner) HasCode() bool`
+
+HasCode returns a boolean if a field has been set.
+
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

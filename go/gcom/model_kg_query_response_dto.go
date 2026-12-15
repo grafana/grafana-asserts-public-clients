@@ -3,7 +3,7 @@ Asserts, Inc
 
 Asserts Public API
 
-API version: 2026.11.17-134232
+API version: 2.236.3
 Contact: support@asserts.ai
 */
 
@@ -38,8 +38,6 @@ type _KgQueryResponseDto KgQueryResponseDto
 // will change when the set of required properties is changed
 func NewKgQueryResponseDto() *KgQueryResponseDto {
 	this := KgQueryResponseDto{}
-	var truncated bool = false
-	this.Truncated = &truncated
 	return &this
 }
 
@@ -48,8 +46,6 @@ func NewKgQueryResponseDto() *KgQueryResponseDto {
 // but it doesn't guarantee that properties required by API are set
 func NewKgQueryResponseDtoWithDefaults() *KgQueryResponseDto {
 	this := KgQueryResponseDto{}
-	var truncated bool = false
-	this.Truncated = &truncated
 	return &this
 }
 

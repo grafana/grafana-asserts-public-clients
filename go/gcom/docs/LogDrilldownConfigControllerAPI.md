@@ -32,7 +32,7 @@ import (
 )
 
 func main() {
-	name := "name_example" // string | Name of the log configuration to delete (default to "")
+	name := "name_example" // string | Name of the log configuration to delete
 	xScopeOrgID := "2944" // string | Grafana Tenant/Stack ID (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -51,7 +51,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**name** | **string** | Name of the log configuration to delete | [default to &quot;&quot;]
+**name** | **string** | Name of the log configuration to delete | 
 
 ### Other Parameters
 
@@ -149,7 +149,7 @@ No authorization required
 
 ## ReorderLogConfigPriorities
 
-> TenantLogConfigResponseDto ReorderLogConfigPriorities(ctx).Body(body).XScopeOrgID(xScopeOrgID).Execute()
+> TenantLogConfigResponseDto ReorderLogConfigPriorities(ctx).ReorderLogConfigRequestDto(reorderLogConfigRequestDto).XScopeOrgID(xScopeOrgID).Execute()
 
 Reorder log drilldown configuration priorities
 
@@ -168,12 +168,12 @@ import (
 )
 
 func main() {
-	body := "body_example" // string | 
+	reorderLogConfigRequestDto := *openapiclient.NewReorderLogConfigRequestDto([]openapiclient.LogConfigPriorityDto{*openapiclient.NewLogConfigPriorityDto("Name_example", int32(123))}) // ReorderLogConfigRequestDto | 
 	xScopeOrgID := "2944" // string | Grafana Tenant/Stack ID (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.LogDrilldownConfigControllerAPI.ReorderLogConfigPriorities(context.Background()).Body(body).XScopeOrgID(xScopeOrgID).Execute()
+	resp, r, err := apiClient.LogDrilldownConfigControllerAPI.ReorderLogConfigPriorities(context.Background()).ReorderLogConfigRequestDto(reorderLogConfigRequestDto).XScopeOrgID(xScopeOrgID).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `LogDrilldownConfigControllerAPI.ReorderLogConfigPriorities``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -194,7 +194,7 @@ Other parameters are passed through a pointer to a apiReorderLogConfigPriorities
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **body** | **string** |  | 
+ **reorderLogConfigRequestDto** | [**ReorderLogConfigRequestDto**](ReorderLogConfigRequestDto.md) |  | 
  **xScopeOrgID** | **string** | Grafana Tenant/Stack ID | 
 
 ### Return type
@@ -217,7 +217,7 @@ No authorization required
 
 ## UpsertLogDrilldownConfig
 
-> UpsertLogDrilldownConfig(ctx).Body(body).XScopeOrgID(xScopeOrgID).Execute()
+> UpsertLogDrilldownConfig(ctx).LogDrilldownConfigDto(logDrilldownConfigDto).XScopeOrgID(xScopeOrgID).Execute()
 
 Upsert log drilldown configuration
 
@@ -236,12 +236,12 @@ import (
 )
 
 func main() {
-	body := "body_example" // string | 
+	logDrilldownConfigDto := *openapiclient.NewLogDrilldownConfigDto() // LogDrilldownConfigDto | 
 	xScopeOrgID := "2944" // string | Grafana Tenant/Stack ID (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	r, err := apiClient.LogDrilldownConfigControllerAPI.UpsertLogDrilldownConfig(context.Background()).Body(body).XScopeOrgID(xScopeOrgID).Execute()
+	r, err := apiClient.LogDrilldownConfigControllerAPI.UpsertLogDrilldownConfig(context.Background()).LogDrilldownConfigDto(logDrilldownConfigDto).XScopeOrgID(xScopeOrgID).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `LogDrilldownConfigControllerAPI.UpsertLogDrilldownConfig``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -260,7 +260,7 @@ Other parameters are passed through a pointer to a apiUpsertLogDrilldownConfigRe
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **body** | **string** |  | 
+ **logDrilldownConfigDto** | [**LogDrilldownConfigDto**](LogDrilldownConfigDto.md) |  | 
  **xScopeOrgID** | **string** | Grafana Tenant/Stack ID | 
 
 ### Return type

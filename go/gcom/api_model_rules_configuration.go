@@ -3,7 +3,7 @@ Asserts, Inc
 
 Asserts Public API
 
-API version: 2026.11.17-134232
+API version: 2.236.3
 Contact: support@asserts.ai
 */
 
@@ -375,7 +375,7 @@ func (r ApiGetModelRulesOntologyRequest) XScopeOrgID(xScopeOrgID string) ApiGetM
 	return r
 }
 
-func (r ApiGetModelRulesOntologyRequest) Execute() (map[string]interface{}, *http.Response, error) {
+func (r ApiGetModelRulesOntologyRequest) Execute() (string, *http.Response, error) {
 	return r.ApiService.GetModelRulesOntologyExecute(r)
 }
 
@@ -396,13 +396,13 @@ func (a *ModelRulesConfigurationAPIService) GetModelRulesOntology(ctx context.Co
 
 // Execute executes the request
 //
-//	@return map[string]interface{}
-func (a *ModelRulesConfigurationAPIService) GetModelRulesOntologyExecute(r ApiGetModelRulesOntologyRequest) (map[string]interface{}, *http.Response, error) {
+//	@return string
+func (a *ModelRulesConfigurationAPIService) GetModelRulesOntologyExecute(r ApiGetModelRulesOntologyRequest) (string, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue map[string]interface{}
+		localVarReturnValue string
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ModelRulesConfigurationAPIService.GetModelRulesOntology")
@@ -714,14 +714,14 @@ func (a *ModelRulesConfigurationAPIService) ListModelRulesExecute(r ApiListModel
 }
 
 type ApiPutModelRulesRequest struct {
-	ctx         context.Context
-	ApiService  *ModelRulesConfigurationAPIService
-	body        *string
-	xScopeOrgID *string
+	ctx           context.Context
+	ApiService    *ModelRulesConfigurationAPIService
+	modelRulesDto *ModelRulesDto
+	xScopeOrgID   *string
 }
 
-func (r ApiPutModelRulesRequest) Body(body string) ApiPutModelRulesRequest {
-	r.body = &body
+func (r ApiPutModelRulesRequest) ModelRulesDto(modelRulesDto ModelRulesDto) ApiPutModelRulesRequest {
+	r.modelRulesDto = &modelRulesDto
 	return r
 }
 
@@ -768,8 +768,8 @@ func (a *ModelRulesConfigurationAPIService) PutModelRulesExecute(r ApiPutModelRu
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.body == nil {
-		return nil, reportError("body is required and must be specified")
+	if r.modelRulesDto == nil {
+		return nil, reportError("modelRulesDto is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -793,7 +793,7 @@ func (a *ModelRulesConfigurationAPIService) PutModelRulesExecute(r ApiPutModelRu
 		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Scope-OrgID", r.xScopeOrgID, "")
 	}
 	// body params
-	localVarPostBody = r.body
+	localVarPostBody = r.modelRulesDto
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return nil, err
@@ -844,15 +844,15 @@ func (a *ModelRulesConfigurationAPIService) PutModelRulesExecute(r ApiPutModelRu
 }
 
 type ApiPutModelRulesByNameRequest struct {
-	ctx         context.Context
-	ApiService  *ModelRulesConfigurationAPIService
-	name        string
-	body        *string
-	xScopeOrgID *string
+	ctx           context.Context
+	ApiService    *ModelRulesConfigurationAPIService
+	name          string
+	modelRulesDto *ModelRulesDto
+	xScopeOrgID   *string
 }
 
-func (r ApiPutModelRulesByNameRequest) Body(body string) ApiPutModelRulesByNameRequest {
-	r.body = &body
+func (r ApiPutModelRulesByNameRequest) ModelRulesDto(modelRulesDto ModelRulesDto) ApiPutModelRulesByNameRequest {
+	r.modelRulesDto = &modelRulesDto
 	return r
 }
 
@@ -902,8 +902,8 @@ func (a *ModelRulesConfigurationAPIService) PutModelRulesByNameExecute(r ApiPutM
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.body == nil {
-		return nil, reportError("body is required and must be specified")
+	if r.modelRulesDto == nil {
+		return nil, reportError("modelRulesDto is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -927,7 +927,7 @@ func (a *ModelRulesConfigurationAPIService) PutModelRulesByNameExecute(r ApiPutM
 		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Scope-OrgID", r.xScopeOrgID, "")
 	}
 	// body params
-	localVarPostBody = r.body
+	localVarPostBody = r.modelRulesDto
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return nil, err
@@ -1112,14 +1112,14 @@ func (a *ModelRulesConfigurationAPIService) SearchModelRulesExecute(r ApiSearchM
 }
 
 type ApiValidateModelRulesRequest struct {
-	ctx         context.Context
-	ApiService  *ModelRulesConfigurationAPIService
-	body        *string
-	xScopeOrgID *string
+	ctx           context.Context
+	ApiService    *ModelRulesConfigurationAPIService
+	modelRulesDto *ModelRulesDto
+	xScopeOrgID   *string
 }
 
-func (r ApiValidateModelRulesRequest) Body(body string) ApiValidateModelRulesRequest {
-	r.body = &body
+func (r ApiValidateModelRulesRequest) ModelRulesDto(modelRulesDto ModelRulesDto) ApiValidateModelRulesRequest {
+	r.modelRulesDto = &modelRulesDto
 	return r
 }
 
@@ -1166,8 +1166,8 @@ func (a *ModelRulesConfigurationAPIService) ValidateModelRulesExecute(r ApiValid
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.body == nil {
-		return nil, reportError("body is required and must be specified")
+	if r.modelRulesDto == nil {
+		return nil, reportError("modelRulesDto is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1191,7 +1191,7 @@ func (a *ModelRulesConfigurationAPIService) ValidateModelRulesExecute(r ApiValid
 		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Scope-OrgID", r.xScopeOrgID, "")
 	}
 	// body params
-	localVarPostBody = r.body
+	localVarPostBody = r.modelRulesDto
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return nil, err

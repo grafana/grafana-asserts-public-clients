@@ -30,9 +30,9 @@ import (
 )
 
 func main() {
-	start := "start_example" // string | Start time (milliseconds since epoch) (default to "")
-	end := "end_example" // string | End time (milliseconds since epoch) (default to "")
-	limit := "limit_example" // string | Maximum number of events to return (optional) (default to "")
+	start := int64(789) // int64 | Start time (milliseconds since epoch)
+	end := int64(789) // int64 | End time (milliseconds since epoch)
+	limit := int32(56) // int32 | Maximum number of events to return (optional) (default to 100)
 	xScopeOrgID := "2944" // string | Grafana Tenant/Stack ID (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -58,9 +58,9 @@ Other parameters are passed through a pointer to a apiGetAllEventsRequest struct
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **start** | **string** | Start time (milliseconds since epoch) | [default to &quot;&quot;]
- **end** | **string** | End time (milliseconds since epoch) | [default to &quot;&quot;]
- **limit** | **string** | Maximum number of events to return | [default to &quot;&quot;]
+ **start** | **int64** | Start time (milliseconds since epoch) | 
+ **end** | **int64** | End time (milliseconds since epoch) | 
+ **limit** | **int32** | Maximum number of events to return | [default to 100]
  **xScopeOrgID** | **string** | Grafana Tenant/Stack ID | 
 
 ### Return type
@@ -102,14 +102,14 @@ import (
 )
 
 func main() {
-	entityType := "entityType_example" // string | Entity type (e.g., Service, Pod) (default to "")
-	entityName := "entityName_example" // string | Entity name (default to "")
-	start := "start_example" // string | Start time (milliseconds since epoch) (default to "")
-	end := "end_example" // string | End time (milliseconds since epoch) (default to "")
-	namespace := "namespace_example" // string | Namespace (optional) (default to "")
-	env := "env_example" // string | Environment/cluster (optional) (default to "")
-	site := "site_example" // string | Site (optional) (default to "")
-	limit := "limit_example" // string | Maximum number of events to return (optional) (default to "")
+	entityType := "entityType_example" // string | Entity type (e.g., Service, Pod)
+	entityName := "entityName_example" // string | Entity name
+	start := int64(789) // int64 | Start time (milliseconds since epoch)
+	end := int64(789) // int64 | End time (milliseconds since epoch)
+	namespace := "namespace_example" // string | Namespace (optional)
+	env := "env_example" // string | Environment/cluster (optional)
+	site := "site_example" // string | Site (optional)
+	limit := int32(56) // int32 | Maximum number of events to return (optional) (default to 100)
 	xScopeOrgID := "2944" // string | Grafana Tenant/Stack ID (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -135,14 +135,14 @@ Other parameters are passed through a pointer to a apiGetEntityEventsRequest str
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **entityType** | **string** | Entity type (e.g., Service, Pod) | [default to &quot;&quot;]
- **entityName** | **string** | Entity name | [default to &quot;&quot;]
- **start** | **string** | Start time (milliseconds since epoch) | [default to &quot;&quot;]
- **end** | **string** | End time (milliseconds since epoch) | [default to &quot;&quot;]
- **namespace** | **string** | Namespace | [default to &quot;&quot;]
- **env** | **string** | Environment/cluster | [default to &quot;&quot;]
- **site** | **string** | Site | [default to &quot;&quot;]
- **limit** | **string** | Maximum number of events to return | [default to &quot;&quot;]
+ **entityType** | **string** | Entity type (e.g., Service, Pod) | 
+ **entityName** | **string** | Entity name | 
+ **start** | **int64** | Start time (milliseconds since epoch) | 
+ **end** | **int64** | End time (milliseconds since epoch) | 
+ **namespace** | **string** | Namespace | 
+ **env** | **string** | Environment/cluster | 
+ **site** | **string** | Site | 
+ **limit** | **int32** | Maximum number of events to return | [default to 100]
  **xScopeOrgID** | **string** | Grafana Tenant/Stack ID | 
 
 ### Return type

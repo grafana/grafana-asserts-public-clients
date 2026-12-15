@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Domain** | Pointer to **string** | Domain that owns this relationship type. Omit to use the type&#39;s default: metrics for CONSUMES, CONTROLS, HOSTS, MONITORED_BY, PRODUCES, PROVIDES, ROUTES, RUNS_ON and USES; core for every other type. Owner stamping must be deployed before this field affects discovery. Owner-aware matching must be activated before different owners produce separate edges. | [optional] [default to ""]
-**Type** | **string** | Relation type (e.g., &#39;CALLS&#39;, &#39;HOSTS&#39;, &#39;ROUTES&#39;) | [default to ""]
-**StartEntityType** | **string** | Source entity type | [default to ""]
-**EndEntityType** | **string** | Target entity type | [default to ""]
+**Domain** | Pointer to **string** | Domain that owns this relationship type. Omit to use the type&#39;s default: metrics for CONSUMES, CONTROLS, HOSTS, MONITORED_BY, PRODUCES, PROVIDES, ROUTES, RUNS_ON and USES; core for every other type. Owner stamping must be deployed before this field affects discovery. Owner-aware matching must be activated before different owners produce separate edges. | [optional] 
+**Type** | **string** | Relation type (e.g., &#39;CALLS&#39;, &#39;HOSTS&#39;, &#39;ROUTES&#39;) | 
+**StartEntityType** | **string** | Source entity type | 
+**EndEntityType** | **string** | Target entity type | 
 **DefinedBy** | [**RelationRuleDtoDefinedBy**](RelationRuleDtoDefinedBy.md) |  | 
 
 ## Methods

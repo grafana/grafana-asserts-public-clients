@@ -3,7 +3,7 @@ Asserts, Inc
 
 Asserts Public API
 
-API version: 2026.11.17-134232
+API version: 2.236.3
 Contact: support@asserts.ai
 */
 
@@ -25,26 +25,26 @@ type KubernetesEventsAPIService service
 type ApiGetAllEventsRequest struct {
 	ctx         context.Context
 	ApiService  *KubernetesEventsAPIService
-	start       *string
-	end         *string
-	limit       *string
+	start       *int64
+	end         *int64
+	limit       *int32
 	xScopeOrgID *string
 }
 
 // Start time (milliseconds since epoch)
-func (r ApiGetAllEventsRequest) Start(start string) ApiGetAllEventsRequest {
+func (r ApiGetAllEventsRequest) Start(start int64) ApiGetAllEventsRequest {
 	r.start = &start
 	return r
 }
 
 // End time (milliseconds since epoch)
-func (r ApiGetAllEventsRequest) End(end string) ApiGetAllEventsRequest {
+func (r ApiGetAllEventsRequest) End(end int64) ApiGetAllEventsRequest {
 	r.end = &end
 	return r
 }
 
 // Maximum number of events to return
-func (r ApiGetAllEventsRequest) Limit(limit string) ApiGetAllEventsRequest {
+func (r ApiGetAllEventsRequest) Limit(limit int32) ApiGetAllEventsRequest {
 	r.limit = &limit
 	return r
 }
@@ -107,7 +107,7 @@ func (a *KubernetesEventsAPIService) GetAllEventsExecute(r ApiGetAllEventsReques
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "")
 	} else {
-		var defaultValue string = ""
+		var defaultValue int32 = 100
 		r.limit = &defaultValue
 	}
 	// to determine the Content-Type header
@@ -172,12 +172,12 @@ type ApiGetEntityEventsRequest struct {
 	ApiService  *KubernetesEventsAPIService
 	entityType  *string
 	entityName  *string
-	start       *string
-	end         *string
+	start       *int64
+	end         *int64
 	namespace   *string
 	env         *string
 	site        *string
-	limit       *string
+	limit       *int32
 	xScopeOrgID *string
 }
 
@@ -194,13 +194,13 @@ func (r ApiGetEntityEventsRequest) EntityName(entityName string) ApiGetEntityEve
 }
 
 // Start time (milliseconds since epoch)
-func (r ApiGetEntityEventsRequest) Start(start string) ApiGetEntityEventsRequest {
+func (r ApiGetEntityEventsRequest) Start(start int64) ApiGetEntityEventsRequest {
 	r.start = &start
 	return r
 }
 
 // End time (milliseconds since epoch)
-func (r ApiGetEntityEventsRequest) End(end string) ApiGetEntityEventsRequest {
+func (r ApiGetEntityEventsRequest) End(end int64) ApiGetEntityEventsRequest {
 	r.end = &end
 	return r
 }
@@ -224,7 +224,7 @@ func (r ApiGetEntityEventsRequest) Site(site string) ApiGetEntityEventsRequest {
 }
 
 // Maximum number of events to return
-func (r ApiGetEntityEventsRequest) Limit(limit string) ApiGetEntityEventsRequest {
+func (r ApiGetEntityEventsRequest) Limit(limit int32) ApiGetEntityEventsRequest {
 	r.limit = &limit
 	return r
 }
@@ -292,28 +292,19 @@ func (a *KubernetesEventsAPIService) GetEntityEventsExecute(r ApiGetEntityEvents
 	parameterAddToHeaderOrQuery(localVarQueryParams, "entity_name", r.entityName, "")
 	if r.namespace != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "namespace", r.namespace, "")
-	} else {
-		var defaultValue string = ""
-		r.namespace = &defaultValue
 	}
 	if r.env != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "env", r.env, "")
-	} else {
-		var defaultValue string = ""
-		r.env = &defaultValue
 	}
 	if r.site != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "site", r.site, "")
-	} else {
-		var defaultValue string = ""
-		r.site = &defaultValue
 	}
 	parameterAddToHeaderOrQuery(localVarQueryParams, "start", r.start, "")
 	parameterAddToHeaderOrQuery(localVarQueryParams, "end", r.end, "")
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "")
 	} else {
-		var defaultValue string = ""
+		var defaultValue int32 = 100
 		r.limit = &defaultValue
 	}
 	// to determine the Content-Type header

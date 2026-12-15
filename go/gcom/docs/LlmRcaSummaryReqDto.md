@@ -13,6 +13,8 @@ Name | Type | Description | Notes
 **HideAssertionsPresentMoreThanPercentageOfTime** | Pointer to **int32** |  | [optional] 
 **IncludeSuggestions** | Pointer to **bool** |  | [optional] 
 **IncludeRcaPatterns** | Pointer to **bool** |  | [optional] 
+**IncludeHealthStates** | Pointer to **bool** |  | [optional] 
+**IncludeTimelineFields** | Pointer to **bool** |  | [optional] 
 
 ## Methods
 
@@ -252,6 +254,56 @@ SetIncludeRcaPatterns sets IncludeRcaPatterns field to given value.
 `func (o *LlmRcaSummaryReqDto) HasIncludeRcaPatterns() bool`
 
 HasIncludeRcaPatterns returns a boolean if a field has been set.
+
+### GetIncludeHealthStates
+
+`func (o *LlmRcaSummaryReqDto) GetIncludeHealthStates() bool`
+
+GetIncludeHealthStates returns the IncludeHealthStates field if non-nil, zero value otherwise.
+
+### GetIncludeHealthStatesOk
+
+`func (o *LlmRcaSummaryReqDto) GetIncludeHealthStatesOk() (*bool, bool)`
+
+GetIncludeHealthStatesOk returns a tuple with the IncludeHealthStates field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIncludeHealthStates
+
+`func (o *LlmRcaSummaryReqDto) SetIncludeHealthStates(v bool)`
+
+SetIncludeHealthStates sets IncludeHealthStates field to given value.
+
+### HasIncludeHealthStates
+
+`func (o *LlmRcaSummaryReqDto) HasIncludeHealthStates() bool`
+
+HasIncludeHealthStates returns a boolean if a field has been set.
+
+### GetIncludeTimelineFields
+
+`func (o *LlmRcaSummaryReqDto) GetIncludeTimelineFields() bool`
+
+GetIncludeTimelineFields returns the IncludeTimelineFields field if non-nil, zero value otherwise.
+
+### GetIncludeTimelineFieldsOk
+
+`func (o *LlmRcaSummaryReqDto) GetIncludeTimelineFieldsOk() (*bool, bool)`
+
+GetIncludeTimelineFieldsOk returns a tuple with the IncludeTimelineFields field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIncludeTimelineFields
+
+`func (o *LlmRcaSummaryReqDto) SetIncludeTimelineFields(v bool)`
+
+SetIncludeTimelineFields sets IncludeTimelineFields field to given value.
+
+### HasIncludeTimelineFields
+
+`func (o *LlmRcaSummaryReqDto) HasIncludeTimelineFields() bool`
+
+HasIncludeTimelineFields returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

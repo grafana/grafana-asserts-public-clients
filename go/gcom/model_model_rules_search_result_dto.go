@@ -3,7 +3,7 @@ Asserts, Inc
 
 Asserts Public API
 
-API version: 2026.11.17-134232
+API version: 2.236.3
 Contact: support@asserts.ai
 */
 
@@ -35,8 +35,6 @@ type _ModelRulesSearchResultDto ModelRulesSearchResultDto
 // will change when the set of required properties is changed
 func NewModelRulesSearchResultDto() *ModelRulesSearchResultDto {
 	this := ModelRulesSearchResultDto{}
-	var query string = ""
-	this.Query = &query
 	return &this
 }
 
@@ -45,8 +43,6 @@ func NewModelRulesSearchResultDto() *ModelRulesSearchResultDto {
 // but it doesn't guarantee that properties required by API are set
 func NewModelRulesSearchResultDtoWithDefaults() *ModelRulesSearchResultDto {
 	this := ModelRulesSearchResultDto{}
-	var query string = ""
-	this.Query = &query
 	return &this
 }
 

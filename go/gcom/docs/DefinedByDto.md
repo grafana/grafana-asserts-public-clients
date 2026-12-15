@@ -5,8 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **StaticProperties** | Pointer to **map[string]interface{}** | Static properties to attach to the relation | [optional] 
-**StartDomain** | Pointer to **string** | KG domain the start entity must be in. Omit to address the default telemetry domain — omitting the field is the only spelling for it, so the reserved telemetry domain values are rejected here rather than treated as the default. Set this to bind entities written through the KG Write API, which can never live in the default domain. Required when the endpoint type is declared only by a published kg schema and not by any entity rule, since without it the rule would be accepted and then match nothing. PROPERTY_MATCH only — rejected on a METRICS relation. | [optional] [default to ""]
-**EndDomain** | Pointer to **string** | KG domain the end entity must be in. Same semantics as startDomain. | [optional] [default to ""]
+**StartDomain** | Pointer to **string** | KG domain the start entity must be in. Omit to address the default telemetry domain — omitting the field is the only spelling for it, so the reserved telemetry domain values are rejected here rather than treated as the default. Set this to bind entities written through the KG Write API, which can never live in the default domain. Required when the endpoint type is declared only by a published kg schema and not by any entity rule, since without it the rule would be accepted and then match nothing. PROPERTY_MATCH only — rejected on a METRICS relation. | [optional] 
+**EndDomain** | Pointer to **string** | KG domain the end entity must be in. Same semantics as startDomain. | [optional] 
 **Source** | **string** |  | 
 
 ## Methods

@@ -9,10 +9,10 @@ Name | Type | Description | Notes
 **Selector** | Pointer to **string** |  | [optional] 
 **Dataset** | Pointer to **string** |  | [optional] 
 **Base** | Pointer to **bool** |  | [optional] 
-**Rules** | Pointer to [**[]MimirRelabelRule**](MimirRelabelRule.md) |  | [optional] 
+**Rules** | Pointer to [**MimirRelabelRuleGroupRules**](MimirRelabelRuleGroupRules.md) |  | [optional] 
 **VendorLookupQuery** | Pointer to **string** |  | [optional] 
-**MetricRegex** | Pointer to **[]string** |  | [optional] 
-**SanityMetricRegex** | Pointer to **[]string** |  | [optional] 
+**MetricRegex** | Pointer to [**MimirRelabelRuleGroupMetricRegex**](MimirRelabelRuleGroupMetricRegex.md) |  | [optional] 
+**SanityMetricRegex** | Pointer to [**ImmutableListString**](ImmutableListString.md) |  | [optional] 
 
 ## Methods
 
@@ -160,20 +160,20 @@ HasBase returns a boolean if a field has been set.
 
 ### GetRules
 
-`func (o *MimirRelabelRuleGroup) GetRules() []MimirRelabelRule`
+`func (o *MimirRelabelRuleGroup) GetRules() MimirRelabelRuleGroupRules`
 
 GetRules returns the Rules field if non-nil, zero value otherwise.
 
 ### GetRulesOk
 
-`func (o *MimirRelabelRuleGroup) GetRulesOk() (*[]MimirRelabelRule, bool)`
+`func (o *MimirRelabelRuleGroup) GetRulesOk() (*MimirRelabelRuleGroupRules, bool)`
 
 GetRulesOk returns a tuple with the Rules field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRules
 
-`func (o *MimirRelabelRuleGroup) SetRules(v []MimirRelabelRule)`
+`func (o *MimirRelabelRuleGroup) SetRules(v MimirRelabelRuleGroupRules)`
 
 SetRules sets Rules field to given value.
 
@@ -210,20 +210,20 @@ HasVendorLookupQuery returns a boolean if a field has been set.
 
 ### GetMetricRegex
 
-`func (o *MimirRelabelRuleGroup) GetMetricRegex() []string`
+`func (o *MimirRelabelRuleGroup) GetMetricRegex() MimirRelabelRuleGroupMetricRegex`
 
 GetMetricRegex returns the MetricRegex field if non-nil, zero value otherwise.
 
 ### GetMetricRegexOk
 
-`func (o *MimirRelabelRuleGroup) GetMetricRegexOk() (*[]string, bool)`
+`func (o *MimirRelabelRuleGroup) GetMetricRegexOk() (*MimirRelabelRuleGroupMetricRegex, bool)`
 
 GetMetricRegexOk returns a tuple with the MetricRegex field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMetricRegex
 
-`func (o *MimirRelabelRuleGroup) SetMetricRegex(v []string)`
+`func (o *MimirRelabelRuleGroup) SetMetricRegex(v MimirRelabelRuleGroupMetricRegex)`
 
 SetMetricRegex sets MetricRegex field to given value.
 
@@ -235,20 +235,20 @@ HasMetricRegex returns a boolean if a field has been set.
 
 ### GetSanityMetricRegex
 
-`func (o *MimirRelabelRuleGroup) GetSanityMetricRegex() []string`
+`func (o *MimirRelabelRuleGroup) GetSanityMetricRegex() ImmutableListString`
 
 GetSanityMetricRegex returns the SanityMetricRegex field if non-nil, zero value otherwise.
 
 ### GetSanityMetricRegexOk
 
-`func (o *MimirRelabelRuleGroup) GetSanityMetricRegexOk() (*[]string, bool)`
+`func (o *MimirRelabelRuleGroup) GetSanityMetricRegexOk() (*ImmutableListString, bool)`
 
 GetSanityMetricRegexOk returns a tuple with the SanityMetricRegex field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSanityMetricRegex
 
-`func (o *MimirRelabelRuleGroup) SetSanityMetricRegex(v []string)`
+`func (o *MimirRelabelRuleGroup) SetSanityMetricRegex(v ImmutableListString)`
 
 SetSanityMetricRegex sets SanityMetricRegex field to given value.
 

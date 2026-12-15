@@ -3,7 +3,7 @@ Asserts, Inc
 
 Asserts Public API
 
-API version: 2026.11.17-134232
+API version: 2.236.3
 Contact: support@asserts.ai
 */
 
@@ -41,13 +41,15 @@ var (
 	queryDescape    = strings.NewReplacer("%5B", "[", "%5D", "]")
 )
 
-// APIClient manages communication with the Asserts, Inc API v2026.11.17-134232
+// APIClient manages communication with the Asserts, Inc API v2.236.3
 // In most cases there should be only one, shared, APIClient.
 type APIClient struct {
 	cfg    *Configuration
 	common service // Reuse a single struct instead of allocating one for each service on the heap.
 
 	// API Services
+
+	AdaptiveTracesConfigControllerAPI *AdaptiveTracesConfigControllerAPIService
 
 	AlertConfigurationAPI *AlertConfigurationAPIService
 
@@ -85,13 +87,19 @@ type APIClient struct {
 
 	EntityControllerAPI *EntityControllerAPIService
 
+	EntityDisplayNamesConfigControllerAPI *EntityDisplayNamesConfigControllerAPIService
+
 	EntityKpiControllerAPI *EntityKpiControllerAPIService
+
+	EntityNamesControllerAPI *EntityNamesControllerAPIService
 
 	EntityScopeControllerAPI *EntityScopeControllerAPIService
 
 	EntityTypeControllerAPI *EntityTypeControllerAPIService
 
 	ExternalLoggingControllerAPI *ExternalLoggingControllerAPIService
+
+	GraphAgentReviewControllerAPI *GraphAgentReviewControllerAPIService
 
 	GraphDisplayConfigControllerAPI *GraphDisplayConfigControllerAPIService
 
@@ -120,6 +128,8 @@ type APIClient struct {
 	MimirRelabelRulesConfigControllerAPI *MimirRelabelRulesConfigControllerAPIService
 
 	ModelMappingControllerAPI *ModelMappingControllerAPIService
+
+	ModelRulePreviewControllerAPI *ModelRulePreviewControllerAPIService
 
 	ModelRulesConfigurationAPI *ModelRulesConfigurationAPIService
 
@@ -180,6 +190,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.common.client = c
 
 	// API Services
+	c.AdaptiveTracesConfigControllerAPI = (*AdaptiveTracesConfigControllerAPIService)(&c.common)
 	c.AlertConfigurationAPI = (*AlertConfigurationAPIService)(&c.common)
 	c.AlertEntityControllerAPI = (*AlertEntityControllerAPIService)(&c.common)
 	c.AssertionInfoControllerAPI = (*AssertionInfoControllerAPIService)(&c.common)
@@ -198,10 +209,13 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.EntityAssertionsControllerAPI = (*EntityAssertionsControllerAPIService)(&c.common)
 	c.EntityAssertionsLookupControllerAPI = (*EntityAssertionsLookupControllerAPIService)(&c.common)
 	c.EntityControllerAPI = (*EntityControllerAPIService)(&c.common)
+	c.EntityDisplayNamesConfigControllerAPI = (*EntityDisplayNamesConfigControllerAPIService)(&c.common)
 	c.EntityKpiControllerAPI = (*EntityKpiControllerAPIService)(&c.common)
+	c.EntityNamesControllerAPI = (*EntityNamesControllerAPIService)(&c.common)
 	c.EntityScopeControllerAPI = (*EntityScopeControllerAPIService)(&c.common)
 	c.EntityTypeControllerAPI = (*EntityTypeControllerAPIService)(&c.common)
 	c.ExternalLoggingControllerAPI = (*ExternalLoggingControllerAPIService)(&c.common)
+	c.GraphAgentReviewControllerAPI = (*GraphAgentReviewControllerAPIService)(&c.common)
 	c.GraphDisplayConfigControllerAPI = (*GraphDisplayConfigControllerAPIService)(&c.common)
 	c.IncidentControllerAPI = (*IncidentControllerAPIService)(&c.common)
 	c.KgQueryControllerAPI = (*KgQueryControllerAPIService)(&c.common)
@@ -216,6 +230,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.MetricDrilldownConfigControllerAPI = (*MetricDrilldownConfigControllerAPIService)(&c.common)
 	c.MimirRelabelRulesConfigControllerAPI = (*MimirRelabelRulesConfigControllerAPIService)(&c.common)
 	c.ModelMappingControllerAPI = (*ModelMappingControllerAPIService)(&c.common)
+	c.ModelRulePreviewControllerAPI = (*ModelRulePreviewControllerAPIService)(&c.common)
 	c.ModelRulesConfigurationAPI = (*ModelRulesConfigurationAPIService)(&c.common)
 	c.MonitoringStatusControllerAPI = (*MonitoringStatusControllerAPIService)(&c.common)
 	c.PinnedFiltersConfigControllerAPI = (*PinnedFiltersConfigControllerAPIService)(&c.common)

@@ -8,6 +8,9 @@ Name | Type | Description | Notes
 **Category** | Pointer to **string** |  | [optional] 
 **AlertName** | Pointer to **string** |  | [optional] 
 **Onset** | Pointer to **int64** |  | [optional] 
+**Until** | Pointer to **interface{}** |  | [optional] 
+**PeakSeverity** | Pointer to **string** |  | [optional] 
+**Presence** | Pointer to **float64** |  | [optional] 
 **HealthStates** | Pointer to [**[]LlmRcaAssertionStateDto**](LlmRcaAssertionStateDto.md) |  | [optional] 
 **Labels** | Pointer to **[]map[string]string** |  | [optional] 
 **NestedTimelines** | Pointer to [**[]LlmRcaAssertionTimelineItemDto**](LlmRcaAssertionTimelineItemDto.md) |  | [optional] 
@@ -130,6 +133,91 @@ SetOnset sets Onset field to given value.
 `func (o *LlmRcaAssertionTimelineItemDto) HasOnset() bool`
 
 HasOnset returns a boolean if a field has been set.
+
+### GetUntil
+
+`func (o *LlmRcaAssertionTimelineItemDto) GetUntil() interface{}`
+
+GetUntil returns the Until field if non-nil, zero value otherwise.
+
+### GetUntilOk
+
+`func (o *LlmRcaAssertionTimelineItemDto) GetUntilOk() (*interface{}, bool)`
+
+GetUntilOk returns a tuple with the Until field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUntil
+
+`func (o *LlmRcaAssertionTimelineItemDto) SetUntil(v interface{})`
+
+SetUntil sets Until field to given value.
+
+### HasUntil
+
+`func (o *LlmRcaAssertionTimelineItemDto) HasUntil() bool`
+
+HasUntil returns a boolean if a field has been set.
+
+### SetUntilNil
+
+`func (o *LlmRcaAssertionTimelineItemDto) SetUntilNil(b bool)`
+
+ SetUntilNil sets the value for Until to be an explicit nil
+
+### UnsetUntil
+`func (o *LlmRcaAssertionTimelineItemDto) UnsetUntil()`
+
+UnsetUntil ensures that no value is present for Until, not even an explicit nil
+### GetPeakSeverity
+
+`func (o *LlmRcaAssertionTimelineItemDto) GetPeakSeverity() string`
+
+GetPeakSeverity returns the PeakSeverity field if non-nil, zero value otherwise.
+
+### GetPeakSeverityOk
+
+`func (o *LlmRcaAssertionTimelineItemDto) GetPeakSeverityOk() (*string, bool)`
+
+GetPeakSeverityOk returns a tuple with the PeakSeverity field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPeakSeverity
+
+`func (o *LlmRcaAssertionTimelineItemDto) SetPeakSeverity(v string)`
+
+SetPeakSeverity sets PeakSeverity field to given value.
+
+### HasPeakSeverity
+
+`func (o *LlmRcaAssertionTimelineItemDto) HasPeakSeverity() bool`
+
+HasPeakSeverity returns a boolean if a field has been set.
+
+### GetPresence
+
+`func (o *LlmRcaAssertionTimelineItemDto) GetPresence() float64`
+
+GetPresence returns the Presence field if non-nil, zero value otherwise.
+
+### GetPresenceOk
+
+`func (o *LlmRcaAssertionTimelineItemDto) GetPresenceOk() (*float64, bool)`
+
+GetPresenceOk returns a tuple with the Presence field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPresence
+
+`func (o *LlmRcaAssertionTimelineItemDto) SetPresence(v float64)`
+
+SetPresence sets Presence field to given value.
+
+### HasPresence
+
+`func (o *LlmRcaAssertionTimelineItemDto) HasPresence() bool`
+
+HasPresence returns a boolean if a field has been set.
 
 ### GetHealthStates
 

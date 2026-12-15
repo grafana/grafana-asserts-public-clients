@@ -6,11 +6,11 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Generated** | Pointer to [**VersionedMimirRelabelRuleGroup**](VersionedMimirRelabelRuleGroup.md) |  | [optional] 
 **Prologue** | Pointer to [**VersionedMimirRelabelRuleGroup**](VersionedMimirRelabelRuleGroup.md) |  | [optional] 
-**Vendor** | Pointer to [**[]VersionedMimirRelabelRuleGroup**](VersionedMimirRelabelRuleGroup.md) |  | [optional] 
-**Base** | Pointer to [**[]VersionedMimirRelabelRuleGroup**](VersionedMimirRelabelRuleGroup.md) |  | [optional] 
+**Vendor** | Pointer to [**VersionedMimirRelabelRulesPayloadVendor**](VersionedMimirRelabelRulesPayloadVendor.md) |  | [optional] 
+**Base** | Pointer to [**ImmutableListVersionedMimirRelabelRuleGroup**](ImmutableListVersionedMimirRelabelRuleGroup.md) |  | [optional] 
 **Epilogue** | Pointer to [**VersionedMimirRelabelRuleGroup**](VersionedMimirRelabelRuleGroup.md) |  | [optional] 
-**ModelMapped** | Pointer to [**[]VersionedMimirRelabelRuleGroup**](VersionedMimirRelabelRuleGroup.md) |  | [optional] 
-**BaseGroups** | Pointer to **[]string** |  | [optional] 
+**ModelMapped** | Pointer to [**ImmutableListVersionedMimirRelabelRuleGroup**](ImmutableListVersionedMimirRelabelRuleGroup.md) |  | [optional] 
+**BaseGroups** | Pointer to [**VersionedMimirRelabelRulesPayloadBaseGroups**](VersionedMimirRelabelRulesPayloadBaseGroups.md) |  | [optional] 
 
 ## Methods
 
@@ -83,20 +83,20 @@ HasPrologue returns a boolean if a field has been set.
 
 ### GetVendor
 
-`func (o *VersionedMimirRelabelRulesPayload) GetVendor() []VersionedMimirRelabelRuleGroup`
+`func (o *VersionedMimirRelabelRulesPayload) GetVendor() VersionedMimirRelabelRulesPayloadVendor`
 
 GetVendor returns the Vendor field if non-nil, zero value otherwise.
 
 ### GetVendorOk
 
-`func (o *VersionedMimirRelabelRulesPayload) GetVendorOk() (*[]VersionedMimirRelabelRuleGroup, bool)`
+`func (o *VersionedMimirRelabelRulesPayload) GetVendorOk() (*VersionedMimirRelabelRulesPayloadVendor, bool)`
 
 GetVendorOk returns a tuple with the Vendor field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetVendor
 
-`func (o *VersionedMimirRelabelRulesPayload) SetVendor(v []VersionedMimirRelabelRuleGroup)`
+`func (o *VersionedMimirRelabelRulesPayload) SetVendor(v VersionedMimirRelabelRulesPayloadVendor)`
 
 SetVendor sets Vendor field to given value.
 
@@ -108,20 +108,20 @@ HasVendor returns a boolean if a field has been set.
 
 ### GetBase
 
-`func (o *VersionedMimirRelabelRulesPayload) GetBase() []VersionedMimirRelabelRuleGroup`
+`func (o *VersionedMimirRelabelRulesPayload) GetBase() ImmutableListVersionedMimirRelabelRuleGroup`
 
 GetBase returns the Base field if non-nil, zero value otherwise.
 
 ### GetBaseOk
 
-`func (o *VersionedMimirRelabelRulesPayload) GetBaseOk() (*[]VersionedMimirRelabelRuleGroup, bool)`
+`func (o *VersionedMimirRelabelRulesPayload) GetBaseOk() (*ImmutableListVersionedMimirRelabelRuleGroup, bool)`
 
 GetBaseOk returns a tuple with the Base field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetBase
 
-`func (o *VersionedMimirRelabelRulesPayload) SetBase(v []VersionedMimirRelabelRuleGroup)`
+`func (o *VersionedMimirRelabelRulesPayload) SetBase(v ImmutableListVersionedMimirRelabelRuleGroup)`
 
 SetBase sets Base field to given value.
 
@@ -158,20 +158,20 @@ HasEpilogue returns a boolean if a field has been set.
 
 ### GetModelMapped
 
-`func (o *VersionedMimirRelabelRulesPayload) GetModelMapped() []VersionedMimirRelabelRuleGroup`
+`func (o *VersionedMimirRelabelRulesPayload) GetModelMapped() ImmutableListVersionedMimirRelabelRuleGroup`
 
 GetModelMapped returns the ModelMapped field if non-nil, zero value otherwise.
 
 ### GetModelMappedOk
 
-`func (o *VersionedMimirRelabelRulesPayload) GetModelMappedOk() (*[]VersionedMimirRelabelRuleGroup, bool)`
+`func (o *VersionedMimirRelabelRulesPayload) GetModelMappedOk() (*ImmutableListVersionedMimirRelabelRuleGroup, bool)`
 
 GetModelMappedOk returns a tuple with the ModelMapped field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetModelMapped
 
-`func (o *VersionedMimirRelabelRulesPayload) SetModelMapped(v []VersionedMimirRelabelRuleGroup)`
+`func (o *VersionedMimirRelabelRulesPayload) SetModelMapped(v ImmutableListVersionedMimirRelabelRuleGroup)`
 
 SetModelMapped sets ModelMapped field to given value.
 
@@ -183,20 +183,20 @@ HasModelMapped returns a boolean if a field has been set.
 
 ### GetBaseGroups
 
-`func (o *VersionedMimirRelabelRulesPayload) GetBaseGroups() []string`
+`func (o *VersionedMimirRelabelRulesPayload) GetBaseGroups() VersionedMimirRelabelRulesPayloadBaseGroups`
 
 GetBaseGroups returns the BaseGroups field if non-nil, zero value otherwise.
 
 ### GetBaseGroupsOk
 
-`func (o *VersionedMimirRelabelRulesPayload) GetBaseGroupsOk() (*[]string, bool)`
+`func (o *VersionedMimirRelabelRulesPayload) GetBaseGroupsOk() (*VersionedMimirRelabelRulesPayloadBaseGroups, bool)`
 
 GetBaseGroupsOk returns a tuple with the BaseGroups field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetBaseGroups
 
-`func (o *VersionedMimirRelabelRulesPayload) SetBaseGroups(v []string)`
+`func (o *VersionedMimirRelabelRulesPayload) SetBaseGroups(v VersionedMimirRelabelRulesPayloadBaseGroups)`
 
 SetBaseGroups sets BaseGroups field to given value.
 

@@ -3,7 +3,7 @@ Asserts, Inc
 
 Asserts Public API
 
-API version: 2026.11.17-134232
+API version: 2.236.3
 Contact: support@asserts.ai
 */
 
@@ -40,6 +40,8 @@ func (r ApiDeleteConfigRequest) Execute() (*http.Response, error) {
 
 /*
 DeleteConfig Delete retained label config for the current tenant
+
+Discards the tenant's retained-label validation results and any queued validation.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ApiDeleteConfigRequest
@@ -250,6 +252,8 @@ func (r ApiPutConfigRequest) Execute() (*http.Response, error) {
 
 /*
 PutConfig Create or update retained label config for the current tenant
+
+A changed label set discards the tenant's retained-label validation results and queues validation of its rules again in the background; a failure there does not fail the save.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ApiPutConfigRequest

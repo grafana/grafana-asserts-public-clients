@@ -49,6 +49,20 @@ func Test_kgwrite_KnowledgeGraphWriteAPIAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test KnowledgeGraphWriteAPIAPIService PatchEntity", func(t *testing.T) {
+
+		t.Skip("skip test") // remove to run test
+
+		var namespace string
+
+		resp, httpRes, err := apiClient.KnowledgeGraphWriteAPIAPI.PatchEntity(context.Background(), namespace).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test KnowledgeGraphWriteAPIAPIService UpsertEntity", func(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test

@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Version** | Pointer to **string** |  | [optional] 
-**Rules** | Pointer to [**[]PrometheusRules**](PrometheusRules.md) |  | [optional] 
+**Rules** | Pointer to [**VersionedRulesPayloadRules**](VersionedRulesPayloadRules.md) |  | [optional] 
 
 ## Methods
 
@@ -53,20 +53,20 @@ HasVersion returns a boolean if a field has been set.
 
 ### GetRules
 
-`func (o *VersionedRulesPayload) GetRules() []PrometheusRules`
+`func (o *VersionedRulesPayload) GetRules() VersionedRulesPayloadRules`
 
 GetRules returns the Rules field if non-nil, zero value otherwise.
 
 ### GetRulesOk
 
-`func (o *VersionedRulesPayload) GetRulesOk() (*[]PrometheusRules, bool)`
+`func (o *VersionedRulesPayload) GetRulesOk() (*VersionedRulesPayloadRules, bool)`
 
 GetRulesOk returns a tuple with the Rules field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRules
 
-`func (o *VersionedRulesPayload) SetRules(v []PrometheusRules)`
+`func (o *VersionedRulesPayload) SetRules(v VersionedRulesPayloadRules)`
 
 SetRules sets Rules field to given value.
 

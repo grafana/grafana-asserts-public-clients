@@ -3,7 +3,7 @@ Asserts, Inc
 
 Asserts Public API
 
-API version: 2026.11.17-134232
+API version: 2.236.3
 Contact: support@asserts.ai
 */
 
@@ -24,6 +24,9 @@ type LlmRcaAssertionTimelineItemDto struct {
 	Category             *string                          `json:"category,omitempty"`
 	AlertName            *string                          `json:"alertName,omitempty"`
 	Onset                *int64                           `json:"onset,omitempty"`
+	Until                interface{}                      `json:"until,omitempty"`
+	PeakSeverity         *string                          `json:"peakSeverity,omitempty"`
+	Presence             *float64                         `json:"presence,omitempty"`
 	HealthStates         []LlmRcaAssertionStateDto        `json:"healthStates,omitempty"`
 	Labels               []map[string]string              `json:"labels,omitempty"`
 	NestedTimelines      []LlmRcaAssertionTimelineItemDto `json:"nestedTimelines,omitempty"`
@@ -177,6 +180,103 @@ func (o *LlmRcaAssertionTimelineItemDto) SetOnset(v int64) {
 	o.Onset = &v
 }
 
+// GetUntil returns the Until field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *LlmRcaAssertionTimelineItemDto) GetUntil() interface{} {
+	if o == nil {
+		var ret interface{}
+		return ret
+	}
+	return o.Until
+}
+
+// GetUntilOk returns a tuple with the Until field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *LlmRcaAssertionTimelineItemDto) GetUntilOk() (*interface{}, bool) {
+	if o == nil || IsNil(o.Until) {
+		return nil, false
+	}
+	return &o.Until, true
+}
+
+// HasUntil returns a boolean if a field has been set.
+func (o *LlmRcaAssertionTimelineItemDto) HasUntil() bool {
+	if o != nil && !IsNil(o.Until) {
+		return true
+	}
+
+	return false
+}
+
+// SetUntil gets a reference to the given interface{} and assigns it to the Until field.
+func (o *LlmRcaAssertionTimelineItemDto) SetUntil(v interface{}) {
+	o.Until = v
+}
+
+// GetPeakSeverity returns the PeakSeverity field value if set, zero value otherwise.
+func (o *LlmRcaAssertionTimelineItemDto) GetPeakSeverity() string {
+	if o == nil || IsNil(o.PeakSeverity) {
+		var ret string
+		return ret
+	}
+	return *o.PeakSeverity
+}
+
+// GetPeakSeverityOk returns a tuple with the PeakSeverity field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *LlmRcaAssertionTimelineItemDto) GetPeakSeverityOk() (*string, bool) {
+	if o == nil || IsNil(o.PeakSeverity) {
+		return nil, false
+	}
+	return o.PeakSeverity, true
+}
+
+// HasPeakSeverity returns a boolean if a field has been set.
+func (o *LlmRcaAssertionTimelineItemDto) HasPeakSeverity() bool {
+	if o != nil && !IsNil(o.PeakSeverity) {
+		return true
+	}
+
+	return false
+}
+
+// SetPeakSeverity gets a reference to the given string and assigns it to the PeakSeverity field.
+func (o *LlmRcaAssertionTimelineItemDto) SetPeakSeverity(v string) {
+	o.PeakSeverity = &v
+}
+
+// GetPresence returns the Presence field value if set, zero value otherwise.
+func (o *LlmRcaAssertionTimelineItemDto) GetPresence() float64 {
+	if o == nil || IsNil(o.Presence) {
+		var ret float64
+		return ret
+	}
+	return *o.Presence
+}
+
+// GetPresenceOk returns a tuple with the Presence field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *LlmRcaAssertionTimelineItemDto) GetPresenceOk() (*float64, bool) {
+	if o == nil || IsNil(o.Presence) {
+		return nil, false
+	}
+	return o.Presence, true
+}
+
+// HasPresence returns a boolean if a field has been set.
+func (o *LlmRcaAssertionTimelineItemDto) HasPresence() bool {
+	if o != nil && !IsNil(o.Presence) {
+		return true
+	}
+
+	return false
+}
+
+// SetPresence gets a reference to the given float64 and assigns it to the Presence field.
+func (o *LlmRcaAssertionTimelineItemDto) SetPresence(v float64) {
+	o.Presence = &v
+}
+
 // GetHealthStates returns the HealthStates field value if set, zero value otherwise.
 func (o *LlmRcaAssertionTimelineItemDto) GetHealthStates() []LlmRcaAssertionStateDto {
 	if o == nil || IsNil(o.HealthStates) {
@@ -295,6 +395,15 @@ func (o LlmRcaAssertionTimelineItemDto) ToMap() (map[string]interface{}, error) 
 	if !IsNil(o.Onset) {
 		toSerialize["onset"] = o.Onset
 	}
+	if o.Until != nil {
+		toSerialize["until"] = o.Until
+	}
+	if !IsNil(o.PeakSeverity) {
+		toSerialize["peakSeverity"] = o.PeakSeverity
+	}
+	if !IsNil(o.Presence) {
+		toSerialize["presence"] = o.Presence
+	}
 	if !IsNil(o.HealthStates) {
 		toSerialize["healthStates"] = o.HealthStates
 	}
@@ -330,6 +439,9 @@ func (o *LlmRcaAssertionTimelineItemDto) UnmarshalJSON(data []byte) (err error) 
 		delete(additionalProperties, "category")
 		delete(additionalProperties, "alertName")
 		delete(additionalProperties, "onset")
+		delete(additionalProperties, "until")
+		delete(additionalProperties, "peakSeverity")
+		delete(additionalProperties, "presence")
 		delete(additionalProperties, "healthStates")
 		delete(additionalProperties, "labels")
 		delete(additionalProperties, "nestedTimelines")

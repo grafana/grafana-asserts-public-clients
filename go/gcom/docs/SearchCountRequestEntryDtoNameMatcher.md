@@ -5,8 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | **string** |  | 
-**Value** | Pointer to **interface{}** |  | [optional] 
 **Op** | **string** |  | 
+**Value** | Pointer to **interface{}** |  | [optional] 
 
 ## Methods
 
@@ -47,6 +47,26 @@ and a boolean to check if the value has been set.
 SetName sets Name field to given value.
 
 
+### GetOp
+
+`func (o *SearchCountRequestEntryDtoNameMatcher) GetOp() string`
+
+GetOp returns the Op field if non-nil, zero value otherwise.
+
+### GetOpOk
+
+`func (o *SearchCountRequestEntryDtoNameMatcher) GetOpOk() (*string, bool)`
+
+GetOpOk returns a tuple with the Op field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOp
+
+`func (o *SearchCountRequestEntryDtoNameMatcher) SetOp(v string)`
+
+SetOp sets Op field to given value.
+
+
 ### GetValue
 
 `func (o *SearchCountRequestEntryDtoNameMatcher) GetValue() interface{}`
@@ -82,26 +102,6 @@ HasValue returns a boolean if a field has been set.
 `func (o *SearchCountRequestEntryDtoNameMatcher) UnsetValue()`
 
 UnsetValue ensures that no value is present for Value, not even an explicit nil
-### GetOp
-
-`func (o *SearchCountRequestEntryDtoNameMatcher) GetOp() string`
-
-GetOp returns the Op field if non-nil, zero value otherwise.
-
-### GetOpOk
-
-`func (o *SearchCountRequestEntryDtoNameMatcher) GetOpOk() (*string, bool)`
-
-GetOpOk returns a tuple with the Op field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetOp
-
-`func (o *SearchCountRequestEntryDtoNameMatcher) SetOp(v string)`
-
-SetOp sets Op field to given value.
-
-
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

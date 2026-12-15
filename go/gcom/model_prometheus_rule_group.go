@@ -3,7 +3,7 @@ Asserts, Inc
 
 Asserts Public API
 
-API version: 2026.11.17-134232
+API version: 2.236.3
 Contact: support@asserts.ai
 */
 
@@ -20,10 +20,10 @@ var _ MappedNullable = &PrometheusRuleGroup{}
 
 // PrometheusRuleGroup struct for PrometheusRuleGroup
 type PrometheusRuleGroup struct {
-	Name                 *string          `json:"name,omitempty"`
-	Interval             *string          `json:"interval,omitempty"`
-	Rules                []PrometheusRule `json:"rules,omitempty"`
-	QueryOffset          *string          `json:"query_offset,omitempty"`
+	Name                 *string                   `json:"name,omitempty"`
+	Interval             *string                   `json:"interval,omitempty"`
+	Rules                *PrometheusRuleGroupRules `json:"rules,omitempty"`
+	QueryOffset          *string                   `json:"query_offset,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -111,17 +111,17 @@ func (o *PrometheusRuleGroup) SetInterval(v string) {
 }
 
 // GetRules returns the Rules field value if set, zero value otherwise.
-func (o *PrometheusRuleGroup) GetRules() []PrometheusRule {
+func (o *PrometheusRuleGroup) GetRules() PrometheusRuleGroupRules {
 	if o == nil || IsNil(o.Rules) {
-		var ret []PrometheusRule
+		var ret PrometheusRuleGroupRules
 		return ret
 	}
-	return o.Rules
+	return *o.Rules
 }
 
 // GetRulesOk returns a tuple with the Rules field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PrometheusRuleGroup) GetRulesOk() ([]PrometheusRule, bool) {
+func (o *PrometheusRuleGroup) GetRulesOk() (*PrometheusRuleGroupRules, bool) {
 	if o == nil || IsNil(o.Rules) {
 		return nil, false
 	}
@@ -137,9 +137,9 @@ func (o *PrometheusRuleGroup) HasRules() bool {
 	return false
 }
 
-// SetRules gets a reference to the given []PrometheusRule and assigns it to the Rules field.
-func (o *PrometheusRuleGroup) SetRules(v []PrometheusRule) {
-	o.Rules = v
+// SetRules gets a reference to the given PrometheusRuleGroupRules and assigns it to the Rules field.
+func (o *PrometheusRuleGroup) SetRules(v PrometheusRuleGroupRules) {
+	o.Rules = &v
 }
 
 // GetQueryOffset returns the QueryOffset field value if set, zero value otherwise.

@@ -3,7 +3,7 @@ Asserts, Inc
 
 Asserts Public API
 
-API version: 2026.11.17-134232
+API version: 2.236.3
 Contact: support@asserts.ai
 */
 
@@ -20,8 +20,8 @@ var _ MappedNullable = &PrometheusRules{}
 
 // PrometheusRules struct for PrometheusRules
 type PrometheusRules struct {
-	Groups               []PrometheusRuleGroup `json:"groups,omitempty"`
-	ManagedBy            *string               `json:"managedBy,omitempty"`
+	Groups               *PrometheusRulesGroups `json:"groups,omitempty"`
+	ManagedBy            *string                `json:"managedBy,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -45,17 +45,17 @@ func NewPrometheusRulesWithDefaults() *PrometheusRules {
 }
 
 // GetGroups returns the Groups field value if set, zero value otherwise.
-func (o *PrometheusRules) GetGroups() []PrometheusRuleGroup {
+func (o *PrometheusRules) GetGroups() PrometheusRulesGroups {
 	if o == nil || IsNil(o.Groups) {
-		var ret []PrometheusRuleGroup
+		var ret PrometheusRulesGroups
 		return ret
 	}
-	return o.Groups
+	return *o.Groups
 }
 
 // GetGroupsOk returns a tuple with the Groups field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PrometheusRules) GetGroupsOk() ([]PrometheusRuleGroup, bool) {
+func (o *PrometheusRules) GetGroupsOk() (*PrometheusRulesGroups, bool) {
 	if o == nil || IsNil(o.Groups) {
 		return nil, false
 	}
@@ -71,9 +71,9 @@ func (o *PrometheusRules) HasGroups() bool {
 	return false
 }
 
-// SetGroups gets a reference to the given []PrometheusRuleGroup and assigns it to the Groups field.
-func (o *PrometheusRules) SetGroups(v []PrometheusRuleGroup) {
-	o.Groups = v
+// SetGroups gets a reference to the given PrometheusRulesGroups and assigns it to the Groups field.
+func (o *PrometheusRules) SetGroups(v PrometheusRulesGroups) {
+	o.Groups = &v
 }
 
 // GetManagedBy returns the ManagedBy field value if set, zero value otherwise.

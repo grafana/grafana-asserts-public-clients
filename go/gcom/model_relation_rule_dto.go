@@ -3,7 +3,7 @@ Asserts, Inc
 
 Asserts Public API
 
-API version: 2026.11.17-134232
+API version: 2.236.3
 Contact: support@asserts.ai
 */
 
@@ -40,8 +40,6 @@ type _RelationRuleDto RelationRuleDto
 // will change when the set of required properties is changed
 func NewRelationRuleDto(type_ string, startEntityType string, endEntityType string, definedBy RelationRuleDtoDefinedBy) *RelationRuleDto {
 	this := RelationRuleDto{}
-	var domain string = ""
-	this.Domain = &domain
 	this.Type = type_
 	this.StartEntityType = startEntityType
 	this.EndEntityType = endEntityType
@@ -54,14 +52,6 @@ func NewRelationRuleDto(type_ string, startEntityType string, endEntityType stri
 // but it doesn't guarantee that properties required by API are set
 func NewRelationRuleDtoWithDefaults() *RelationRuleDto {
 	this := RelationRuleDto{}
-	var domain string = ""
-	this.Domain = &domain
-	var type_ string = ""
-	this.Type = type_
-	var startEntityType string = ""
-	this.StartEntityType = startEntityType
-	var endEntityType string = ""
-	this.EndEntityType = endEntityType
 	return &this
 }
 
