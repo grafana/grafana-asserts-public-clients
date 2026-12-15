@@ -3,7 +3,7 @@ Asserts, Inc
 
 Asserts Public API
 
-API version: 2.236.3
+API version: 2026.12.15-130515
 Contact: support@asserts.ai
 */
 

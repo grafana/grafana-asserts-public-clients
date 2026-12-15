@@ -3,7 +3,7 @@ Asserts, Inc
 
 Asserts Public API
 
-API version: 2.236.3
+API version: 2026.12.15-130515
 Contact: support@asserts.ai
 */
 
@@ -20,8 +20,9 @@ var _ MappedNullable = &DecisionDto{}
 
 // DecisionDto struct for DecisionDto
 type DecisionDto struct {
-	Decision             *string `json:"decision,omitempty"`
-	Mode                 *string `json:"mode,omitempty"`
+	Decision             *string      `json:"decision,omitempty"`
+	Mode                 *string      `json:"mode,omitempty"`
+	Revision             *RevisionDto `json:"revision,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -108,6 +109,38 @@ func (o *DecisionDto) SetMode(v string) {
 	o.Mode = &v
 }
 
+// GetRevision returns the Revision field value if set, zero value otherwise.
+func (o *DecisionDto) GetRevision() RevisionDto {
+	if o == nil || IsNil(o.Revision) {
+		var ret RevisionDto
+		return ret
+	}
+	return *o.Revision
+}
+
+// GetRevisionOk returns a tuple with the Revision field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DecisionDto) GetRevisionOk() (*RevisionDto, bool) {
+	if o == nil || IsNil(o.Revision) {
+		return nil, false
+	}
+	return o.Revision, true
+}
+
+// HasRevision returns a boolean if a field has been set.
+func (o *DecisionDto) HasRevision() bool {
+	if o != nil && !IsNil(o.Revision) {
+		return true
+	}
+
+	return false
+}
+
+// SetRevision gets a reference to the given RevisionDto and assigns it to the Revision field.
+func (o *DecisionDto) SetRevision(v RevisionDto) {
+	o.Revision = &v
+}
+
 func (o DecisionDto) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -123,6 +156,9 @@ func (o DecisionDto) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Mode) {
 		toSerialize["mode"] = o.Mode
+	}
+	if !IsNil(o.Revision) {
+		toSerialize["revision"] = o.Revision
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -148,6 +184,7 @@ func (o *DecisionDto) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "decision")
 		delete(additionalProperties, "mode")
+		delete(additionalProperties, "revision")
 		o.AdditionalProperties = additionalProperties
 	}
 

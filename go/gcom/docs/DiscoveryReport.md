@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **SourceChatId** | Pointer to **string** |  | [optional] 
 **SourceAnalysisId** | Pointer to **string** | Must equal the owned scan analysisId. Used only for SDK results without a public Assistant chat receipt. | [optional] 
 **SourceAutomationId** | Pointer to **string** |  | [optional] 
+**ClaimToken** | Pointer to **string** | Required for interactive reports. Use the token returned when starting the scan. Omit for automation reports. | [optional] 
 **RecheckedReviewIds** | Pointer to **[]string** | Expired pending recommendations explicitly reassessed with fresh evidence. In an owned one-time scan, an expired recommendation listed here but not renewed in suggestions is withdrawn. Omit IDs when evidence is unavailable. Fresh, decided, concurrent, and other-agent recommendations are never withdrawn. | [optional] 
 **Suggestions** | [**[]Proposal**](Proposal.md) |  | 
 
@@ -166,6 +167,31 @@ SetSourceAutomationId sets SourceAutomationId field to given value.
 `func (o *DiscoveryReport) HasSourceAutomationId() bool`
 
 HasSourceAutomationId returns a boolean if a field has been set.
+
+### GetClaimToken
+
+`func (o *DiscoveryReport) GetClaimToken() string`
+
+GetClaimToken returns the ClaimToken field if non-nil, zero value otherwise.
+
+### GetClaimTokenOk
+
+`func (o *DiscoveryReport) GetClaimTokenOk() (*string, bool)`
+
+GetClaimTokenOk returns a tuple with the ClaimToken field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetClaimToken
+
+`func (o *DiscoveryReport) SetClaimToken(v string)`
+
+SetClaimToken sets ClaimToken field to given value.
+
+### HasClaimToken
+
+`func (o *DiscoveryReport) HasClaimToken() bool`
+
+HasClaimToken returns a boolean if a field has been set.
 
 ### GetRecheckedReviewIds
 

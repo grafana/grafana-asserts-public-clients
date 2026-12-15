@@ -3,7 +3,7 @@ Asserts, Inc
 
 Asserts Public API
 
-API version: 2.236.3
+API version: 2026.12.15-130515
 Contact: support@asserts.ai
 */
 
@@ -27,6 +27,8 @@ type DiscoveryReport struct {
 	// Must equal the owned scan analysisId. Used only for SDK results without a public Assistant chat receipt.
 	SourceAnalysisId   *string `json:"sourceAnalysisId,omitempty"`
 	SourceAutomationId *string `json:"sourceAutomationId,omitempty"`
+	// Required for interactive reports. Use the token returned when starting the scan. Omit for automation reports.
+	ClaimToken *string `json:"claimToken,omitempty"`
 	// Expired pending recommendations explicitly reassessed with fresh evidence. In an owned one-time scan, an expired recommendation listed here but not renewed in suggestions is withdrawn. Omit IDs when evidence is unavailable. Fresh, decided, concurrent, and other-agent recommendations are never withdrawn.
 	RecheckedReviewIds   []string   `json:"recheckedReviewIds,omitempty"`
 	Suggestions          []Proposal `json:"suggestions"`
@@ -220,6 +222,38 @@ func (o *DiscoveryReport) SetSourceAutomationId(v string) {
 	o.SourceAutomationId = &v
 }
 
+// GetClaimToken returns the ClaimToken field value if set, zero value otherwise.
+func (o *DiscoveryReport) GetClaimToken() string {
+	if o == nil || IsNil(o.ClaimToken) {
+		var ret string
+		return ret
+	}
+	return *o.ClaimToken
+}
+
+// GetClaimTokenOk returns a tuple with the ClaimToken field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DiscoveryReport) GetClaimTokenOk() (*string, bool) {
+	if o == nil || IsNil(o.ClaimToken) {
+		return nil, false
+	}
+	return o.ClaimToken, true
+}
+
+// HasClaimToken returns a boolean if a field has been set.
+func (o *DiscoveryReport) HasClaimToken() bool {
+	if o != nil && !IsNil(o.ClaimToken) {
+		return true
+	}
+
+	return false
+}
+
+// SetClaimToken gets a reference to the given string and assigns it to the ClaimToken field.
+func (o *DiscoveryReport) SetClaimToken(v string) {
+	o.ClaimToken = &v
+}
+
 // GetRecheckedReviewIds returns the RecheckedReviewIds field value if set, zero value otherwise.
 func (o *DiscoveryReport) GetRecheckedReviewIds() []string {
 	if o == nil || IsNil(o.RecheckedReviewIds) {
@@ -298,6 +332,9 @@ func (o DiscoveryReport) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.SourceAutomationId) {
 		toSerialize["sourceAutomationId"] = o.SourceAutomationId
 	}
+	if !IsNil(o.ClaimToken) {
+		toSerialize["claimToken"] = o.ClaimToken
+	}
 	if !IsNil(o.RecheckedReviewIds) {
 		toSerialize["recheckedReviewIds"] = o.RecheckedReviewIds
 	}
@@ -338,6 +375,7 @@ func (o *DiscoveryReport) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "sourceChatId")
 		delete(additionalProperties, "sourceAnalysisId")
 		delete(additionalProperties, "sourceAutomationId")
+		delete(additionalProperties, "claimToken")
 		delete(additionalProperties, "recheckedReviewIds")
 		delete(additionalProperties, "suggestions")
 		o.AdditionalProperties = additionalProperties

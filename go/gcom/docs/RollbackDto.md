@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **CapturedAt** | Pointer to **string** |  | [optional] 
 **RevertedAt** | Pointer to **string** |  | [optional] 
 **RevertedBy** | Pointer to **string** |  | [optional] 
+**NativeAppliedAt** | Pointer to **string** |  | [optional] 
 
 ## Methods
 
@@ -205,6 +206,31 @@ SetRevertedBy sets RevertedBy field to given value.
 `func (o *RollbackDto) HasRevertedBy() bool`
 
 HasRevertedBy returns a boolean if a field has been set.
+
+### GetNativeAppliedAt
+
+`func (o *RollbackDto) GetNativeAppliedAt() string`
+
+GetNativeAppliedAt returns the NativeAppliedAt field if non-nil, zero value otherwise.
+
+### GetNativeAppliedAtOk
+
+`func (o *RollbackDto) GetNativeAppliedAtOk() (*string, bool)`
+
+GetNativeAppliedAtOk returns a tuple with the NativeAppliedAt field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNativeAppliedAt
+
+`func (o *RollbackDto) SetNativeAppliedAt(v string)`
+
+SetNativeAppliedAt sets NativeAppliedAt field to given value.
+
+### HasNativeAppliedAt
+
+`func (o *RollbackDto) HasNativeAppliedAt() bool`
+
+HasNativeAppliedAt returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -7,7 +7,7 @@ info:
     name: Support
     url: "https://www.grafana.com"
     email: support@asserts.ai
-  version: 2.236.3
+  version: 2026.12.15-130515
 servers:
   - url: http://localhost:8030
     description: Generated server url
@@ -2652,11 +2652,6 @@ paths:
         - graph-agent-review-controller
       operationId: publish
       parameters:
-        - name: X-Graph-Agent-Scan
-          in: header
-          required: false
-          schema:
-            type: string
         - in: header
           $ref: "#/components/parameters/TenantId"
       requestBody:
@@ -8726,7 +8721,6 @@ components:
             type: array
             items:
               type: string
-    ProposalDto: {}
     DefinedBy:
       type: object
       discriminator:
@@ -8821,6 +8815,17 @@ components:
             $ref: "#/components/schemas/PropertyRule"
         effectiveDomain:
           type: string
+    EvidenceDto:
+      type: object
+      properties:
+        datasourceUid:
+          type: string
+        query:
+          type: string
+        observedAt:
+          type: string
+        result:
+          type: string
     GraphAgentReviewDto:
       type: object
       properties:
@@ -8854,6 +8859,46 @@ components:
           $ref: "#/components/schemas/RollbackDto"
         sourceAnalysisId:
           type: string
+    ImpactDto:
+      type: object
+      properties:
+        baselineEpisodes:
+          type: integer
+          format: int32
+        proposedEpisodes:
+          type: integer
+          format: int32
+        windowDays:
+          type: integer
+          format: int32
+        evidenceIndex:
+          type: integer
+          format: int32
+        method:
+          type: string
+        source:
+          type: string
+        status:
+          type: string
+        measuredAt:
+          type: string
+        windowStart:
+          type: string
+        windowEnd:
+          type: string
+        coverage:
+          type: number
+          format: double
+        seriesCount:
+          type: integer
+          format: int32
+        excludedSeriesCount:
+          type: integer
+          format: int32
+        queries:
+          type: array
+          items:
+            type: string
     PropertyRule:
       type: object
       properties:
@@ -8873,6 +8918,34 @@ components:
           type: boolean
         preserveInstancePort:
           type: boolean
+    ProposalDto:
+      type: object
+      properties:
+        title:
+          type: string
+        namespace:
+          type: string
+        scope:
+          type: object
+          additionalProperties:
+            type: string
+        reason:
+          type: string
+        currentBehavior:
+          type: string
+        proposedBehavior:
+          type: string
+        tradeoff:
+          type: string
+        evidence:
+          type: array
+          items:
+            $ref: "#/components/schemas/EvidenceDto"
+        action: {}
+        summary:
+          type: string
+        impact:
+          $ref: "#/components/schemas/ImpactDto"
     RelationRule:
       type: object
       properties:
@@ -8904,6 +8977,8 @@ components:
         revertedAt:
           type: string
         revertedBy:
+          type: string
+        nativeAppliedAt:
           type: string
     Rules:
       type: object
@@ -8962,6 +9037,17 @@ components:
         decision:
           type: string
         mode:
+          type: string
+        revision:
+          $ref: "#/components/schemas/RevisionDto"
+    RevisionDto:
+      type: object
+      properties:
+        createdAt:
+          type: string
+        sourceChatId:
+          type: string
+        sourceAnalysisId:
           type: string
     ClaimDto:
       type: object
@@ -10420,12 +10506,28 @@ components:
           items:
             type: integer
             format: int32
+        otelNamespaces:
+          type: array
+          items:
+            type: string
+        otelNamespaceIndex:
+          type: array
+          items:
+            type: integer
+            format: int32
+        tooLarge:
+          type: boolean
+        rowCount:
+          type: integer
+          format: int64
       required:
         - domainIndex
         - domains
         - entityType
         - generatedAt
         - names
+        - otelNamespaceIndex
+        - otelNamespaces
         - scopeIndex
         - scopes
     EntityEventsDto:
@@ -10686,8 +10788,16 @@ components:
       type: object
       required: [version, agentId, summary, suggestions]
       oneOf:
-        - required: [sourceChatId]
-        - required: [sourceAnalysisId]
+        - required: [claimToken]
+          not: {required: [sourceAutomationId]}
+          oneOf:
+            - required: [sourceChatId]
+            - required: [sourceAnalysisId]
+        - required: [sourceAutomationId, sourceChatId]
+          not:
+            anyOf:
+              - required: [claimToken]
+              - required: [sourceAnalysisId]
       properties:
         version: {$ref: '#/components/schemas/GraphAgentDiscoveryVersion'}
         agentId: {$ref: '#/components/schemas/GraphAgentDiscoveryAgentId'}
@@ -10695,6 +10805,7 @@ components:
         sourceChatId: {type: string, format: uuid}
         sourceAnalysisId: {type: string, format: uuid, description: Must equal the owned scan analysisId. Used only for SDK results without a public Assistant chat receipt.}
         sourceAutomationId: {type: string, format: uuid}
+        claimToken: {type: string, format: uuid, writeOnly: true, description: Required for interactive reports. Use the token returned when starting the scan. Omit for automation reports.}
         recheckedReviewIds:
           type: array
           maxItems: 10

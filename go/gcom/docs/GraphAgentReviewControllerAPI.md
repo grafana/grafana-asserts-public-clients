@@ -440,7 +440,7 @@ No authorization required
 
 ## Publish
 
-> []GraphAgentReviewDto Publish(ctx).DiscoveryReport(discoveryReport).XGraphAgentScan(xGraphAgentScan).XScopeOrgID(xScopeOrgID).Execute()
+> []GraphAgentReviewDto Publish(ctx).DiscoveryReport(discoveryReport).XScopeOrgID(xScopeOrgID).Execute()
 
 
 
@@ -459,12 +459,11 @@ import (
 
 func main() {
 	discoveryReport := *openapiclient.NewDiscoveryReport(openapiclient.GraphAgentDiscoveryVersion(1), openapiclient.GraphAgentDiscoveryAgentId("insights-tuning"), "Summary_example", []openapiclient.Proposal{*openapiclient.NewProposal("Title_example", "Namespace_example", map[string]string{"key": "Inner_example"}, "Reason_example", "CurrentBehavior_example", "ProposedBehavior_example", "Tradeoff_example", []openapiclient.ProposalEvidenceInner{*openapiclient.NewProposalEvidenceInner("DatasourceUid_example", "Query_example", time.Now(), "Result_example")}, *openapiclient.NewProposalAction("Kind_example"))}) // DiscoveryReport | 
-	xGraphAgentScan := "xGraphAgentScan_example" // string |  (optional)
 	xScopeOrgID := "2944" // string | Grafana Tenant/Stack ID (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.GraphAgentReviewControllerAPI.Publish(context.Background()).DiscoveryReport(discoveryReport).XGraphAgentScan(xGraphAgentScan).XScopeOrgID(xScopeOrgID).Execute()
+	resp, r, err := apiClient.GraphAgentReviewControllerAPI.Publish(context.Background()).DiscoveryReport(discoveryReport).XScopeOrgID(xScopeOrgID).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `GraphAgentReviewControllerAPI.Publish``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -486,7 +485,6 @@ Other parameters are passed through a pointer to a apiPublishRequest struct via 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **discoveryReport** | [**DiscoveryReport**](DiscoveryReport.md) |  | 
- **xGraphAgentScan** | **string** |  | 
  **xScopeOrgID** | **string** | Grafana Tenant/Stack ID | 
 
 ### Return type

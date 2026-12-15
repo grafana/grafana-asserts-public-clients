@@ -3,7 +3,7 @@ Asserts, Inc
 
 Asserts Public API
 
-API version: 2.236.3
+API version: 2026.12.15-130515
 Contact: support@asserts.ai
 */
 
@@ -27,6 +27,10 @@ type EntityNamesDto struct {
 	Names                []string            `json:"names"`
 	ScopeIndex           []int32             `json:"scopeIndex"`
 	DomainIndex          []int32             `json:"domainIndex"`
+	OtelNamespaces       []string            `json:"otelNamespaces"`
+	OtelNamespaceIndex   []int32             `json:"otelNamespaceIndex"`
+	TooLarge             *bool               `json:"tooLarge,omitempty"`
+	RowCount             *int64              `json:"rowCount,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -36,7 +40,7 @@ type _EntityNamesDto EntityNamesDto
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewEntityNamesDto(entityType string, generatedAt int64, scopes []map[string]string, domains []string, names []string, scopeIndex []int32, domainIndex []int32) *EntityNamesDto {
+func NewEntityNamesDto(entityType string, generatedAt int64, scopes []map[string]string, domains []string, names []string, scopeIndex []int32, domainIndex []int32, otelNamespaces []string, otelNamespaceIndex []int32) *EntityNamesDto {
 	this := EntityNamesDto{}
 	this.EntityType = entityType
 	this.GeneratedAt = generatedAt
@@ -45,6 +49,8 @@ func NewEntityNamesDto(entityType string, generatedAt int64, scopes []map[string
 	this.Names = names
 	this.ScopeIndex = scopeIndex
 	this.DomainIndex = domainIndex
+	this.OtelNamespaces = otelNamespaces
+	this.OtelNamespaceIndex = otelNamespaceIndex
 	return &this
 }
 
@@ -224,6 +230,118 @@ func (o *EntityNamesDto) SetDomainIndex(v []int32) {
 	o.DomainIndex = v
 }
 
+// GetOtelNamespaces returns the OtelNamespaces field value
+func (o *EntityNamesDto) GetOtelNamespaces() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.OtelNamespaces
+}
+
+// GetOtelNamespacesOk returns a tuple with the OtelNamespaces field value
+// and a boolean to check if the value has been set.
+func (o *EntityNamesDto) GetOtelNamespacesOk() ([]string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.OtelNamespaces, true
+}
+
+// SetOtelNamespaces sets field value
+func (o *EntityNamesDto) SetOtelNamespaces(v []string) {
+	o.OtelNamespaces = v
+}
+
+// GetOtelNamespaceIndex returns the OtelNamespaceIndex field value
+func (o *EntityNamesDto) GetOtelNamespaceIndex() []int32 {
+	if o == nil {
+		var ret []int32
+		return ret
+	}
+
+	return o.OtelNamespaceIndex
+}
+
+// GetOtelNamespaceIndexOk returns a tuple with the OtelNamespaceIndex field value
+// and a boolean to check if the value has been set.
+func (o *EntityNamesDto) GetOtelNamespaceIndexOk() ([]int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.OtelNamespaceIndex, true
+}
+
+// SetOtelNamespaceIndex sets field value
+func (o *EntityNamesDto) SetOtelNamespaceIndex(v []int32) {
+	o.OtelNamespaceIndex = v
+}
+
+// GetTooLarge returns the TooLarge field value if set, zero value otherwise.
+func (o *EntityNamesDto) GetTooLarge() bool {
+	if o == nil || IsNil(o.TooLarge) {
+		var ret bool
+		return ret
+	}
+	return *o.TooLarge
+}
+
+// GetTooLargeOk returns a tuple with the TooLarge field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *EntityNamesDto) GetTooLargeOk() (*bool, bool) {
+	if o == nil || IsNil(o.TooLarge) {
+		return nil, false
+	}
+	return o.TooLarge, true
+}
+
+// HasTooLarge returns a boolean if a field has been set.
+func (o *EntityNamesDto) HasTooLarge() bool {
+	if o != nil && !IsNil(o.TooLarge) {
+		return true
+	}
+
+	return false
+}
+
+// SetTooLarge gets a reference to the given bool and assigns it to the TooLarge field.
+func (o *EntityNamesDto) SetTooLarge(v bool) {
+	o.TooLarge = &v
+}
+
+// GetRowCount returns the RowCount field value if set, zero value otherwise.
+func (o *EntityNamesDto) GetRowCount() int64 {
+	if o == nil || IsNil(o.RowCount) {
+		var ret int64
+		return ret
+	}
+	return *o.RowCount
+}
+
+// GetRowCountOk returns a tuple with the RowCount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *EntityNamesDto) GetRowCountOk() (*int64, bool) {
+	if o == nil || IsNil(o.RowCount) {
+		return nil, false
+	}
+	return o.RowCount, true
+}
+
+// HasRowCount returns a boolean if a field has been set.
+func (o *EntityNamesDto) HasRowCount() bool {
+	if o != nil && !IsNil(o.RowCount) {
+		return true
+	}
+
+	return false
+}
+
+// SetRowCount gets a reference to the given int64 and assigns it to the RowCount field.
+func (o *EntityNamesDto) SetRowCount(v int64) {
+	o.RowCount = &v
+}
+
 func (o EntityNamesDto) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -241,6 +359,14 @@ func (o EntityNamesDto) ToMap() (map[string]interface{}, error) {
 	toSerialize["names"] = o.Names
 	toSerialize["scopeIndex"] = o.ScopeIndex
 	toSerialize["domainIndex"] = o.DomainIndex
+	toSerialize["otelNamespaces"] = o.OtelNamespaces
+	toSerialize["otelNamespaceIndex"] = o.OtelNamespaceIndex
+	if !IsNil(o.TooLarge) {
+		toSerialize["tooLarge"] = o.TooLarge
+	}
+	if !IsNil(o.RowCount) {
+		toSerialize["rowCount"] = o.RowCount
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -278,6 +404,10 @@ func (o *EntityNamesDto) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "names")
 		delete(additionalProperties, "scopeIndex")
 		delete(additionalProperties, "domainIndex")
+		delete(additionalProperties, "otelNamespaces")
+		delete(additionalProperties, "otelNamespaceIndex")
+		delete(additionalProperties, "tooLarge")
+		delete(additionalProperties, "rowCount")
 		o.AdditionalProperties = additionalProperties
 	}
 
