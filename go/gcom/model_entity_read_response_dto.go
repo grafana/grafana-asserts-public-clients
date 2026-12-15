@@ -3,7 +3,7 @@ Asserts, Inc
 
 Asserts Public API
 
-API version: 2026.11.17-134232
+API version: 2.236.3
 Contact: support@asserts.ai
 */
 
@@ -41,8 +41,6 @@ type _EntityReadResponseDto EntityReadResponseDto
 // will change when the set of required properties is changed
 func NewEntityReadResponseDto() *EntityReadResponseDto {
 	this := EntityReadResponseDto{}
-	var active bool = false
-	this.Active = &active
 	return &this
 }
 
@@ -51,8 +49,6 @@ func NewEntityReadResponseDto() *EntityReadResponseDto {
 // but it doesn't guarantee that properties required by API are set
 func NewEntityReadResponseDtoWithDefaults() *EntityReadResponseDto {
 	this := EntityReadResponseDto{}
-	var active bool = false
-	this.Active = &active
 	return &this
 }
 

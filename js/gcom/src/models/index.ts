@@ -320,6 +320,12 @@ export interface ApiValidationError {
     rejectedValue?: any | null;
     /**
      * 
+     * @type {string}
+     * @memberof ApiValidationError
+     */
+    code?: string;
+    /**
+     * 
      * @type {ApiValidationErrorType}
      * @memberof ApiValidationError
      */
@@ -674,6 +680,18 @@ export interface AssertionSearchRequestDto {
     filterCriteria?: Array<EntityMatcherDto>;
     /**
      * 
+     * @type {Array<EntityMatcherDto>}
+     * @memberof AssertionSearchRequestDto
+     */
+    resultFilterCriteria?: Array<EntityMatcherDto>;
+    /**
+     * Whether to enrich graph edges with measured traffic (`trafficPresent`, `callsPerMinute`). Optional; omitted or null means true. `false` skips the traffic query while the `asserts.searchOptionalTraffic` flag is enabled for the stack; edge traffic fields then keep their unmeasured defaults. Entities, insights and edges are unaffected.
+     * @type {boolean}
+     * @memberof AssertionSearchRequestDto
+     */
+    includeTraffic?: boolean;
+    /**
+     * 
      * @type {number}
      * @memberof AssertionSearchRequestDto
      */
@@ -950,6 +968,56 @@ export interface AutoCompleteResponseDto {
      * @memberof AutoCompleteResponseDto
      */
     items?: Array<AutoCompleteItemDto>;
+}
+/**
+ * 
+ * @export
+ * @interface ClaimDto
+ */
+export interface ClaimDto {
+    /**
+     * 
+     * @type {GraphAgentReviewDto}
+     * @memberof ClaimDto
+     */
+    review?: GraphAgentReviewDto;
+    /**
+     * 
+     * @type {string}
+     * @memberof ClaimDto
+     */
+    claimToken?: string;
+}
+/**
+ * 
+ * @export
+ * @interface CompletionDto
+ */
+export interface CompletionDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof CompletionDto
+     */
+    claimToken?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof CompletionDto
+     */
+    status?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof CompletionDto
+     */
+    automationId?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof CompletionDto
+     */
+    message?: string;
 }
 /**
  * 
@@ -1618,6 +1686,25 @@ export interface DatasetsSanityChecksDto {
 /**
  * 
  * @export
+ * @interface DecisionDto
+ */
+export interface DecisionDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof DecisionDto
+     */
+    decision?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof DecisionDto
+     */
+    mode?: string;
+}
+/**
+ * 
+ * @export
  * @interface DefaultHttpStatusCode
  */
 export interface DefaultHttpStatusCode {
@@ -1659,6 +1746,31 @@ export interface DefaultHttpStatusCode {
     is1xxInformational?: boolean;
 }
 /**
+ * 
+ * @export
+ * @interface DefinedBy
+ */
+export interface DefinedBy {
+    /**
+     * 
+     * @type {{ [key: string]: any; }}
+     * @memberof DefinedBy
+     */
+    staticProperties?: { [key: string]: any; };
+    /**
+     * 
+     * @type {Set<string>}
+     * @memberof DefinedBy
+     */
+    scopeProperties?: Set<string>;
+    /**
+     * 
+     * @type {string}
+     * @memberof DefinedBy
+     */
+    source: string;
+}
+/**
  * Base class for relation definitions
  * @export
  * @interface DefinedByDto
@@ -1690,6 +1802,31 @@ export interface DefinedByDto {
     source: string;
 }
 /**
+ * 
+ * @export
+ * @interface DefinedByMetrics
+ */
+export interface DefinedByMetrics extends DefinedBy {
+    /**
+     * 
+     * @type {string}
+     * @memberof DefinedByMetrics
+     */
+    pattern?: string;
+    /**
+     * 
+     * @type {{ [key: string]: string; }}
+     * @memberof DefinedByMetrics
+     */
+    startEntityMatchers?: { [key: string]: string; };
+    /**
+     * 
+     * @type {{ [key: string]: string; }}
+     * @memberof DefinedByMetrics
+     */
+    endEntityMatchers?: { [key: string]: string; };
+}
+/**
  * Metrics-based relation definition
  * @export
  * @interface DefinedByMetricsDto
@@ -1713,6 +1850,53 @@ export interface DefinedByMetricsDto extends DefinedByDto {
      * @memberof DefinedByMetricsDto
      */
     endEntityMatchers?: { [key: string]: string; };
+    /**
+     * 
+     * @type {DefinedByMetricsDtoSource}
+     * @memberof DefinedByMetricsDto
+     */
+    source: DefinedByMetricsDtoSource;
+}
+
+/**
+ * 
+ * @export
+ */
+export const DefinedByMetricsDtoSource = {
+    Metrics: 'METRICS'
+} as const;
+export type DefinedByMetricsDtoSource = typeof DefinedByMetricsDtoSource[keyof typeof DefinedByMetricsDtoSource];
+
+/**
+ * 
+ * @export
+ * @interface DefinedByPropertyMatch
+ */
+export interface DefinedByPropertyMatch extends DefinedBy {
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof DefinedByPropertyMatch
+     */
+    startEntityProperties?: Array<string>;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof DefinedByPropertyMatch
+     */
+    endEntityProperties?: Array<string>;
+    /**
+     * 
+     * @type {string}
+     * @memberof DefinedByPropertyMatch
+     */
+    startDomain?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof DefinedByPropertyMatch
+     */
+    endDomain?: string;
 }
 /**
  * Property-match based relation definition
@@ -1732,7 +1916,23 @@ export interface DefinedByPropertyMatchDto extends DefinedByDto {
      * @memberof DefinedByPropertyMatchDto
      */
     endEntityProperties?: Array<string>;
+    /**
+     * 
+     * @type {DefinedByPropertyMatchDtoSource}
+     * @memberof DefinedByPropertyMatchDto
+     */
+    source: DefinedByPropertyMatchDtoSource;
 }
+
+/**
+ * 
+ * @export
+ */
+export const DefinedByPropertyMatchDtoSource = {
+    PropertyMatch: 'PROPERTY_MATCH'
+} as const;
+export type DefinedByPropertyMatchDtoSource = typeof DefinedByPropertyMatchDtoSource[keyof typeof DefinedByPropertyMatchDtoSource];
+
 /**
  * 
  * @export
@@ -1783,6 +1983,61 @@ export interface DisabledRulesDto {
      * @memberof DisabledRulesDto
      */
     disabled?: Set<string>;
+}
+/**
+ * 
+ * @export
+ * @interface DiscoveryReport
+ */
+export interface DiscoveryReport {
+    /**
+     * 
+     * @type {GraphAgentDiscoveryVersion}
+     * @memberof DiscoveryReport
+     */
+    version: GraphAgentDiscoveryVersion;
+    /**
+     * 
+     * @type {GraphAgentDiscoveryAgentId}
+     * @memberof DiscoveryReport
+     */
+    agentId: GraphAgentDiscoveryAgentId;
+    /**
+     * 
+     * @type {string}
+     * @memberof DiscoveryReport
+     */
+    summary: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof DiscoveryReport
+     */
+    sourceChatId?: string;
+    /**
+     * Must equal the owned scan analysisId. Used only for SDK results without a public Assistant chat receipt.
+     * @type {string}
+     * @memberof DiscoveryReport
+     */
+    sourceAnalysisId?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof DiscoveryReport
+     */
+    sourceAutomationId?: string;
+    /**
+     * Expired pending recommendations explicitly reassessed with fresh evidence. In an owned one-time scan, an expired recommendation listed here but not renewed in suggestions is withdrawn. Omit IDs when evidence is unavailable. Fresh, decided, concurrent, and other-agent recommendations are never withdrawn.
+     * @type {Set<string>}
+     * @memberof DiscoveryReport
+     */
+    recheckedReviewIds?: Set<string>;
+    /**
+     * 
+     * @type {Array<Proposal>}
+     * @memberof DiscoveryReport
+     */
+    suggestions: Array<Proposal>;
 }
 /**
  * 
@@ -2325,6 +2580,44 @@ export interface EntityDisplayConfigDto {
 /**
  * 
  * @export
+ * @interface EntityDisplayNameRuleDto
+ */
+export interface EntityDisplayNameRuleDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof EntityDisplayNameRuleDto
+     */
+    property?: string;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof EntityDisplayNameRuleDto
+     */
+    useEntityName?: boolean;
+}
+/**
+ * 
+ * @export
+ * @interface EntityDisplayNamesConfigDto
+ */
+export interface EntityDisplayNamesConfigDto {
+    /**
+     * 
+     * @type {{ [key: string]: EntityDisplayNameRuleDto; }}
+     * @memberof EntityDisplayNamesConfigDto
+     */
+    rules?: { [key: string]: EntityDisplayNameRuleDto; };
+    /**
+     * 
+     * @type {{ [key: string]: EntityDisplayNameRuleDto; }}
+     * @memberof EntityDisplayNamesConfigDto
+     */
+    defaults?: { [key: string]: EntityDisplayNameRuleDto; };
+}
+/**
+ * 
+ * @export
  * @interface EntityEventsDto
  */
 export interface EntityEventsDto {
@@ -2488,6 +2781,110 @@ export interface EntityMonitoringStatusDto {
      * @memberof EntityMonitoringStatusDto
      */
     latency?: boolean;
+}
+/**
+ * 
+ * @export
+ * @interface EntityNamesDto
+ */
+export interface EntityNamesDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof EntityNamesDto
+     */
+    entityType: string;
+    /**
+     * 
+     * @type {number}
+     * @memberof EntityNamesDto
+     */
+    generatedAt: number;
+    /**
+     * 
+     * @type {Array<{ [key: string]: string; }>}
+     * @memberof EntityNamesDto
+     */
+    scopes: Array<{ [key: string]: string; }>;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof EntityNamesDto
+     */
+    domains: Array<string>;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof EntityNamesDto
+     */
+    names: Array<string>;
+    /**
+     * 
+     * @type {Array<number>}
+     * @memberof EntityNamesDto
+     */
+    scopeIndex: Array<number>;
+    /**
+     * 
+     * @type {Array<number>}
+     * @memberof EntityNamesDto
+     */
+    domainIndex: Array<number>;
+}
+/**
+ * 
+ * @export
+ * @interface EntityPreviewDto
+ */
+export interface EntityPreviewDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof EntityPreviewDto
+     */
+    domain?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof EntityPreviewDto
+     */
+    type?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof EntityPreviewDto
+     */
+    status?: string;
+    /**
+     * 
+     * @type {number}
+     * @memberof EntityPreviewDto
+     */
+    matched?: number;
+    /**
+     * 
+     * @type {number}
+     * @memberof EntityPreviewDto
+     */
+    wouldCreate?: number;
+    /**
+     * 
+     * @type {number}
+     * @memberof EntityPreviewDto
+     */
+    alreadyActive?: number;
+    /**
+     * 
+     * @type {number}
+     * @memberof EntityPreviewDto
+     */
+    wouldRevive?: number;
+    /**
+     * 
+     * @type {Array<EntitySampleDto>}
+     * @memberof EntityPreviewDto
+     */
+    samples?: Array<EntitySampleDto>;
 }
 /**
  * 
@@ -2693,6 +3090,91 @@ export interface EntityRefDto {
     scope?: { [key: string]: string; };
 }
 /**
+ * 
+ * @export
+ * @interface EntityRule
+ */
+export interface EntityRule {
+    /**
+     * 
+     * @type {string}
+     * @memberof EntityRule
+     */
+    type?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof EntityRule
+     */
+    domain?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof EntityRule
+     */
+    name?: string;
+    /**
+     * 
+     * @type {{ [key: string]: string; }}
+     * @memberof EntityRule
+     */
+    scope?: { [key: string]: string; };
+    /**
+     * 
+     * @type {{ [key: string]: string; }}
+     * @memberof EntityRule
+     */
+    lookup?: { [key: string]: string; };
+    /**
+     * 
+     * @type {Array<PropertyRule>}
+     * @memberof EntityRule
+     */
+    definedBy?: Array<PropertyRule>;
+    /**
+     * 
+     * @type {Array<PropertyRule>}
+     * @memberof EntityRule
+     */
+    enrichedBy?: Array<PropertyRule>;
+    /**
+     * 
+     * @type {Array<StaticEntity>}
+     * @memberof EntityRule
+     */
+    definedStatically?: Array<StaticEntity>;
+    /**
+     * 
+     * @type {Array<StaticEnrichment>}
+     * @memberof EntityRule
+     */
+    enrichedStatically?: Array<StaticEnrichment>;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof EntityRule
+     */
+    disabled?: boolean;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof EntityRule
+     */
+    relatedMetricsRegex?: Array<string>;
+    /**
+     * 
+     * @type {Array<PropertyRule>}
+     * @memberof EntityRule
+     */
+    disabledRules?: Array<PropertyRule>;
+    /**
+     * 
+     * @type {string}
+     * @memberof EntityRule
+     */
+    effectiveDomain?: string;
+}
+/**
  * Entity type rule definition
  * @export
  * @interface EntityRuleDto
@@ -2758,6 +3240,31 @@ export interface EntityRuleDto {
      * @memberof EntityRuleDto
      */
     disabled?: boolean;
+}
+/**
+ * 
+ * @export
+ * @interface EntitySampleDto
+ */
+export interface EntitySampleDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof EntitySampleDto
+     */
+    name?: string;
+    /**
+     * 
+     * @type {{ [key: string]: any; }}
+     * @memberof EntitySampleDto
+     */
+    scope?: { [key: string]: any; };
+    /**
+     * 
+     * @type {string}
+     * @memberof EntitySampleDto
+     */
+    action?: string;
 }
 /**
  * 
@@ -2977,6 +3484,203 @@ export interface ForcePublicTsdbDto {
      * @memberof ForcePublicTsdbDto
      */
     reason?: string;
+}
+
+/**
+ * 
+ * @export
+ */
+export const GraphAgentDiscoveryAgentId = {
+    InsightsTuning: 'insights-tuning',
+    BusinessInsights: 'business-insights'
+} as const;
+export type GraphAgentDiscoveryAgentId = typeof GraphAgentDiscoveryAgentId[keyof typeof GraphAgentDiscoveryAgentId];
+
+
+/**
+ * 
+ * @export
+ */
+export const GraphAgentDiscoveryVersion = {
+    NUMBER_1: 1
+} as const;
+export type GraphAgentDiscoveryVersion = typeof GraphAgentDiscoveryVersion[keyof typeof GraphAgentDiscoveryVersion];
+
+/**
+ * 
+ * @export
+ * @interface GraphAgentReviewDto
+ */
+export interface GraphAgentReviewDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof GraphAgentReviewDto
+     */
+    id?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof GraphAgentReviewDto
+     */
+    agentId?: string;
+    /**
+     * 
+     * @type {any}
+     * @memberof GraphAgentReviewDto
+     */
+    proposal?: any | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof GraphAgentReviewDto
+     */
+    sourceChatId?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof GraphAgentReviewDto
+     */
+    sourceAutomationId?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof GraphAgentReviewDto
+     */
+    status?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof GraphAgentReviewDto
+     */
+    mode?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof GraphAgentReviewDto
+     */
+    createdAt?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof GraphAgentReviewDto
+     */
+    decidedAt?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof GraphAgentReviewDto
+     */
+    decidedBy?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof GraphAgentReviewDto
+     */
+    automationId?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof GraphAgentReviewDto
+     */
+    message?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof GraphAgentReviewDto
+     */
+    claimToken?: string;
+    /**
+     * 
+     * @type {RollbackDto}
+     * @memberof GraphAgentReviewDto
+     */
+    rollback?: RollbackDto;
+    /**
+     * 
+     * @type {string}
+     * @memberof GraphAgentReviewDto
+     */
+    sourceAnalysisId?: string;
+}
+/**
+ * 
+ * @export
+ * @interface GraphAgentScanDto
+ */
+export interface GraphAgentScanDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof GraphAgentScanDto
+     */
+    agentId?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof GraphAgentScanDto
+     */
+    status?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof GraphAgentScanDto
+     */
+    chatId?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof GraphAgentScanDto
+     */
+    summary?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof GraphAgentScanDto
+     */
+    startedAt?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof GraphAgentScanDto
+     */
+    finishedAt?: string;
+    /**
+     * 
+     * @type {number}
+     * @memberof GraphAgentScanDto
+     */
+    completedRuns?: number;
+    /**
+     * 
+     * @type {string}
+     * @memberof GraphAgentScanDto
+     */
+    claimToken?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof GraphAgentScanDto
+     */
+    discoveryAutomationId?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof GraphAgentScanDto
+     */
+    scheduleClaimToken?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof GraphAgentScanDto
+     */
+    scheduleClaimedAt?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof GraphAgentScanDto
+     */
+    analysisId?: string;
 }
 /**
  * 
@@ -3354,6 +4058,56 @@ export interface HttpStatusCode {
      * @memberof HttpStatusCode
      */
     is1xxInformational?: boolean;
+}
+/**
+ * 
+ * @export
+ * @interface ImmutableListString
+ */
+export interface ImmutableListString {
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ImmutableListString
+     */
+    empty?: boolean;
+    /**
+     * 
+     * @type {string}
+     * @memberof ImmutableListString
+     */
+    first?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ImmutableListString
+     */
+    last?: string;
+}
+/**
+ * 
+ * @export
+ * @interface ImmutableListVersionedMimirRelabelRuleGroup
+ */
+export interface ImmutableListVersionedMimirRelabelRuleGroup {
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ImmutableListVersionedMimirRelabelRuleGroup
+     */
+    empty?: boolean;
+    /**
+     * 
+     * @type {VersionedMimirRelabelRuleGroup}
+     * @memberof ImmutableListVersionedMimirRelabelRuleGroup
+     */
+    first?: VersionedMimirRelabelRuleGroup;
+    /**
+     * 
+     * @type {VersionedMimirRelabelRuleGroup}
+     * @memberof ImmutableListVersionedMimirRelabelRuleGroup
+     */
+    last?: VersionedMimirRelabelRuleGroup;
 }
 /**
  * 
@@ -4442,6 +5196,24 @@ export interface LlmRcaAssertionTimelineItemDto {
     onset?: number;
     /**
      * 
+     * @type {any}
+     * @memberof LlmRcaAssertionTimelineItemDto
+     */
+    until?: any | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof LlmRcaAssertionTimelineItemDto
+     */
+    peakSeverity?: string;
+    /**
+     * 
+     * @type {number}
+     * @memberof LlmRcaAssertionTimelineItemDto
+     */
+    presence?: number;
+    /**
+     * 
      * @type {Array<LlmRcaAssertionStateDto>}
      * @memberof LlmRcaAssertionTimelineItemDto
      */
@@ -4643,6 +5415,18 @@ export interface LlmRcaSummaryReqDto {
      * @memberof LlmRcaSummaryReqDto
      */
     includeRcaPatterns?: boolean;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof LlmRcaSummaryReqDto
+     */
+    includeHealthStates?: boolean;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof LlmRcaSummaryReqDto
+     */
+    includeTimelineFields?: boolean;
 }
 /**
  * 
@@ -4686,6 +5470,18 @@ export interface LlmRcaSummarySearchReqDto {
      * @memberof LlmRcaSummarySearchReqDto
      */
     filterCriteria?: Array<EntityMatcherDto>;
+    /**
+     * 
+     * @type {Array<EntityMatcherDto>}
+     * @memberof LlmRcaSummarySearchReqDto
+     */
+    resultFilterCriteria?: Array<EntityMatcherDto>;
+    /**
+     * Whether to enrich graph edges with measured traffic (`trafficPresent`, `callsPerMinute`). Optional; omitted or null means true. `false` skips the traffic query while the `asserts.searchOptionalTraffic` flag is enabled for the stack; edge traffic fields then keep their unmeasured defaults. Entities, insights and edges are unaffected.
+     * @type {boolean}
+     * @memberof LlmRcaSummarySearchReqDto
+     */
+    includeTraffic?: boolean;
     /**
      * 
      * @type {number}
@@ -4734,6 +5530,18 @@ export interface LlmRcaSummarySearchReqDto {
      * @memberof LlmRcaSummarySearchReqDto
      */
     includeRcaPatterns?: boolean;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof LlmRcaSummarySearchReqDto
+     */
+    includeHealthStates?: boolean;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof LlmRcaSummarySearchReqDto
+     */
+    includeTimelineFields?: boolean;
 }
 /**
  * 
@@ -4847,6 +5655,25 @@ export interface LogConfigDto {
 /**
  * 
  * @export
+ * @interface LogConfigPriorityDto
+ */
+export interface LogConfigPriorityDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof LogConfigPriorityDto
+     */
+    name: string;
+    /**
+     * 
+     * @type {number}
+     * @memberof LogConfigPriorityDto
+     */
+    priority: number;
+}
+/**
+ * 
+ * @export
  * @interface LogDrilldownConfigDto
  */
 export interface LogDrilldownConfigDto {
@@ -4953,6 +5780,25 @@ export const MatcherTreeDtoOpEnum = {
 } as const;
 export type MatcherTreeDtoOpEnum = typeof MatcherTreeDtoOpEnum[keyof typeof MatcherTreeDtoOpEnum];
 
+/**
+ * 
+ * @export
+ * @interface MetricConfigPriorityDto
+ */
+export interface MetricConfigPriorityDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof MetricConfigPriorityDto
+     */
+    name: string;
+    /**
+     * 
+     * @type {number}
+     * @memberof MetricConfigPriorityDto
+     */
+    priority: number;
+}
 /**
  * 
  * @export
@@ -5336,10 +6182,10 @@ export interface MimirRelabelRuleGroup {
     base?: boolean;
     /**
      * 
-     * @type {Array<MimirRelabelRule>}
+     * @type {MimirRelabelRuleGroupRules}
      * @memberof MimirRelabelRuleGroup
      */
-    rules?: Array<MimirRelabelRule>;
+    rules?: MimirRelabelRuleGroupRules;
     /**
      * 
      * @type {string}
@@ -5348,16 +6194,16 @@ export interface MimirRelabelRuleGroup {
     vendor_lookup_query?: string;
     /**
      * 
-     * @type {Array<string>}
+     * @type {MimirRelabelRuleGroupMetricRegex}
      * @memberof MimirRelabelRuleGroup
      */
-    metric_regex?: Array<string>;
+    metric_regex?: MimirRelabelRuleGroupMetricRegex;
     /**
      * 
-     * @type {Array<string>}
+     * @type {ImmutableListString}
      * @memberof MimirRelabelRuleGroup
      */
-    sanity_metric_regex?: Array<string>;
+    sanity_metric_regex?: ImmutableListString;
 }
 /**
  * 
@@ -5389,6 +6235,56 @@ export interface MimirRelabelRuleGroupDto {
      * @memberof MimirRelabelRuleGroupDto
      */
     rules?: Array<MimirRelabelRuleDto>;
+}
+/**
+ * 
+ * @export
+ * @interface MimirRelabelRuleGroupMetricRegex
+ */
+export interface MimirRelabelRuleGroupMetricRegex {
+    /**
+     * 
+     * @type {boolean}
+     * @memberof MimirRelabelRuleGroupMetricRegex
+     */
+    empty?: boolean;
+    /**
+     * 
+     * @type {string}
+     * @memberof MimirRelabelRuleGroupMetricRegex
+     */
+    first?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof MimirRelabelRuleGroupMetricRegex
+     */
+    last?: string;
+}
+/**
+ * 
+ * @export
+ * @interface MimirRelabelRuleGroupRules
+ */
+export interface MimirRelabelRuleGroupRules {
+    /**
+     * 
+     * @type {boolean}
+     * @memberof MimirRelabelRuleGroupRules
+     */
+    empty?: boolean;
+    /**
+     * 
+     * @type {MimirRelabelRule}
+     * @memberof MimirRelabelRuleGroupRules
+     */
+    first?: MimirRelabelRule;
+    /**
+     * 
+     * @type {MimirRelabelRule}
+     * @memberof MimirRelabelRuleGroupRules
+     */
+    last?: MimirRelabelRule;
 }
 /**
  * 
@@ -5702,7 +6598,63 @@ export interface ModelRuleNamesDto {
     ruleNames?: Array<string>;
 }
 /**
- * Model rules configuration defining entities and their relationships
+ * 
+ * @export
+ * @interface ModelRulePreviewRequestDto
+ */
+export interface ModelRulePreviewRequestDto {
+    /**
+     * 
+     * @type {ModelRulesDto}
+     * @memberof ModelRulePreviewRequestDto
+     */
+    rules?: ModelRulesDto;
+    /**
+     * 
+     * @type {number}
+     * @memberof ModelRulePreviewRequestDto
+     */
+    sampleSize?: number;
+}
+/**
+ * 
+ * @export
+ * @interface ModelRulePreviewResponseDto
+ */
+export interface ModelRulePreviewResponseDto {
+    /**
+     * 
+     * @type {number}
+     * @memberof ModelRulePreviewResponseDto
+     */
+    evaluatedAt?: number;
+    /**
+     * 
+     * @type {string}
+     * @memberof ModelRulePreviewResponseDto
+     */
+    status?: string;
+    /**
+     * 
+     * @type {number}
+     * @memberof ModelRulePreviewResponseDto
+     */
+    queriesExecuted?: number;
+    /**
+     * 
+     * @type {Array<EntityPreviewDto>}
+     * @memberof ModelRulePreviewResponseDto
+     */
+    entities?: Array<EntityPreviewDto>;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof ModelRulePreviewResponseDto
+     */
+    warnings?: Array<string>;
+}
+/**
+ * The model rules configuration to validate
  * @export
  * @interface ModelRulesDto
  */
@@ -5990,10 +6942,30 @@ export const ProductActivationDtoProductEnum = {
     Appo11y: 'appo11y',
     K8so11y: 'k8so11y',
     Hosto11y: 'hosto11y',
-    Dbo11y: 'dbo11y'
+    Dbo11y: 'dbo11y',
+    Networko11y: 'networko11y'
 } as const;
 export type ProductActivationDtoProductEnum = typeof ProductActivationDtoProductEnum[keyof typeof ProductActivationDtoProductEnum];
 
+/**
+ * 
+ * @export
+ * @interface ProfileConfigPriorityDto
+ */
+export interface ProfileConfigPriorityDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof ProfileConfigPriorityDto
+     */
+    name: string;
+    /**
+     * 
+     * @type {number}
+     * @memberof ProfileConfigPriorityDto
+     */
+    priority: number;
+}
 /**
  * 
  * @export
@@ -6181,10 +7153,10 @@ export interface PrometheusRuleGroup {
     interval?: string;
     /**
      * 
-     * @type {Array<PrometheusRule>}
+     * @type {PrometheusRuleGroupRules}
      * @memberof PrometheusRuleGroup
      */
-    rules?: Array<PrometheusRule>;
+    rules?: PrometheusRuleGroupRules;
     /**
      * 
      * @type {string}
@@ -6220,15 +7192,40 @@ export interface PrometheusRuleGroupDto {
 /**
  * 
  * @export
+ * @interface PrometheusRuleGroupRules
+ */
+export interface PrometheusRuleGroupRules {
+    /**
+     * 
+     * @type {boolean}
+     * @memberof PrometheusRuleGroupRules
+     */
+    empty?: boolean;
+    /**
+     * 
+     * @type {PrometheusRule}
+     * @memberof PrometheusRuleGroupRules
+     */
+    first?: PrometheusRule;
+    /**
+     * 
+     * @type {PrometheusRule}
+     * @memberof PrometheusRuleGroupRules
+     */
+    last?: PrometheusRule;
+}
+/**
+ * 
+ * @export
  * @interface PrometheusRules
  */
 export interface PrometheusRules {
     /**
      * 
-     * @type {Array<PrometheusRuleGroup>}
+     * @type {PrometheusRulesGroups}
      * @memberof PrometheusRules
      */
-    groups?: Array<PrometheusRuleGroup>;
+    groups?: PrometheusRulesGroups;
     /**
      * 
      * @type {string}
@@ -6266,6 +7263,31 @@ export interface PrometheusRulesDto {
      * @memberof PrometheusRulesDto
      */
     managedBy?: string;
+}
+/**
+ * 
+ * @export
+ * @interface PrometheusRulesGroups
+ */
+export interface PrometheusRulesGroups {
+    /**
+     * 
+     * @type {boolean}
+     * @memberof PrometheusRulesGroups
+     */
+    empty?: boolean;
+    /**
+     * 
+     * @type {PrometheusRuleGroup}
+     * @memberof PrometheusRulesGroups
+     */
+    first?: PrometheusRuleGroup;
+    /**
+     * 
+     * @type {PrometheusRuleGroup}
+     * @memberof PrometheusRulesGroups
+     */
+    last?: PrometheusRuleGroup;
 }
 /**
  * 
@@ -6338,6 +7360,49 @@ export type PropertyMatcherDtoUomEnum = typeof PropertyMatcherDtoUomEnum[keyof t
 /**
  * 
  * @export
+ * @interface PropertyRule
+ */
+export interface PropertyRule {
+    /**
+     * 
+     * @type {string}
+     * @memberof PropertyRule
+     */
+    query?: string;
+    /**
+     * 
+     * @type {{ [key: string]: string; }}
+     * @memberof PropertyRule
+     */
+    labelValues?: { [key: string]: string; };
+    /**
+     * 
+     * @type {{ [key: string]: string; }}
+     * @memberof PropertyRule
+     */
+    literals?: { [key: string]: string; };
+    /**
+     * 
+     * @type {string}
+     * @memberof PropertyRule
+     */
+    metricValue?: string;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof PropertyRule
+     */
+    disabled?: boolean;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof PropertyRule
+     */
+    preserveInstancePort?: boolean;
+}
+/**
+ * 
+ * @export
  * @interface PropertyRuleDto
  */
 export interface PropertyRuleDto {
@@ -6372,6 +7437,297 @@ export interface PropertyRuleDto {
      */
     disabled?: boolean;
 }
+/**
+ * 
+ * @export
+ * @interface Proposal
+ */
+export interface Proposal {
+    /**
+     * 
+     * @type {string}
+     * @memberof Proposal
+     */
+    title: string;
+    /**
+     * One concise action sentence with observed current and proposed values
+     * @type {string}
+     * @memberof Proposal
+     */
+    summary?: string;
+    /**
+     * 
+     * @type {ProposalImpact}
+     * @memberof Proposal
+     */
+    impact?: ProposalImpact;
+    /**
+     * 
+     * @type {string}
+     * @memberof Proposal
+     */
+    namespace: string;
+    /**
+     * 
+     * @type {{ [key: string]: string; }}
+     * @memberof Proposal
+     */
+    scope: { [key: string]: string; };
+    /**
+     * 
+     * @type {string}
+     * @memberof Proposal
+     */
+    reason: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof Proposal
+     */
+    currentBehavior: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof Proposal
+     */
+    proposedBehavior: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof Proposal
+     */
+    tradeoff: string;
+    /**
+     * 
+     * @type {Array<ProposalEvidenceInner>}
+     * @memberof Proposal
+     */
+    evidence: Array<ProposalEvidenceInner>;
+    /**
+     * 
+     * @type {ProposalAction}
+     * @memberof Proposal
+     */
+    action: ProposalAction;
+}
+/**
+ * Explicit threshold upsert with expected baseline, or native model YAML with its exact previous value. No arbitrary URLs or tools are accepted.
+ * @export
+ * @interface ProposalAction
+ */
+export interface ProposalAction {
+    /**
+     * 
+     * @type {string}
+     * @memberof ProposalAction
+     */
+    kind: ProposalActionKindEnum;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProposalAction
+     */
+    category?: ProposalActionCategoryEnum;
+    /**
+     * 
+     * @type {object}
+     * @memberof ProposalAction
+     */
+    rule?: object;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProposalAction
+     */
+    expectedCurrent?: string;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof ProposalAction
+     */
+    expectedCustom?: boolean;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProposalAction
+     */
+    ruleName?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProposalAction
+     */
+    yaml?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProposalAction
+     */
+    previousYaml?: string;
+}
+
+
+/**
+ * @export
+ */
+export const ProposalActionKindEnum = {
+    Threshold: 'threshold',
+    Model: 'model'
+} as const;
+export type ProposalActionKindEnum = typeof ProposalActionKindEnum[keyof typeof ProposalActionKindEnum];
+
+/**
+ * @export
+ */
+export const ProposalActionCategoryEnum = {
+    Request: 'request',
+    Resource: 'resource'
+} as const;
+export type ProposalActionCategoryEnum = typeof ProposalActionCategoryEnum[keyof typeof ProposalActionCategoryEnum];
+
+/**
+ * 
+ * @export
+ * @interface ProposalEvidenceInner
+ */
+export interface ProposalEvidenceInner {
+    /**
+     * 
+     * @type {string}
+     * @memberof ProposalEvidenceInner
+     */
+    datasourceUid: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProposalEvidenceInner
+     */
+    query: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProposalEvidenceInner
+     */
+    observedAt: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProposalEvidenceInner
+     */
+    result: string;
+}
+/**
+ * 
+ * @export
+ * @interface ProposalImpact
+ */
+export interface ProposalImpact {
+    /**
+     * 
+     * @type {number}
+     * @memberof ProposalImpact
+     */
+    baselineEpisodes?: number;
+    /**
+     * 
+     * @type {number}
+     * @memberof ProposalImpact
+     */
+    proposedEpisodes?: number;
+    /**
+     * 
+     * @type {number}
+     * @memberof ProposalImpact
+     */
+    windowDays: ProposalImpactWindowDaysEnum;
+    /**
+     * 
+     * @type {number}
+     * @memberof ProposalImpact
+     */
+    evidenceIndex?: number;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProposalImpact
+     */
+    method: string;
+    /**
+     * Server estimates use historical-replay-v1
+     * @type {string}
+     * @memberof ProposalImpact
+     */
+    source?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProposalImpact
+     */
+    status?: ProposalImpactStatusEnum;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProposalImpact
+     */
+    measuredAt?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProposalImpact
+     */
+    windowStart?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProposalImpact
+     */
+    windowEnd?: string;
+    /**
+     * 
+     * @type {number}
+     * @memberof ProposalImpact
+     */
+    coverage?: number;
+    /**
+     * 
+     * @type {number}
+     * @memberof ProposalImpact
+     */
+    seriesCount?: number;
+    /**
+     * 
+     * @type {number}
+     * @memberof ProposalImpact
+     */
+    excludedSeriesCount?: number;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof ProposalImpact
+     */
+    queries?: Array<string>;
+}
+
+
+/**
+ * @export
+ */
+export const ProposalImpactWindowDaysEnum = {
+    NUMBER_7: 7
+} as const;
+export type ProposalImpactWindowDaysEnum = typeof ProposalImpactWindowDaysEnum[keyof typeof ProposalImpactWindowDaysEnum];
+
+/**
+ * @export
+ */
+export const ProposalImpactStatusEnum = {
+    Complete: 'complete',
+    Partial: 'partial',
+    Unsupported: 'unsupported',
+    Unavailable: 'unavailable'
+} as const;
+export type ProposalImpactStatusEnum = typeof ProposalImpactStatusEnum[keyof typeof ProposalImpactStatusEnum];
+
 /**
  * 
  * @export
@@ -6478,6 +7834,49 @@ export interface RcaPatternSearchResponseDto {
     entities?: Array<EntityKeyDto>;
 }
 /**
+ * 
+ * @export
+ * @interface RelationRule
+ */
+export interface RelationRule {
+    /**
+     * 
+     * @type {string}
+     * @memberof RelationRule
+     */
+    domain?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof RelationRule
+     */
+    type?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof RelationRule
+     */
+    startEntityType?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof RelationRule
+     */
+    endEntityType?: string;
+    /**
+     * 
+     * @type {RelationRuleDefinedBy}
+     * @memberof RelationRule
+     */
+    definedBy?: RelationRuleDefinedBy;
+}
+/**
+ * @type RelationRuleDefinedBy
+ * 
+ * @export
+ */
+export type RelationRuleDefinedBy = DefinedByMetrics | DefinedByPropertyMatch;
+/**
  * Relationship rule definition between entities
  * @export
  * @interface RelationRuleDto
@@ -6519,7 +7918,59 @@ export interface RelationRuleDto {
  * Relation definition (polymorphic: METRICS or PROPERTY_MATCH)
  * @export
  */
-export type RelationRuleDtoDefinedBy = DefinedByMetricsDto | DefinedByPropertyMatchDto;
+export type RelationRuleDtoDefinedBy = { source: 'METRICS' } & DefinedByMetricsDto | { source: 'PROPERTY_MATCH' } & DefinedByPropertyMatchDto;
+/**
+ * Profile drilldown configuration data
+ * @export
+ * @interface ReorderConfigRequestDto
+ */
+export interface ReorderConfigRequestDto {
+    /**
+     * 
+     * @type {Array<ProfileConfigPriorityDto>}
+     * @memberof ReorderConfigRequestDto
+     */
+    orderedConfigs: Array<ProfileConfigPriorityDto>;
+}
+/**
+ * Log drilldown configuration priority data
+ * @export
+ * @interface ReorderLogConfigRequestDto
+ */
+export interface ReorderLogConfigRequestDto {
+    /**
+     * 
+     * @type {Array<LogConfigPriorityDto>}
+     * @memberof ReorderLogConfigRequestDto
+     */
+    orderedConfigs: Array<LogConfigPriorityDto>;
+}
+/**
+ * Metric drilldown configuration data
+ * @export
+ * @interface ReorderMetricConfigRequestDto
+ */
+export interface ReorderMetricConfigRequestDto {
+    /**
+     * 
+     * @type {Array<MetricConfigPriorityDto>}
+     * @memberof ReorderMetricConfigRequestDto
+     */
+    orderedConfigs: Array<MetricConfigPriorityDto>;
+}
+/**
+ * Trace drilldown configuration priority data
+ * @export
+ * @interface ReorderTraceConfigRequestDto
+ */
+export interface ReorderTraceConfigRequestDto {
+    /**
+     * 
+     * @type {Array<TraceConfigPriorityDto>}
+     * @memberof ReorderTraceConfigRequestDto
+     */
+    orderedConfigs: Array<TraceConfigPriorityDto>;
+}
 /**
  * 
  * @export
@@ -6649,6 +8100,55 @@ export interface RetainedLabelConfig {
      * @memberof RetainedLabelConfig
      */
     retainedLabels?: Array<string>;
+}
+/**
+ * 
+ * @export
+ * @interface RollbackDto
+ */
+export interface RollbackDto {
+    /**
+     * 
+     * @type {PrometheusRule}
+     * @memberof RollbackDto
+     */
+    previousThreshold?: PrometheusRule;
+    /**
+     * 
+     * @type {PrometheusRule}
+     * @memberof RollbackDto
+     */
+    appliedThreshold?: PrometheusRule;
+    /**
+     * 
+     * @type {Rules}
+     * @memberof RollbackDto
+     */
+    previousModel?: Rules;
+    /**
+     * 
+     * @type {Rules}
+     * @memberof RollbackDto
+     */
+    appliedModel?: Rules;
+    /**
+     * 
+     * @type {string}
+     * @memberof RollbackDto
+     */
+    capturedAt?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof RollbackDto
+     */
+    revertedAt?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof RollbackDto
+     */
+    revertedBy?: string;
 }
 /**
  * 
@@ -6796,6 +8296,49 @@ export interface RuleNamesDto {
 /**
  * 
  * @export
+ * @interface Rules
+ */
+export interface Rules {
+    /**
+     * 
+     * @type {string}
+     * @memberof Rules
+     */
+    version?: string;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof Rules
+     */
+    when?: Array<string>;
+    /**
+     * 
+     * @type {Array<Array<string>>}
+     * @memberof Rules
+     */
+    requiresOneOf?: Array<Array<string>>;
+    /**
+     * 
+     * @type {Array<EntityRule>}
+     * @memberof Rules
+     */
+    entities?: Array<EntityRule>;
+    /**
+     * 
+     * @type {Array<RelationRule>}
+     * @memberof Rules
+     */
+    relations?: Array<RelationRule>;
+    /**
+     * 
+     * @type {string}
+     * @memberof Rules
+     */
+    managedBy?: string;
+}
+/**
+ * 
+ * @export
  * @interface SampleEntityDto
  */
 export interface SampleEntityDto {
@@ -6867,6 +8410,50 @@ export interface SampleSearchResponseDto {
      * @memberof SampleSearchResponseDto
      */
     entities?: Array<SampleEntityDto>;
+}
+/**
+ * 
+ * @export
+ * @interface ScanProgressDto
+ */
+export interface ScanProgressDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScanProgressDto
+     */
+    claimToken?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ScanProgressDto
+     */
+    chatId?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ScanProgressDto
+     */
+    error?: string;
+}
+/**
+ * 
+ * @export
+ * @interface ScheduleReceiptDto
+ */
+export interface ScheduleReceiptDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof ScheduleReceiptDto
+     */
+    claimToken?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ScheduleReceiptDto
+     */
+    automationId?: string;
 }
 /**
  * 
@@ -7008,16 +8595,16 @@ export interface SearchCountRequestEntryDtoNameMatcher {
     name: string;
     /**
      * 
-     * @type {any}
-     * @memberof SearchCountRequestEntryDtoNameMatcher
-     */
-    value?: any | null;
-    /**
-     * 
      * @type {string}
      * @memberof SearchCountRequestEntryDtoNameMatcher
      */
     op: SearchCountRequestEntryDtoNameMatcherOpEnum;
+    /**
+     * 
+     * @type {any}
+     * @memberof SearchCountRequestEntryDtoNameMatcher
+     */
+    value?: any | null;
 }
 
 
@@ -7261,6 +8848,18 @@ export interface SearchRequestDto {
      * @memberof SearchRequestDto
      */
     filterCriteria?: Array<EntityMatcherDto>;
+    /**
+     * 
+     * @type {Array<EntityMatcherDto>}
+     * @memberof SearchRequestDto
+     */
+    resultFilterCriteria?: Array<EntityMatcherDto>;
+    /**
+     * Whether to enrich graph edges with measured traffic (`trafficPresent`, `callsPerMinute`). Optional; omitted or null means true. `false` skips the traffic query while the `asserts.searchOptionalTraffic` flag is enabled for the stack; edge traffic fields then keep their unmeasured defaults. Entities, insights and edges are unaffected.
+     * @type {boolean}
+     * @memberof SearchRequestDto
+     */
+    includeTraffic?: boolean;
 }
 /**
  * 
@@ -7969,6 +9568,7 @@ export const StackDatasetDtoDatasetTypeEnum = {
     Hosto11y: 'hosto11y',
     Feo11y: 'feo11y',
     Dbo11y: 'dbo11y',
+    Networko11y: 'networko11y',
     Aws: 'aws',
     Azure: 'azure',
     Gcp: 'gcp',
@@ -8204,6 +9804,18 @@ export interface StackStatusDto {
     graphInstanceCreated?: boolean;
     /**
      * 
+     * @type {boolean}
+     * @memberof StackStatusDto
+     */
+    adaptiveTracesCleanupPending?: boolean;
+    /**
+     * 
+     * @type {string}
+     * @memberof StackStatusDto
+     */
+    adaptiveTracesSetupStatus?: StackStatusDtoAdaptiveTracesSetupStatusEnum;
+    /**
+     * 
      * @type {Array<MetricSanityCheckResult>}
      * @memberof StackStatusDto
      */
@@ -8231,6 +9843,12 @@ export interface StackStatusDto {
      * @type {boolean}
      * @memberof StackStatusDto
      */
+    nativeScope?: boolean;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof StackStatusDto
+     */
     blockedOnManualIntervention?: boolean;
     /**
      * 
@@ -8245,6 +9863,18 @@ export interface StackStatusDto {
      */
     kgWriteApiEnabled?: boolean;
 }
+
+
+/**
+ * @export
+ */
+export const StackStatusDtoAdaptiveTracesSetupStatusEnum = {
+    Unknown: 'unknown',
+    Configured: 'configured',
+    SetupFailed: 'setup_failed'
+} as const;
+export type StackStatusDtoAdaptiveTracesSetupStatusEnum = typeof StackStatusDtoAdaptiveTracesSetupStatusEnum[keyof typeof StackStatusDtoAdaptiveTracesSetupStatusEnum];
+
 /**
  * 
  * @export
@@ -8289,6 +9919,31 @@ export interface StackUpdateBucketDto {
     timestamp?: string;
 }
 /**
+ * 
+ * @export
+ * @interface StaticEnrichment
+ */
+export interface StaticEnrichment {
+    /**
+     * 
+     * @type {string}
+     * @memberof StaticEnrichment
+     */
+    name?: string;
+    /**
+     * 
+     * @type {{ [key: string]: string; }}
+     * @memberof StaticEnrichment
+     */
+    scope?: { [key: string]: string; };
+    /**
+     * 
+     * @type {{ [key: string]: string; }}
+     * @memberof StaticEnrichment
+     */
+    properties?: { [key: string]: string; };
+}
+/**
  * Literal enrichment record contributed by 'enrichedStatically'. Patches an existing entity but does not create or keep it alive.
  * @export
  * @interface StaticEnrichmentDto
@@ -8310,6 +9965,31 @@ export interface StaticEnrichmentDto {
      * Literal property keys and values to patch onto the target entity
      * @type {{ [key: string]: string; }}
      * @memberof StaticEnrichmentDto
+     */
+    properties?: { [key: string]: string; };
+}
+/**
+ * 
+ * @export
+ * @interface StaticEntity
+ */
+export interface StaticEntity {
+    /**
+     * 
+     * @type {string}
+     * @memberof StaticEntity
+     */
+    name?: string;
+    /**
+     * 
+     * @type {{ [key: string]: string; }}
+     * @memberof StaticEntity
+     */
+    scope?: { [key: string]: string; };
+    /**
+     * 
+     * @type {{ [key: string]: string; }}
+     * @memberof StaticEntity
      */
     properties?: { [key: string]: string; };
 }
@@ -8711,6 +10391,25 @@ export interface TraceConfigDto {
 /**
  * 
  * @export
+ * @interface TraceConfigPriorityDto
+ */
+export interface TraceConfigPriorityDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof TraceConfigPriorityDto
+     */
+    name: string;
+    /**
+     * 
+     * @type {number}
+     * @memberof TraceConfigPriorityDto
+     */
+    priority: number;
+}
+/**
+ * 
+ * @export
  * @interface TraceDrilldownConfigDto
  */
 export interface TraceDrilldownConfigDto {
@@ -8921,16 +10620,16 @@ export interface VersionedMimirRelabelRulesPayload {
     prologue?: VersionedMimirRelabelRuleGroup;
     /**
      * 
-     * @type {Array<VersionedMimirRelabelRuleGroup>}
+     * @type {VersionedMimirRelabelRulesPayloadVendor}
      * @memberof VersionedMimirRelabelRulesPayload
      */
-    vendor?: Array<VersionedMimirRelabelRuleGroup>;
+    vendor?: VersionedMimirRelabelRulesPayloadVendor;
     /**
      * 
-     * @type {Array<VersionedMimirRelabelRuleGroup>}
+     * @type {ImmutableListVersionedMimirRelabelRuleGroup}
      * @memberof VersionedMimirRelabelRulesPayload
      */
-    base?: Array<VersionedMimirRelabelRuleGroup>;
+    base?: ImmutableListVersionedMimirRelabelRuleGroup;
     /**
      * 
      * @type {VersionedMimirRelabelRuleGroup}
@@ -8939,16 +10638,54 @@ export interface VersionedMimirRelabelRulesPayload {
     epilogue?: VersionedMimirRelabelRuleGroup;
     /**
      * 
-     * @type {Array<VersionedMimirRelabelRuleGroup>}
+     * @type {ImmutableListVersionedMimirRelabelRuleGroup}
      * @memberof VersionedMimirRelabelRulesPayload
      */
-    modelMapped?: Array<VersionedMimirRelabelRuleGroup>;
+    modelMapped?: ImmutableListVersionedMimirRelabelRuleGroup;
     /**
      * 
-     * @type {Set<string>}
+     * @type {VersionedMimirRelabelRulesPayloadBaseGroups}
      * @memberof VersionedMimirRelabelRulesPayload
      */
-    baseGroups?: Set<string>;
+    baseGroups?: VersionedMimirRelabelRulesPayloadBaseGroups;
+}
+/**
+ * 
+ * @export
+ * @interface VersionedMimirRelabelRulesPayloadBaseGroups
+ */
+export interface VersionedMimirRelabelRulesPayloadBaseGroups {
+    /**
+     * 
+     * @type {boolean}
+     * @memberof VersionedMimirRelabelRulesPayloadBaseGroups
+     */
+    empty?: boolean;
+}
+/**
+ * 
+ * @export
+ * @interface VersionedMimirRelabelRulesPayloadVendor
+ */
+export interface VersionedMimirRelabelRulesPayloadVendor {
+    /**
+     * 
+     * @type {boolean}
+     * @memberof VersionedMimirRelabelRulesPayloadVendor
+     */
+    empty?: boolean;
+    /**
+     * 
+     * @type {VersionedMimirRelabelRuleGroup}
+     * @memberof VersionedMimirRelabelRulesPayloadVendor
+     */
+    first?: VersionedMimirRelabelRuleGroup;
+    /**
+     * 
+     * @type {VersionedMimirRelabelRuleGroup}
+     * @memberof VersionedMimirRelabelRulesPayloadVendor
+     */
+    last?: VersionedMimirRelabelRuleGroup;
 }
 /**
  * 
@@ -8964,8 +10701,33 @@ export interface VersionedRulesPayload {
     version?: string;
     /**
      * 
-     * @type {Array<PrometheusRules>}
+     * @type {VersionedRulesPayloadRules}
      * @memberof VersionedRulesPayload
      */
-    rules?: Array<PrometheusRules>;
+    rules?: VersionedRulesPayloadRules;
+}
+/**
+ * 
+ * @export
+ * @interface VersionedRulesPayloadRules
+ */
+export interface VersionedRulesPayloadRules {
+    /**
+     * 
+     * @type {boolean}
+     * @memberof VersionedRulesPayloadRules
+     */
+    empty?: boolean;
+    /**
+     * 
+     * @type {PrometheusRules}
+     * @memberof VersionedRulesPayloadRules
+     */
+    first?: PrometheusRules;
+    /**
+     * 
+     * @type {PrometheusRules}
+     * @memberof VersionedRulesPayloadRules
+     */
+    last?: PrometheusRules;
 }

@@ -2,6 +2,7 @@
 .npmignore
 README.md
 package.json
+src/apis/AdaptiveTracesConfigControllerApi.ts
 src/apis/AlertConfigurationApi.ts
 src/apis/AlertEntityControllerApi.ts
 src/apis/AssertionInfoControllerApi.ts
@@ -20,10 +21,13 @@ src/apis/DrilldownConfigMigrationControllerApi.ts
 src/apis/EntityAssertionsControllerApi.ts
 src/apis/EntityAssertionsLookupControllerApi.ts
 src/apis/EntityControllerApi.ts
+src/apis/EntityDisplayNamesConfigControllerApi.ts
 src/apis/EntityKpiControllerApi.ts
+src/apis/EntityNamesControllerApi.ts
 src/apis/EntityScopeControllerApi.ts
 src/apis/EntityTypeControllerApi.ts
 src/apis/ExternalLoggingControllerApi.ts
+src/apis/GraphAgentReviewControllerApi.ts
 src/apis/GraphDisplayConfigControllerApi.ts
 src/apis/IncidentControllerApi.ts
 src/apis/KgQueryControllerApi.ts
@@ -38,6 +42,7 @@ src/apis/LogDrilldownConfigControllerApi.ts
 src/apis/MetricDrilldownConfigControllerApi.ts
 src/apis/MimirRelabelRulesConfigControllerApi.ts
 src/apis/ModelMappingControllerApi.ts
+src/apis/ModelRulePreviewControllerApi.ts
 src/apis/ModelRulesConfigurationApi.ts
 src/apis/MonitoringStatusControllerApi.ts
 src/apis/PinnedFiltersConfigControllerApi.ts

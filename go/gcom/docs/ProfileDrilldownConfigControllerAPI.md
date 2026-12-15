@@ -32,7 +32,7 @@ import (
 )
 
 func main() {
-	name := "name_example" // string | Name of the profile configuration to delete (default to "")
+	name := "name_example" // string | Name of the profile configuration to delete
 	xScopeOrgID := "2944" // string | Grafana Tenant/Stack ID (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -51,7 +51,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**name** | **string** | Name of the profile configuration to delete | [default to &quot;&quot;]
+**name** | **string** | Name of the profile configuration to delete | 
 
 ### Other Parameters
 
@@ -149,7 +149,7 @@ No authorization required
 
 ## ReorderProfileConfigPriorities
 
-> TenantProfileConfigResponseDto ReorderProfileConfigPriorities(ctx).Body(body).XScopeOrgID(xScopeOrgID).Execute()
+> TenantProfileConfigResponseDto ReorderProfileConfigPriorities(ctx).ReorderConfigRequestDto(reorderConfigRequestDto).XScopeOrgID(xScopeOrgID).Execute()
 
 Reorder profile drilldown configuration priorities
 
@@ -168,12 +168,12 @@ import (
 )
 
 func main() {
-	body := "body_example" // string | 
+	reorderConfigRequestDto := *openapiclient.NewReorderConfigRequestDto([]openapiclient.ProfileConfigPriorityDto{*openapiclient.NewProfileConfigPriorityDto("Name_example", int32(123))}) // ReorderConfigRequestDto | 
 	xScopeOrgID := "2944" // string | Grafana Tenant/Stack ID (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ProfileDrilldownConfigControllerAPI.ReorderProfileConfigPriorities(context.Background()).Body(body).XScopeOrgID(xScopeOrgID).Execute()
+	resp, r, err := apiClient.ProfileDrilldownConfigControllerAPI.ReorderProfileConfigPriorities(context.Background()).ReorderConfigRequestDto(reorderConfigRequestDto).XScopeOrgID(xScopeOrgID).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ProfileDrilldownConfigControllerAPI.ReorderProfileConfigPriorities``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -194,7 +194,7 @@ Other parameters are passed through a pointer to a apiReorderProfileConfigPriori
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **body** | **string** |  | 
+ **reorderConfigRequestDto** | [**ReorderConfigRequestDto**](ReorderConfigRequestDto.md) |  | 
  **xScopeOrgID** | **string** | Grafana Tenant/Stack ID | 
 
 ### Return type
@@ -217,7 +217,7 @@ No authorization required
 
 ## UpsertProfileDrilldownConfig
 
-> UpsertProfileDrilldownConfig(ctx).Body(body).XScopeOrgID(xScopeOrgID).Execute()
+> UpsertProfileDrilldownConfig(ctx).ProfileDrilldownConfigDto(profileDrilldownConfigDto).XScopeOrgID(xScopeOrgID).Execute()
 
 Upsert profile drilldown configuration
 
@@ -236,12 +236,12 @@ import (
 )
 
 func main() {
-	body := "body_example" // string | 
+	profileDrilldownConfigDto := *openapiclient.NewProfileDrilldownConfigDto() // ProfileDrilldownConfigDto | 
 	xScopeOrgID := "2944" // string | Grafana Tenant/Stack ID (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	r, err := apiClient.ProfileDrilldownConfigControllerAPI.UpsertProfileDrilldownConfig(context.Background()).Body(body).XScopeOrgID(xScopeOrgID).Execute()
+	r, err := apiClient.ProfileDrilldownConfigControllerAPI.UpsertProfileDrilldownConfig(context.Background()).ProfileDrilldownConfigDto(profileDrilldownConfigDto).XScopeOrgID(xScopeOrgID).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ProfileDrilldownConfigControllerAPI.UpsertProfileDrilldownConfig``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -260,7 +260,7 @@ Other parameters are passed through a pointer to a apiUpsertProfileDrilldownConf
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **body** | **string** |  | 
+ **profileDrilldownConfigDto** | [**ProfileDrilldownConfigDto**](ProfileDrilldownConfigDto.md) |  | 
  **xScopeOrgID** | **string** | Grafana Tenant/Stack ID | 
 
 ### Return type

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Groups** | Pointer to [**[]PrometheusRuleGroup**](PrometheusRuleGroup.md) |  | [optional] 
+**Groups** | Pointer to [**PrometheusRulesGroups**](PrometheusRulesGroups.md) |  | [optional] 
 **ManagedBy** | Pointer to **string** |  | [optional] 
 
 ## Methods
@@ -28,20 +28,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetGroups
 
-`func (o *PrometheusRules) GetGroups() []PrometheusRuleGroup`
+`func (o *PrometheusRules) GetGroups() PrometheusRulesGroups`
 
 GetGroups returns the Groups field if non-nil, zero value otherwise.
 
 ### GetGroupsOk
 
-`func (o *PrometheusRules) GetGroupsOk() (*[]PrometheusRuleGroup, bool)`
+`func (o *PrometheusRules) GetGroupsOk() (*PrometheusRulesGroups, bool)`
 
 GetGroupsOk returns a tuple with the Groups field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetGroups
 
-`func (o *PrometheusRules) SetGroups(v []PrometheusRuleGroup)`
+`func (o *PrometheusRules) SetGroups(v PrometheusRulesGroups)`
 
 SetGroups sets Groups field to given value.
 

@@ -30,11 +30,11 @@ import (
 )
 
 func main() {
-	namespace := "namespace_example" // string | Tenant namespace, formatted as stacks-<stackId> (default to "")
+	namespace := "namespace_example" // string | Tenant namespace, formatted as stacks-<stackId>
 	type_ := "type__example" // string | 
 	name := "name_example" // string | 
 	domain := "domain_example" // string |  (optional)
-	connectedType := "connectedType_example" // string | Restrict results to connected entities of this type (optional) (default to "")
+	connectedType := "connectedType_example" // string | Restrict results to connected entities of this type (optional)
 	limit := int32(56) // int32 |  (optional) (default to 25)
 	offset := int32(56) // int32 |  (optional) (default to 0)
 	xScopeOrgID := "2944" // string | Grafana Tenant/Stack ID (optional)
@@ -57,7 +57,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**namespace** | **string** | Tenant namespace, formatted as stacks-&lt;stackId&gt; | [default to &quot;&quot;]
+**namespace** | **string** | Tenant namespace, formatted as stacks-&lt;stackId&gt; | 
 
 ### Other Parameters
 
@@ -70,7 +70,7 @@ Name | Type | Description  | Notes
  **type_** | **string** |  | 
  **name** | **string** |  | 
  **domain** | **string** |  | 
- **connectedType** | **string** | Restrict results to connected entities of this type | [default to &quot;&quot;]
+ **connectedType** | **string** | Restrict results to connected entities of this type | 
  **limit** | **int32** |  | [default to 25]
  **offset** | **int32** |  | [default to 0]
  **xScopeOrgID** | **string** | Grafana Tenant/Stack ID | 
@@ -114,7 +114,7 @@ import (
 )
 
 func main() {
-	namespace := "namespace_example" // string | Tenant namespace, formatted as stacks-<stackId> (default to "")
+	namespace := "namespace_example" // string | Tenant namespace, formatted as stacks-<stackId>
 	type_ := "type__example" // string | 
 	name := "name_example" // string | 
 	domain := "domain_example" // string |  (optional)
@@ -138,7 +138,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**namespace** | **string** | Tenant namespace, formatted as stacks-&lt;stackId&gt; | [default to &quot;&quot;]
+**namespace** | **string** | Tenant namespace, formatted as stacks-&lt;stackId&gt; | 
 
 ### Other Parameters
 

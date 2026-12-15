@@ -3,7 +3,7 @@ Asserts, Inc
 
 Asserts Public API
 
-API version: 2026.11.17-134232
+API version: 2.236.3
 Contact: support@asserts.ai
 */
 
@@ -38,10 +38,6 @@ type _DefinedByDto DefinedByDto
 // will change when the set of required properties is changed
 func NewDefinedByDto(source string) *DefinedByDto {
 	this := DefinedByDto{}
-	var startDomain string = ""
-	this.StartDomain = &startDomain
-	var endDomain string = ""
-	this.EndDomain = &endDomain
 	this.Source = source
 	return &this
 }
@@ -51,10 +47,6 @@ func NewDefinedByDto(source string) *DefinedByDto {
 // but it doesn't guarantee that properties required by API are set
 func NewDefinedByDtoWithDefaults() *DefinedByDto {
 	this := DefinedByDto{}
-	var startDomain string = ""
-	this.StartDomain = &startDomain
-	var endDomain string = ""
-	this.EndDomain = &endDomain
 	return &this
 }
 

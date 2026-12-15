@@ -176,6 +176,12 @@ export interface ApiValidationError {
     rejectedValue?: any | null;
     /**
      * 
+     * @type {string}
+     * @memberof ApiValidationError
+     */
+    code?: string;
+    /**
+     * 
      * @type {ApiValidationErrorType}
      * @memberof ApiValidationError
      */
@@ -215,6 +221,49 @@ export interface ConnectedEntitiesResponseDto {
      * @memberof ConnectedEntitiesResponseDto
      */
     offset?: number;
+}
+/**
+ * 
+ * @export
+ * @interface EntityPatchRequestDto
+ */
+export interface EntityPatchRequestDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof EntityPatchRequestDto
+     */
+    domain: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof EntityPatchRequestDto
+     */
+    type: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof EntityPatchRequestDto
+     */
+    name: string;
+    /**
+     * Scope keys and values that, with the type, name and domain, identify the entity to patch. They must match the stored entity exactly.
+     * @type {{ [key: string]: string; }}
+     * @memberof EntityPatchRequestDto
+     */
+    scope?: { [key: string]: string; };
+    /**
+     * Properties to merge into the entity. A key that already exists is overwritten and every other stored property is kept. Values must be scalars (string, boolean, or number) or arrays of scalars; nested objects, nested arrays, and null values are rejected. A patch cannot remove a property.
+     * @type {{ [key: string]: KgPropertyValue; }}
+     * @memberof EntityPatchRequestDto
+     */
+    properties: { [key: string]: KgPropertyValue; };
+    /**
+     * Optional time-to-live in seconds. When omitted, the entity keeps its current expiry. Positive values expire the entity after that many seconds, 0 expires it immediately, and negative values mean no expiry. Accepted only for entities with _origin=api; other origins return 422.
+     * @type {number}
+     * @memberof EntityPatchRequestDto
+     */
+    ttlSeconds?: number;
 }
 /**
  * 

@@ -3,7 +3,7 @@ Asserts, Inc
 
 Asserts Public API
 
-API version: 2026.11.17-134232
+API version: 2.236.3
 Contact: support@asserts.ai
 */
 
@@ -20,15 +20,15 @@ var _ MappedNullable = &MimirRelabelRuleGroup{}
 
 // MimirRelabelRuleGroup struct for MimirRelabelRuleGroup
 type MimirRelabelRuleGroup struct {
-	Name                 *string            `json:"name,omitempty"`
-	Order                *int32             `json:"order,omitempty"`
-	Selector             *string            `json:"selector,omitempty"`
-	Dataset              *string            `json:"dataset,omitempty"`
-	Base                 *bool              `json:"base,omitempty"`
-	Rules                []MimirRelabelRule `json:"rules,omitempty"`
-	VendorLookupQuery    *string            `json:"vendor_lookup_query,omitempty"`
-	MetricRegex          []string           `json:"metric_regex,omitempty"`
-	SanityMetricRegex    []string           `json:"sanity_metric_regex,omitempty"`
+	Name                 *string                           `json:"name,omitempty"`
+	Order                *int32                            `json:"order,omitempty"`
+	Selector             *string                           `json:"selector,omitempty"`
+	Dataset              *string                           `json:"dataset,omitempty"`
+	Base                 *bool                             `json:"base,omitempty"`
+	Rules                *MimirRelabelRuleGroupRules       `json:"rules,omitempty"`
+	VendorLookupQuery    *string                           `json:"vendor_lookup_query,omitempty"`
+	MetricRegex          *MimirRelabelRuleGroupMetricRegex `json:"metric_regex,omitempty"`
+	SanityMetricRegex    *ImmutableListString              `json:"sanity_metric_regex,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -212,17 +212,17 @@ func (o *MimirRelabelRuleGroup) SetBase(v bool) {
 }
 
 // GetRules returns the Rules field value if set, zero value otherwise.
-func (o *MimirRelabelRuleGroup) GetRules() []MimirRelabelRule {
+func (o *MimirRelabelRuleGroup) GetRules() MimirRelabelRuleGroupRules {
 	if o == nil || IsNil(o.Rules) {
-		var ret []MimirRelabelRule
+		var ret MimirRelabelRuleGroupRules
 		return ret
 	}
-	return o.Rules
+	return *o.Rules
 }
 
 // GetRulesOk returns a tuple with the Rules field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *MimirRelabelRuleGroup) GetRulesOk() ([]MimirRelabelRule, bool) {
+func (o *MimirRelabelRuleGroup) GetRulesOk() (*MimirRelabelRuleGroupRules, bool) {
 	if o == nil || IsNil(o.Rules) {
 		return nil, false
 	}
@@ -238,9 +238,9 @@ func (o *MimirRelabelRuleGroup) HasRules() bool {
 	return false
 }
 
-// SetRules gets a reference to the given []MimirRelabelRule and assigns it to the Rules field.
-func (o *MimirRelabelRuleGroup) SetRules(v []MimirRelabelRule) {
-	o.Rules = v
+// SetRules gets a reference to the given MimirRelabelRuleGroupRules and assigns it to the Rules field.
+func (o *MimirRelabelRuleGroup) SetRules(v MimirRelabelRuleGroupRules) {
+	o.Rules = &v
 }
 
 // GetVendorLookupQuery returns the VendorLookupQuery field value if set, zero value otherwise.
@@ -276,17 +276,17 @@ func (o *MimirRelabelRuleGroup) SetVendorLookupQuery(v string) {
 }
 
 // GetMetricRegex returns the MetricRegex field value if set, zero value otherwise.
-func (o *MimirRelabelRuleGroup) GetMetricRegex() []string {
+func (o *MimirRelabelRuleGroup) GetMetricRegex() MimirRelabelRuleGroupMetricRegex {
 	if o == nil || IsNil(o.MetricRegex) {
-		var ret []string
+		var ret MimirRelabelRuleGroupMetricRegex
 		return ret
 	}
-	return o.MetricRegex
+	return *o.MetricRegex
 }
 
 // GetMetricRegexOk returns a tuple with the MetricRegex field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *MimirRelabelRuleGroup) GetMetricRegexOk() ([]string, bool) {
+func (o *MimirRelabelRuleGroup) GetMetricRegexOk() (*MimirRelabelRuleGroupMetricRegex, bool) {
 	if o == nil || IsNil(o.MetricRegex) {
 		return nil, false
 	}
@@ -302,23 +302,23 @@ func (o *MimirRelabelRuleGroup) HasMetricRegex() bool {
 	return false
 }
 
-// SetMetricRegex gets a reference to the given []string and assigns it to the MetricRegex field.
-func (o *MimirRelabelRuleGroup) SetMetricRegex(v []string) {
-	o.MetricRegex = v
+// SetMetricRegex gets a reference to the given MimirRelabelRuleGroupMetricRegex and assigns it to the MetricRegex field.
+func (o *MimirRelabelRuleGroup) SetMetricRegex(v MimirRelabelRuleGroupMetricRegex) {
+	o.MetricRegex = &v
 }
 
 // GetSanityMetricRegex returns the SanityMetricRegex field value if set, zero value otherwise.
-func (o *MimirRelabelRuleGroup) GetSanityMetricRegex() []string {
+func (o *MimirRelabelRuleGroup) GetSanityMetricRegex() ImmutableListString {
 	if o == nil || IsNil(o.SanityMetricRegex) {
-		var ret []string
+		var ret ImmutableListString
 		return ret
 	}
-	return o.SanityMetricRegex
+	return *o.SanityMetricRegex
 }
 
 // GetSanityMetricRegexOk returns a tuple with the SanityMetricRegex field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *MimirRelabelRuleGroup) GetSanityMetricRegexOk() ([]string, bool) {
+func (o *MimirRelabelRuleGroup) GetSanityMetricRegexOk() (*ImmutableListString, bool) {
 	if o == nil || IsNil(o.SanityMetricRegex) {
 		return nil, false
 	}
@@ -334,9 +334,9 @@ func (o *MimirRelabelRuleGroup) HasSanityMetricRegex() bool {
 	return false
 }
 
-// SetSanityMetricRegex gets a reference to the given []string and assigns it to the SanityMetricRegex field.
-func (o *MimirRelabelRuleGroup) SetSanityMetricRegex(v []string) {
-	o.SanityMetricRegex = v
+// SetSanityMetricRegex gets a reference to the given ImmutableListString and assigns it to the SanityMetricRegex field.
+func (o *MimirRelabelRuleGroup) SetSanityMetricRegex(v ImmutableListString) {
+	o.SanityMetricRegex = &v
 }
 
 func (o MimirRelabelRuleGroup) MarshalJSON() ([]byte, error) {

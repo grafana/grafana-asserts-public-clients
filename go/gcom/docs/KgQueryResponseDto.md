@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Entities** | Pointer to [**[]KgQueryEntityDto**](KgQueryEntityDto.md) |  | [optional] 
 **Total** | Pointer to **int64** |  | [optional] 
-**Truncated** | Pointer to **bool** | True while more matches exist BEYOND the returned window (offset + returned &lt; total) — page-aware, so \&quot;page until truncated is false\&quot; terminates. Describes the primary selector&#39;s match set only, never edges or expansion fan-out. | [optional] [default to false]
+**Truncated** | Pointer to **bool** | True while more matches exist BEYOND the returned window (offset + returned &lt; total) — page-aware, so \&quot;page until truncated is false\&quot; terminates. Describes the primary selector&#39;s match set only, never edges or expansion fan-out. | [optional] 
 **Pagination** | Pointer to [**PaginationDto**](PaginationDto.md) |  | [optional] 
 **GroupableProperties** | Pointer to **[]string** |  | [optional] 
 **AppliedTimeCriteria** | Pointer to [**KgTimeWindowDto**](KgTimeWindowDto.md) |  | [optional] 

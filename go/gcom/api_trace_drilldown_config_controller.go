@@ -3,7 +3,7 @@ Asserts, Inc
 
 Asserts Public API
 
-API version: 2026.11.17-134232
+API version: 2.236.3
 Contact: support@asserts.ai
 */
 
@@ -236,14 +236,14 @@ func (a *TraceDrilldownConfigControllerAPIService) GetTenantTraceConfigExecute(r
 }
 
 type ApiReorderTraceConfigPrioritiesRequest struct {
-	ctx         context.Context
-	ApiService  *TraceDrilldownConfigControllerAPIService
-	body        *string
-	xScopeOrgID *string
+	ctx                          context.Context
+	ApiService                   *TraceDrilldownConfigControllerAPIService
+	reorderTraceConfigRequestDto *ReorderTraceConfigRequestDto
+	xScopeOrgID                  *string
 }
 
-func (r ApiReorderTraceConfigPrioritiesRequest) Body(body string) ApiReorderTraceConfigPrioritiesRequest {
-	r.body = &body
+func (r ApiReorderTraceConfigPrioritiesRequest) ReorderTraceConfigRequestDto(reorderTraceConfigRequestDto ReorderTraceConfigRequestDto) ApiReorderTraceConfigPrioritiesRequest {
+	r.reorderTraceConfigRequestDto = &reorderTraceConfigRequestDto
 	return r
 }
 
@@ -293,8 +293,8 @@ func (a *TraceDrilldownConfigControllerAPIService) ReorderTraceConfigPrioritiesE
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.body == nil {
-		return localVarReturnValue, nil, reportError("body is required and must be specified")
+	if r.reorderTraceConfigRequestDto == nil {
+		return localVarReturnValue, nil, reportError("reorderTraceConfigRequestDto is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -318,7 +318,7 @@ func (a *TraceDrilldownConfigControllerAPIService) ReorderTraceConfigPrioritiesE
 		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Scope-OrgID", r.xScopeOrgID, "")
 	}
 	// body params
-	localVarPostBody = r.body
+	localVarPostBody = r.reorderTraceConfigRequestDto
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -367,14 +367,14 @@ func (a *TraceDrilldownConfigControllerAPIService) ReorderTraceConfigPrioritiesE
 }
 
 type ApiUpsertTraceDrilldownConfigRequest struct {
-	ctx         context.Context
-	ApiService  *TraceDrilldownConfigControllerAPIService
-	body        *string
-	xScopeOrgID *string
+	ctx                     context.Context
+	ApiService              *TraceDrilldownConfigControllerAPIService
+	traceDrilldownConfigDto *TraceDrilldownConfigDto
+	xScopeOrgID             *string
 }
 
-func (r ApiUpsertTraceDrilldownConfigRequest) Body(body string) ApiUpsertTraceDrilldownConfigRequest {
-	r.body = &body
+func (r ApiUpsertTraceDrilldownConfigRequest) TraceDrilldownConfigDto(traceDrilldownConfigDto TraceDrilldownConfigDto) ApiUpsertTraceDrilldownConfigRequest {
+	r.traceDrilldownConfigDto = &traceDrilldownConfigDto
 	return r
 }
 
@@ -421,8 +421,8 @@ func (a *TraceDrilldownConfigControllerAPIService) UpsertTraceDrilldownConfigExe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.body == nil {
-		return nil, reportError("body is required and must be specified")
+	if r.traceDrilldownConfigDto == nil {
+		return nil, reportError("traceDrilldownConfigDto is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -446,7 +446,7 @@ func (a *TraceDrilldownConfigControllerAPIService) UpsertTraceDrilldownConfigExe
 		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Scope-OrgID", r.xScopeOrgID, "")
 	}
 	// body params
-	localVarPostBody = r.body
+	localVarPostBody = r.traceDrilldownConfigDto
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return nil, err

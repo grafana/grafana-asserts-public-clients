@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **Type** | Pointer to **string** |  | [optional] 
 **Name** | Pointer to **string** |  | [optional] 
 **Scope** | Pointer to **map[string]string** |  | [optional] 
-**Active** | Pointer to **bool** | Whether the entity is currently active (not expired). | [optional] [default to false]
+**Active** | Pointer to **bool** | Whether the entity is currently active (not expired). | [optional] 
 **Properties** | Pointer to **map[string]interface{}** | Properties stored on the entity: scalar values (string, boolean, int64, or double) or arrays of scalars. | [optional] 
 **ConnectedTypes** | Pointer to **[]string** | Entity types this entity has at least one relationship to; useful for building follow-up /entities/connected queries. | [optional] 
 

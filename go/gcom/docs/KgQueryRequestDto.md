@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **TimeCriteria** | Pointer to [**KgTimeCriteriaDto**](KgTimeCriteriaDto.md) |  | [optional] 
 **Limit** | Pointer to **int32** | Maximum entities to return. Omitted means min(300, configured maximum). The default maximum is 2000; a tenant ceiling also applies. | [optional] 
 **Offset** | Pointer to **int32** | Rows of the ordered match to skip before the window: offset&#x3D;300, limit&#x3D;300 is the second page. Omitted means 0. Ordering is the server-fixed identity order, so the same offset means the same window on replay. Page until the response&#39;s truncated is false. Entities identical on every ordering key have no defined relative order across a page boundary. | [optional] 
-**ValidateOnly** | Pointer to **bool** | Validate and compile the request without executing it against the graph. | [optional] [default to false]
+**ValidateOnly** | Pointer to **bool** | Validate and compile the request without executing it against the graph. | [optional] 
 
 ## Methods
 

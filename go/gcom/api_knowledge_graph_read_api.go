@@ -3,7 +3,7 @@ Asserts, Inc
 
 Asserts Public API
 
-API version: 2026.11.17-134232
+API version: 2.236.3
 Contact: support@asserts.ai
 */
 
@@ -136,9 +136,6 @@ func (a *KnowledgeGraphReadAPIAPIService) LookupConnectedEntitiesExecute(r ApiLo
 	}
 	if r.connectedType != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "connected_type", r.connectedType, "")
-	} else {
-		var defaultValue string = ""
-		r.connectedType = &defaultValue
 	}
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "")

@@ -3,7 +3,7 @@ Asserts, Inc
 
 Asserts Public API
 
-API version: 2026.11.17-134232
+API version: 2.236.3
 Contact: support@asserts.ai
 */
 
@@ -20,20 +20,25 @@ var _ MappedNullable = &LlmRcaSummarySearchReqDto{}
 
 // LlmRcaSummarySearchReqDto struct for LlmRcaSummarySearchReqDto
 type LlmRcaSummarySearchReqDto struct {
-	DefinitionId                                  *int32             `json:"definitionId,omitempty"`
-	TimeCriteria                                  *TimeCriteriaDto   `json:"timeCriteria,omitempty"`
-	ScopeCriteria                                 *ScopeCriteriaDto  `json:"scopeCriteria,omitempty"`
-	PageNum                                       *int32             `json:"pageNum,omitempty"`
-	Bindings                                      map[string]string  `json:"bindings,omitempty"`
-	FilterCriteria                                []EntityMatcherDto `json:"filterCriteria,omitempty"`
-	HideAssertionsOlderThanNHours                 *int32             `json:"hideAssertionsOlderThanNHours,omitempty"`
-	AlertCategories                               []string           `json:"alertCategories,omitempty"`
-	SeverityFilter                                []string           `json:"severityFilter,omitempty"`
-	Query                                         *string            `json:"query,omitempty"`
-	CurrentWBEntityCount                          *int32             `json:"currentWBEntityCount,omitempty"`
-	HideAssertionsPresentMoreThanPercentageOfTime *int32             `json:"hideAssertionsPresentMoreThanPercentageOfTime,omitempty"`
-	IncludeSuggestions                            *bool              `json:"includeSuggestions,omitempty"`
-	IncludeRcaPatterns                            *bool              `json:"includeRcaPatterns,omitempty"`
+	DefinitionId         *int32             `json:"definitionId,omitempty"`
+	TimeCriteria         *TimeCriteriaDto   `json:"timeCriteria,omitempty"`
+	ScopeCriteria        *ScopeCriteriaDto  `json:"scopeCriteria,omitempty"`
+	PageNum              *int32             `json:"pageNum,omitempty"`
+	Bindings             map[string]string  `json:"bindings,omitempty"`
+	FilterCriteria       []EntityMatcherDto `json:"filterCriteria,omitempty"`
+	ResultFilterCriteria []EntityMatcherDto `json:"resultFilterCriteria,omitempty"`
+	// Whether to enrich graph edges with measured traffic (`trafficPresent`, `callsPerMinute`). Optional; omitted or null means true. `false` skips the traffic query while the `asserts.searchOptionalTraffic` flag is enabled for the stack; edge traffic fields then keep their unmeasured defaults. Entities, insights and edges are unaffected.
+	IncludeTraffic                                *bool    `json:"includeTraffic,omitempty"`
+	HideAssertionsOlderThanNHours                 *int32   `json:"hideAssertionsOlderThanNHours,omitempty"`
+	AlertCategories                               []string `json:"alertCategories,omitempty"`
+	SeverityFilter                                []string `json:"severityFilter,omitempty"`
+	Query                                         *string  `json:"query,omitempty"`
+	CurrentWBEntityCount                          *int32   `json:"currentWBEntityCount,omitempty"`
+	HideAssertionsPresentMoreThanPercentageOfTime *int32   `json:"hideAssertionsPresentMoreThanPercentageOfTime,omitempty"`
+	IncludeSuggestions                            *bool    `json:"includeSuggestions,omitempty"`
+	IncludeRcaPatterns                            *bool    `json:"includeRcaPatterns,omitempty"`
+	IncludeHealthStates                           *bool    `json:"includeHealthStates,omitempty"`
+	IncludeTimelineFields                         *bool    `json:"includeTimelineFields,omitempty"`
 	AdditionalProperties                          map[string]interface{}
 }
 
@@ -246,6 +251,70 @@ func (o *LlmRcaSummarySearchReqDto) HasFilterCriteria() bool {
 // SetFilterCriteria gets a reference to the given []EntityMatcherDto and assigns it to the FilterCriteria field.
 func (o *LlmRcaSummarySearchReqDto) SetFilterCriteria(v []EntityMatcherDto) {
 	o.FilterCriteria = v
+}
+
+// GetResultFilterCriteria returns the ResultFilterCriteria field value if set, zero value otherwise.
+func (o *LlmRcaSummarySearchReqDto) GetResultFilterCriteria() []EntityMatcherDto {
+	if o == nil || IsNil(o.ResultFilterCriteria) {
+		var ret []EntityMatcherDto
+		return ret
+	}
+	return o.ResultFilterCriteria
+}
+
+// GetResultFilterCriteriaOk returns a tuple with the ResultFilterCriteria field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *LlmRcaSummarySearchReqDto) GetResultFilterCriteriaOk() ([]EntityMatcherDto, bool) {
+	if o == nil || IsNil(o.ResultFilterCriteria) {
+		return nil, false
+	}
+	return o.ResultFilterCriteria, true
+}
+
+// HasResultFilterCriteria returns a boolean if a field has been set.
+func (o *LlmRcaSummarySearchReqDto) HasResultFilterCriteria() bool {
+	if o != nil && !IsNil(o.ResultFilterCriteria) {
+		return true
+	}
+
+	return false
+}
+
+// SetResultFilterCriteria gets a reference to the given []EntityMatcherDto and assigns it to the ResultFilterCriteria field.
+func (o *LlmRcaSummarySearchReqDto) SetResultFilterCriteria(v []EntityMatcherDto) {
+	o.ResultFilterCriteria = v
+}
+
+// GetIncludeTraffic returns the IncludeTraffic field value if set, zero value otherwise.
+func (o *LlmRcaSummarySearchReqDto) GetIncludeTraffic() bool {
+	if o == nil || IsNil(o.IncludeTraffic) {
+		var ret bool
+		return ret
+	}
+	return *o.IncludeTraffic
+}
+
+// GetIncludeTrafficOk returns a tuple with the IncludeTraffic field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *LlmRcaSummarySearchReqDto) GetIncludeTrafficOk() (*bool, bool) {
+	if o == nil || IsNil(o.IncludeTraffic) {
+		return nil, false
+	}
+	return o.IncludeTraffic, true
+}
+
+// HasIncludeTraffic returns a boolean if a field has been set.
+func (o *LlmRcaSummarySearchReqDto) HasIncludeTraffic() bool {
+	if o != nil && !IsNil(o.IncludeTraffic) {
+		return true
+	}
+
+	return false
+}
+
+// SetIncludeTraffic gets a reference to the given bool and assigns it to the IncludeTraffic field.
+func (o *LlmRcaSummarySearchReqDto) SetIncludeTraffic(v bool) {
+	o.IncludeTraffic = &v
 }
 
 // GetHideAssertionsOlderThanNHours returns the HideAssertionsOlderThanNHours field value if set, zero value otherwise.
@@ -504,6 +573,70 @@ func (o *LlmRcaSummarySearchReqDto) SetIncludeRcaPatterns(v bool) {
 	o.IncludeRcaPatterns = &v
 }
 
+// GetIncludeHealthStates returns the IncludeHealthStates field value if set, zero value otherwise.
+func (o *LlmRcaSummarySearchReqDto) GetIncludeHealthStates() bool {
+	if o == nil || IsNil(o.IncludeHealthStates) {
+		var ret bool
+		return ret
+	}
+	return *o.IncludeHealthStates
+}
+
+// GetIncludeHealthStatesOk returns a tuple with the IncludeHealthStates field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *LlmRcaSummarySearchReqDto) GetIncludeHealthStatesOk() (*bool, bool) {
+	if o == nil || IsNil(o.IncludeHealthStates) {
+		return nil, false
+	}
+	return o.IncludeHealthStates, true
+}
+
+// HasIncludeHealthStates returns a boolean if a field has been set.
+func (o *LlmRcaSummarySearchReqDto) HasIncludeHealthStates() bool {
+	if o != nil && !IsNil(o.IncludeHealthStates) {
+		return true
+	}
+
+	return false
+}
+
+// SetIncludeHealthStates gets a reference to the given bool and assigns it to the IncludeHealthStates field.
+func (o *LlmRcaSummarySearchReqDto) SetIncludeHealthStates(v bool) {
+	o.IncludeHealthStates = &v
+}
+
+// GetIncludeTimelineFields returns the IncludeTimelineFields field value if set, zero value otherwise.
+func (o *LlmRcaSummarySearchReqDto) GetIncludeTimelineFields() bool {
+	if o == nil || IsNil(o.IncludeTimelineFields) {
+		var ret bool
+		return ret
+	}
+	return *o.IncludeTimelineFields
+}
+
+// GetIncludeTimelineFieldsOk returns a tuple with the IncludeTimelineFields field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *LlmRcaSummarySearchReqDto) GetIncludeTimelineFieldsOk() (*bool, bool) {
+	if o == nil || IsNil(o.IncludeTimelineFields) {
+		return nil, false
+	}
+	return o.IncludeTimelineFields, true
+}
+
+// HasIncludeTimelineFields returns a boolean if a field has been set.
+func (o *LlmRcaSummarySearchReqDto) HasIncludeTimelineFields() bool {
+	if o != nil && !IsNil(o.IncludeTimelineFields) {
+		return true
+	}
+
+	return false
+}
+
+// SetIncludeTimelineFields gets a reference to the given bool and assigns it to the IncludeTimelineFields field.
+func (o *LlmRcaSummarySearchReqDto) SetIncludeTimelineFields(v bool) {
+	o.IncludeTimelineFields = &v
+}
+
 func (o LlmRcaSummarySearchReqDto) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -532,6 +665,12 @@ func (o LlmRcaSummarySearchReqDto) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.FilterCriteria) {
 		toSerialize["filterCriteria"] = o.FilterCriteria
 	}
+	if !IsNil(o.ResultFilterCriteria) {
+		toSerialize["resultFilterCriteria"] = o.ResultFilterCriteria
+	}
+	if !IsNil(o.IncludeTraffic) {
+		toSerialize["includeTraffic"] = o.IncludeTraffic
+	}
 	if !IsNil(o.HideAssertionsOlderThanNHours) {
 		toSerialize["hideAssertionsOlderThanNHours"] = o.HideAssertionsOlderThanNHours
 	}
@@ -555,6 +694,12 @@ func (o LlmRcaSummarySearchReqDto) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.IncludeRcaPatterns) {
 		toSerialize["includeRcaPatterns"] = o.IncludeRcaPatterns
+	}
+	if !IsNil(o.IncludeHealthStates) {
+		toSerialize["includeHealthStates"] = o.IncludeHealthStates
+	}
+	if !IsNil(o.IncludeTimelineFields) {
+		toSerialize["includeTimelineFields"] = o.IncludeTimelineFields
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -584,6 +729,8 @@ func (o *LlmRcaSummarySearchReqDto) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "pageNum")
 		delete(additionalProperties, "bindings")
 		delete(additionalProperties, "filterCriteria")
+		delete(additionalProperties, "resultFilterCriteria")
+		delete(additionalProperties, "includeTraffic")
 		delete(additionalProperties, "hideAssertionsOlderThanNHours")
 		delete(additionalProperties, "alertCategories")
 		delete(additionalProperties, "severityFilter")
@@ -592,6 +739,8 @@ func (o *LlmRcaSummarySearchReqDto) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "hideAssertionsPresentMoreThanPercentageOfTime")
 		delete(additionalProperties, "includeSuggestions")
 		delete(additionalProperties, "includeRcaPatterns")
+		delete(additionalProperties, "includeHealthStates")
+		delete(additionalProperties, "includeTimelineFields")
 		o.AdditionalProperties = additionalProperties
 	}
 

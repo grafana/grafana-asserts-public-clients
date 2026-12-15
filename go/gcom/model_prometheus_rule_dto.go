@@ -3,7 +3,7 @@ Asserts, Inc
 
 Asserts Public API
 
-API version: 2026.11.17-134232
+API version: 2.236.3
 Contact: support@asserts.ai
 */
 
@@ -49,13 +49,7 @@ func NewPrometheusRuleDto(expr string) *PrometheusRuleDto {
 	this := PrometheusRuleDto{}
 	var active bool = true
 	this.Active = &active
-	var record string = ""
-	this.Record = &record
-	var alert string = ""
-	this.Alert = &alert
 	this.Expr = expr
-	var for_ string = ""
-	this.For = &for_
 	return &this
 }
 
@@ -66,14 +60,6 @@ func NewPrometheusRuleDtoWithDefaults() *PrometheusRuleDto {
 	this := PrometheusRuleDto{}
 	var active bool = true
 	this.Active = &active
-	var record string = ""
-	this.Record = &record
-	var alert string = ""
-	this.Alert = &alert
-	var expr string = ""
-	this.Expr = expr
-	var for_ string = ""
-	this.For = &for_
 	return &this
 }
 

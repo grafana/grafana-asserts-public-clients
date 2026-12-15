@@ -3,7 +3,7 @@ Asserts, Inc
 
 Asserts Public API
 
-API version: 2026.11.17-134232
+API version: 2.236.3
 Contact: support@asserts.ai
 */
 
@@ -46,8 +46,6 @@ func NewStaticEnrichmentDto(name string) *StaticEnrichmentDto {
 // but it doesn't guarantee that properties required by API are set
 func NewStaticEnrichmentDtoWithDefaults() *StaticEnrichmentDto {
 	this := StaticEnrichmentDto{}
-	var name string = ""
-	this.Name = name
 	return &this
 }
 

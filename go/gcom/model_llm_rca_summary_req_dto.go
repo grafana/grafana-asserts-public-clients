@@ -3,7 +3,7 @@ Asserts, Inc
 
 Asserts Public API
 
-API version: 2026.11.17-134232
+API version: 2.236.3
 Contact: support@asserts.ai
 */
 
@@ -29,6 +29,8 @@ type LlmRcaSummaryReqDto struct {
 	HideAssertionsPresentMoreThanPercentageOfTime *int32         `json:"hideAssertionsPresentMoreThanPercentageOfTime,omitempty"`
 	IncludeSuggestions                            *bool          `json:"includeSuggestions,omitempty"`
 	IncludeRcaPatterns                            *bool          `json:"includeRcaPatterns,omitempty"`
+	IncludeHealthStates                           *bool          `json:"includeHealthStates,omitempty"`
+	IncludeTimelineFields                         *bool          `json:"includeTimelineFields,omitempty"`
 	AdditionalProperties                          map[string]interface{}
 }
 
@@ -332,6 +334,70 @@ func (o *LlmRcaSummaryReqDto) SetIncludeRcaPatterns(v bool) {
 	o.IncludeRcaPatterns = &v
 }
 
+// GetIncludeHealthStates returns the IncludeHealthStates field value if set, zero value otherwise.
+func (o *LlmRcaSummaryReqDto) GetIncludeHealthStates() bool {
+	if o == nil || IsNil(o.IncludeHealthStates) {
+		var ret bool
+		return ret
+	}
+	return *o.IncludeHealthStates
+}
+
+// GetIncludeHealthStatesOk returns a tuple with the IncludeHealthStates field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *LlmRcaSummaryReqDto) GetIncludeHealthStatesOk() (*bool, bool) {
+	if o == nil || IsNil(o.IncludeHealthStates) {
+		return nil, false
+	}
+	return o.IncludeHealthStates, true
+}
+
+// HasIncludeHealthStates returns a boolean if a field has been set.
+func (o *LlmRcaSummaryReqDto) HasIncludeHealthStates() bool {
+	if o != nil && !IsNil(o.IncludeHealthStates) {
+		return true
+	}
+
+	return false
+}
+
+// SetIncludeHealthStates gets a reference to the given bool and assigns it to the IncludeHealthStates field.
+func (o *LlmRcaSummaryReqDto) SetIncludeHealthStates(v bool) {
+	o.IncludeHealthStates = &v
+}
+
+// GetIncludeTimelineFields returns the IncludeTimelineFields field value if set, zero value otherwise.
+func (o *LlmRcaSummaryReqDto) GetIncludeTimelineFields() bool {
+	if o == nil || IsNil(o.IncludeTimelineFields) {
+		var ret bool
+		return ret
+	}
+	return *o.IncludeTimelineFields
+}
+
+// GetIncludeTimelineFieldsOk returns a tuple with the IncludeTimelineFields field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *LlmRcaSummaryReqDto) GetIncludeTimelineFieldsOk() (*bool, bool) {
+	if o == nil || IsNil(o.IncludeTimelineFields) {
+		return nil, false
+	}
+	return o.IncludeTimelineFields, true
+}
+
+// HasIncludeTimelineFields returns a boolean if a field has been set.
+func (o *LlmRcaSummaryReqDto) HasIncludeTimelineFields() bool {
+	if o != nil && !IsNil(o.IncludeTimelineFields) {
+		return true
+	}
+
+	return false
+}
+
+// SetIncludeTimelineFields gets a reference to the given bool and assigns it to the IncludeTimelineFields field.
+func (o *LlmRcaSummaryReqDto) SetIncludeTimelineFields(v bool) {
+	o.IncludeTimelineFields = &v
+}
+
 func (o LlmRcaSummaryReqDto) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -366,6 +432,12 @@ func (o LlmRcaSummaryReqDto) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.IncludeRcaPatterns) {
 		toSerialize["includeRcaPatterns"] = o.IncludeRcaPatterns
+	}
+	if !IsNil(o.IncludeHealthStates) {
+		toSerialize["includeHealthStates"] = o.IncludeHealthStates
+	}
+	if !IsNil(o.IncludeTimelineFields) {
+		toSerialize["includeTimelineFields"] = o.IncludeTimelineFields
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -406,6 +478,8 @@ func (o *LlmRcaSummaryReqDto) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "hideAssertionsPresentMoreThanPercentageOfTime")
 		delete(additionalProperties, "includeSuggestions")
 		delete(additionalProperties, "includeRcaPatterns")
+		delete(additionalProperties, "includeHealthStates")
+		delete(additionalProperties, "includeTimelineFields")
 		o.AdditionalProperties = additionalProperties
 	}
 

@@ -16,6 +16,8 @@ Method | HTTP request | Description
 
 Delete retained label config for the current tenant
 
+
+
 ### Example
 
 ```go
@@ -141,6 +143,8 @@ No authorization required
 > PutConfig(ctx).RetainedLabelConfig(retainedLabelConfig).XScopeOrgID(xScopeOrgID).Execute()
 
 Create or update retained label config for the current tenant
+
+
 
 ### Example
 

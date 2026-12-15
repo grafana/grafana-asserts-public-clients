@@ -32,7 +32,7 @@ import (
 )
 
 func main() {
-	name := "name_example" // string | Name of the trace configuration to delete (default to "")
+	name := "name_example" // string | Name of the trace configuration to delete
 	xScopeOrgID := "2944" // string | Grafana Tenant/Stack ID (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -51,7 +51,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**name** | **string** | Name of the trace configuration to delete | [default to &quot;&quot;]
+**name** | **string** | Name of the trace configuration to delete | 
 
 ### Other Parameters
 
@@ -149,7 +149,7 @@ No authorization required
 
 ## ReorderTraceConfigPriorities
 
-> TenantTraceConfigResponseDto ReorderTraceConfigPriorities(ctx).Body(body).XScopeOrgID(xScopeOrgID).Execute()
+> TenantTraceConfigResponseDto ReorderTraceConfigPriorities(ctx).ReorderTraceConfigRequestDto(reorderTraceConfigRequestDto).XScopeOrgID(xScopeOrgID).Execute()
 
 Reorder trace drilldown configuration priorities
 
@@ -168,12 +168,12 @@ import (
 )
 
 func main() {
-	body := "body_example" // string | 
+	reorderTraceConfigRequestDto := *openapiclient.NewReorderTraceConfigRequestDto([]openapiclient.TraceConfigPriorityDto{*openapiclient.NewTraceConfigPriorityDto("Name_example", int32(123))}) // ReorderTraceConfigRequestDto | 
 	xScopeOrgID := "2944" // string | Grafana Tenant/Stack ID (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.TraceDrilldownConfigControllerAPI.ReorderTraceConfigPriorities(context.Background()).Body(body).XScopeOrgID(xScopeOrgID).Execute()
+	resp, r, err := apiClient.TraceDrilldownConfigControllerAPI.ReorderTraceConfigPriorities(context.Background()).ReorderTraceConfigRequestDto(reorderTraceConfigRequestDto).XScopeOrgID(xScopeOrgID).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `TraceDrilldownConfigControllerAPI.ReorderTraceConfigPriorities``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -194,7 +194,7 @@ Other parameters are passed through a pointer to a apiReorderTraceConfigPrioriti
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **body** | **string** |  | 
+ **reorderTraceConfigRequestDto** | [**ReorderTraceConfigRequestDto**](ReorderTraceConfigRequestDto.md) |  | 
  **xScopeOrgID** | **string** | Grafana Tenant/Stack ID | 
 
 ### Return type
@@ -217,7 +217,7 @@ No authorization required
 
 ## UpsertTraceDrilldownConfig
 
-> UpsertTraceDrilldownConfig(ctx).Body(body).XScopeOrgID(xScopeOrgID).Execute()
+> UpsertTraceDrilldownConfig(ctx).TraceDrilldownConfigDto(traceDrilldownConfigDto).XScopeOrgID(xScopeOrgID).Execute()
 
 Upsert trace drilldown configuration
 
@@ -236,12 +236,12 @@ import (
 )
 
 func main() {
-	body := "body_example" // string | 
+	traceDrilldownConfigDto := *openapiclient.NewTraceDrilldownConfigDto() // TraceDrilldownConfigDto | 
 	xScopeOrgID := "2944" // string | Grafana Tenant/Stack ID (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	r, err := apiClient.TraceDrilldownConfigControllerAPI.UpsertTraceDrilldownConfig(context.Background()).Body(body).XScopeOrgID(xScopeOrgID).Execute()
+	r, err := apiClient.TraceDrilldownConfigControllerAPI.UpsertTraceDrilldownConfig(context.Background()).TraceDrilldownConfigDto(traceDrilldownConfigDto).XScopeOrgID(xScopeOrgID).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `TraceDrilldownConfigControllerAPI.UpsertTraceDrilldownConfig``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -260,7 +260,7 @@ Other parameters are passed through a pointer to a apiUpsertTraceDrilldownConfig
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **body** | **string** |  | 
+ **traceDrilldownConfigDto** | [**TraceDrilldownConfigDto**](TraceDrilldownConfigDto.md) |  | 
  **xScopeOrgID** | **string** | Grafana Tenant/Stack ID | 
 
 ### Return type

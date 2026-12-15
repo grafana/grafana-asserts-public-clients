@@ -9,10 +9,13 @@ Name | Type | Description | Notes
 **Enabled** | Pointer to **bool** |  | [optional] 
 **AlertManagerConfigured** | Pointer to **bool** |  | [optional] 
 **GraphInstanceCreated** | Pointer to **bool** |  | [optional] 
+**AdaptiveTracesCleanupPending** | Pointer to **bool** |  | [optional] 
+**AdaptiveTracesSetupStatus** | Pointer to **string** |  | [optional] 
 **SanityCheckResults** | Pointer to [**[]MetricSanityCheckResult**](MetricSanityCheckResult.md) |  | [optional] 
 **Version** | Pointer to **int32** |  | [optional] 
 **UseGrafanaManagedAlerts** | Pointer to **bool** |  | [optional] 
 **OtelNative** | Pointer to **bool** |  | [optional] 
+**NativeScope** | Pointer to **bool** |  | [optional] 
 **BlockedOnManualIntervention** | Pointer to **bool** |  | [optional] 
 **BlockedReason** | Pointer to **string** |  | [optional] 
 **KgWriteApiEnabled** | Pointer to **bool** |  | [optional] 
@@ -161,6 +164,56 @@ SetGraphInstanceCreated sets GraphInstanceCreated field to given value.
 
 HasGraphInstanceCreated returns a boolean if a field has been set.
 
+### GetAdaptiveTracesCleanupPending
+
+`func (o *StackStatusDto) GetAdaptiveTracesCleanupPending() bool`
+
+GetAdaptiveTracesCleanupPending returns the AdaptiveTracesCleanupPending field if non-nil, zero value otherwise.
+
+### GetAdaptiveTracesCleanupPendingOk
+
+`func (o *StackStatusDto) GetAdaptiveTracesCleanupPendingOk() (*bool, bool)`
+
+GetAdaptiveTracesCleanupPendingOk returns a tuple with the AdaptiveTracesCleanupPending field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAdaptiveTracesCleanupPending
+
+`func (o *StackStatusDto) SetAdaptiveTracesCleanupPending(v bool)`
+
+SetAdaptiveTracesCleanupPending sets AdaptiveTracesCleanupPending field to given value.
+
+### HasAdaptiveTracesCleanupPending
+
+`func (o *StackStatusDto) HasAdaptiveTracesCleanupPending() bool`
+
+HasAdaptiveTracesCleanupPending returns a boolean if a field has been set.
+
+### GetAdaptiveTracesSetupStatus
+
+`func (o *StackStatusDto) GetAdaptiveTracesSetupStatus() string`
+
+GetAdaptiveTracesSetupStatus returns the AdaptiveTracesSetupStatus field if non-nil, zero value otherwise.
+
+### GetAdaptiveTracesSetupStatusOk
+
+`func (o *StackStatusDto) GetAdaptiveTracesSetupStatusOk() (*string, bool)`
+
+GetAdaptiveTracesSetupStatusOk returns a tuple with the AdaptiveTracesSetupStatus field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAdaptiveTracesSetupStatus
+
+`func (o *StackStatusDto) SetAdaptiveTracesSetupStatus(v string)`
+
+SetAdaptiveTracesSetupStatus sets AdaptiveTracesSetupStatus field to given value.
+
+### HasAdaptiveTracesSetupStatus
+
+`func (o *StackStatusDto) HasAdaptiveTracesSetupStatus() bool`
+
+HasAdaptiveTracesSetupStatus returns a boolean if a field has been set.
+
 ### GetSanityCheckResults
 
 `func (o *StackStatusDto) GetSanityCheckResults() []MetricSanityCheckResult`
@@ -260,6 +313,31 @@ SetOtelNative sets OtelNative field to given value.
 `func (o *StackStatusDto) HasOtelNative() bool`
 
 HasOtelNative returns a boolean if a field has been set.
+
+### GetNativeScope
+
+`func (o *StackStatusDto) GetNativeScope() bool`
+
+GetNativeScope returns the NativeScope field if non-nil, zero value otherwise.
+
+### GetNativeScopeOk
+
+`func (o *StackStatusDto) GetNativeScopeOk() (*bool, bool)`
+
+GetNativeScopeOk returns a tuple with the NativeScope field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNativeScope
+
+`func (o *StackStatusDto) SetNativeScope(v bool)`
+
+SetNativeScope sets NativeScope field to given value.
+
+### HasNativeScope
+
+`func (o *StackStatusDto) HasNativeScope() bool`
+
+HasNativeScope returns a boolean if a field has been set.
 
 ### GetBlockedOnManualIntervention
 

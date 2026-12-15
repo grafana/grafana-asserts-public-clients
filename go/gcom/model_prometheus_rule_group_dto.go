@@ -3,7 +3,7 @@ Asserts, Inc
 
 Asserts Public API
 
-API version: 2026.11.17-134232
+API version: 2.236.3
 Contact: support@asserts.ai
 */
 
@@ -38,8 +38,6 @@ type _PrometheusRuleGroupDto PrometheusRuleGroupDto
 func NewPrometheusRuleGroupDto(name string, rules []PrometheusRuleDto) *PrometheusRuleGroupDto {
 	this := PrometheusRuleGroupDto{}
 	this.Name = name
-	var interval string = ""
-	this.Interval = &interval
 	this.Rules = rules
 	return &this
 }
@@ -49,10 +47,6 @@ func NewPrometheusRuleGroupDto(name string, rules []PrometheusRuleDto) *Promethe
 // but it doesn't guarantee that properties required by API are set
 func NewPrometheusRuleGroupDtoWithDefaults() *PrometheusRuleGroupDto {
 	this := PrometheusRuleGroupDto{}
-	var name string = ""
-	this.Name = name
-	var interval string = ""
-	this.Interval = &interval
 	return &this
 }
 

@@ -3,7 +3,7 @@ Asserts, Inc
 
 Asserts Public API
 
-API version: 2026.11.17-134232
+API version: 2.236.3
 Contact: support@asserts.ai
 */
 
@@ -20,8 +20,8 @@ var _ MappedNullable = &VersionedRulesPayload{}
 
 // VersionedRulesPayload struct for VersionedRulesPayload
 type VersionedRulesPayload struct {
-	Version              *string           `json:"version,omitempty"`
-	Rules                []PrometheusRules `json:"rules,omitempty"`
+	Version              *string                     `json:"version,omitempty"`
+	Rules                *VersionedRulesPayloadRules `json:"rules,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -77,17 +77,17 @@ func (o *VersionedRulesPayload) SetVersion(v string) {
 }
 
 // GetRules returns the Rules field value if set, zero value otherwise.
-func (o *VersionedRulesPayload) GetRules() []PrometheusRules {
+func (o *VersionedRulesPayload) GetRules() VersionedRulesPayloadRules {
 	if o == nil || IsNil(o.Rules) {
-		var ret []PrometheusRules
+		var ret VersionedRulesPayloadRules
 		return ret
 	}
-	return o.Rules
+	return *o.Rules
 }
 
 // GetRulesOk returns a tuple with the Rules field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *VersionedRulesPayload) GetRulesOk() ([]PrometheusRules, bool) {
+func (o *VersionedRulesPayload) GetRulesOk() (*VersionedRulesPayloadRules, bool) {
 	if o == nil || IsNil(o.Rules) {
 		return nil, false
 	}
@@ -103,9 +103,9 @@ func (o *VersionedRulesPayload) HasRules() bool {
 	return false
 }
 
-// SetRules gets a reference to the given []PrometheusRules and assigns it to the Rules field.
-func (o *VersionedRulesPayload) SetRules(v []PrometheusRules) {
-	o.Rules = v
+// SetRules gets a reference to the given VersionedRulesPayloadRules and assigns it to the Rules field.
+func (o *VersionedRulesPayload) SetRules(v VersionedRulesPayloadRules) {
+	o.Rules = &v
 }
 
 func (o VersionedRulesPayload) MarshalJSON() ([]byte, error) {

@@ -3,7 +3,7 @@ Asserts, Inc
 
 Asserts Public API
 
-API version: 2026.11.17-134232
+API version: 2.236.3
 Contact: support@asserts.ai
 */
 
@@ -236,14 +236,14 @@ func (a *LogDrilldownConfigControllerAPIService) GetTenantLogConfigExecute(r Api
 }
 
 type ApiReorderLogConfigPrioritiesRequest struct {
-	ctx         context.Context
-	ApiService  *LogDrilldownConfigControllerAPIService
-	body        *string
-	xScopeOrgID *string
+	ctx                        context.Context
+	ApiService                 *LogDrilldownConfigControllerAPIService
+	reorderLogConfigRequestDto *ReorderLogConfigRequestDto
+	xScopeOrgID                *string
 }
 
-func (r ApiReorderLogConfigPrioritiesRequest) Body(body string) ApiReorderLogConfigPrioritiesRequest {
-	r.body = &body
+func (r ApiReorderLogConfigPrioritiesRequest) ReorderLogConfigRequestDto(reorderLogConfigRequestDto ReorderLogConfigRequestDto) ApiReorderLogConfigPrioritiesRequest {
+	r.reorderLogConfigRequestDto = &reorderLogConfigRequestDto
 	return r
 }
 
@@ -293,8 +293,8 @@ func (a *LogDrilldownConfigControllerAPIService) ReorderLogConfigPrioritiesExecu
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.body == nil {
-		return localVarReturnValue, nil, reportError("body is required and must be specified")
+	if r.reorderLogConfigRequestDto == nil {
+		return localVarReturnValue, nil, reportError("reorderLogConfigRequestDto is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -318,7 +318,7 @@ func (a *LogDrilldownConfigControllerAPIService) ReorderLogConfigPrioritiesExecu
 		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Scope-OrgID", r.xScopeOrgID, "")
 	}
 	// body params
-	localVarPostBody = r.body
+	localVarPostBody = r.reorderLogConfigRequestDto
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -367,14 +367,14 @@ func (a *LogDrilldownConfigControllerAPIService) ReorderLogConfigPrioritiesExecu
 }
 
 type ApiUpsertLogDrilldownConfigRequest struct {
-	ctx         context.Context
-	ApiService  *LogDrilldownConfigControllerAPIService
-	body        *string
-	xScopeOrgID *string
+	ctx                   context.Context
+	ApiService            *LogDrilldownConfigControllerAPIService
+	logDrilldownConfigDto *LogDrilldownConfigDto
+	xScopeOrgID           *string
 }
 
-func (r ApiUpsertLogDrilldownConfigRequest) Body(body string) ApiUpsertLogDrilldownConfigRequest {
-	r.body = &body
+func (r ApiUpsertLogDrilldownConfigRequest) LogDrilldownConfigDto(logDrilldownConfigDto LogDrilldownConfigDto) ApiUpsertLogDrilldownConfigRequest {
+	r.logDrilldownConfigDto = &logDrilldownConfigDto
 	return r
 }
 
@@ -421,8 +421,8 @@ func (a *LogDrilldownConfigControllerAPIService) UpsertLogDrilldownConfigExecute
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.body == nil {
-		return nil, reportError("body is required and must be specified")
+	if r.logDrilldownConfigDto == nil {
+		return nil, reportError("logDrilldownConfigDto is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -446,7 +446,7 @@ func (a *LogDrilldownConfigControllerAPIService) UpsertLogDrilldownConfigExecute
 		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Scope-OrgID", r.xScopeOrgID, "")
 	}
 	// body params
-	localVarPostBody = r.body
+	localVarPostBody = r.logDrilldownConfigDto
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return nil, err

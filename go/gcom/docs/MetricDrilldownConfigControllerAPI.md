@@ -32,7 +32,7 @@ import (
 )
 
 func main() {
-	name := "name_example" // string | Name of the metric configuration to delete (default to "")
+	name := "name_example" // string | Name of the metric configuration to delete
 	xScopeOrgID := "2944" // string | Grafana Tenant/Stack ID (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -51,7 +51,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**name** | **string** | Name of the metric configuration to delete | [default to &quot;&quot;]
+**name** | **string** | Name of the metric configuration to delete | 
 
 ### Other Parameters
 
@@ -149,7 +149,7 @@ No authorization required
 
 ## ReorderMetricConfigPriorities
 
-> TenantMetricConfigResponseDto ReorderMetricConfigPriorities(ctx).Body(body).XScopeOrgID(xScopeOrgID).Execute()
+> TenantMetricConfigResponseDto ReorderMetricConfigPriorities(ctx).ReorderMetricConfigRequestDto(reorderMetricConfigRequestDto).XScopeOrgID(xScopeOrgID).Execute()
 
 Reorder metric drilldown configuration priorities
 
@@ -168,12 +168,12 @@ import (
 )
 
 func main() {
-	body := "body_example" // string | 
+	reorderMetricConfigRequestDto := *openapiclient.NewReorderMetricConfigRequestDto([]openapiclient.MetricConfigPriorityDto{*openapiclient.NewMetricConfigPriorityDto("Name_example", int32(123))}) // ReorderMetricConfigRequestDto | 
 	xScopeOrgID := "2944" // string | Grafana Tenant/Stack ID (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.MetricDrilldownConfigControllerAPI.ReorderMetricConfigPriorities(context.Background()).Body(body).XScopeOrgID(xScopeOrgID).Execute()
+	resp, r, err := apiClient.MetricDrilldownConfigControllerAPI.ReorderMetricConfigPriorities(context.Background()).ReorderMetricConfigRequestDto(reorderMetricConfigRequestDto).XScopeOrgID(xScopeOrgID).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `MetricDrilldownConfigControllerAPI.ReorderMetricConfigPriorities``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -194,7 +194,7 @@ Other parameters are passed through a pointer to a apiReorderMetricConfigPriorit
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **body** | **string** |  | 
+ **reorderMetricConfigRequestDto** | [**ReorderMetricConfigRequestDto**](ReorderMetricConfigRequestDto.md) |  | 
  **xScopeOrgID** | **string** | Grafana Tenant/Stack ID | 
 
 ### Return type
@@ -217,7 +217,7 @@ No authorization required
 
 ## UpsertMetricDrilldownConfig
 
-> UpsertMetricDrilldownConfig(ctx).Body(body).XScopeOrgID(xScopeOrgID).Execute()
+> UpsertMetricDrilldownConfig(ctx).MetricDrilldownConfigDto(metricDrilldownConfigDto).XScopeOrgID(xScopeOrgID).Execute()
 
 Upsert metric drilldown configuration
 
@@ -236,12 +236,12 @@ import (
 )
 
 func main() {
-	body := "body_example" // string | 
+	metricDrilldownConfigDto := *openapiclient.NewMetricDrilldownConfigDto() // MetricDrilldownConfigDto | 
 	xScopeOrgID := "2944" // string | Grafana Tenant/Stack ID (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	r, err := apiClient.MetricDrilldownConfigControllerAPI.UpsertMetricDrilldownConfig(context.Background()).Body(body).XScopeOrgID(xScopeOrgID).Execute()
+	r, err := apiClient.MetricDrilldownConfigControllerAPI.UpsertMetricDrilldownConfig(context.Background()).MetricDrilldownConfigDto(metricDrilldownConfigDto).XScopeOrgID(xScopeOrgID).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `MetricDrilldownConfigControllerAPI.UpsertMetricDrilldownConfig``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -260,7 +260,7 @@ Other parameters are passed through a pointer to a apiUpsertMetricDrilldownConfi
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **body** | **string** |  | 
+ **metricDrilldownConfigDto** | [**MetricDrilldownConfigDto**](MetricDrilldownConfigDto.md) |  | 
  **xScopeOrgID** | **string** | Grafana Tenant/Stack ID | 
 
 ### Return type

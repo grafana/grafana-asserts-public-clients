@@ -3,7 +3,7 @@ Asserts, Inc
 
 Asserts Public API
 
-API version: 2026.11.17-134232
+API version: 2.236.3
 Contact: support@asserts.ai
 */
 
@@ -20,13 +20,13 @@ var _ MappedNullable = &VersionedMimirRelabelRulesPayload{}
 
 // VersionedMimirRelabelRulesPayload struct for VersionedMimirRelabelRulesPayload
 type VersionedMimirRelabelRulesPayload struct {
-	Generated            *VersionedMimirRelabelRuleGroup  `json:"generated,omitempty"`
-	Prologue             *VersionedMimirRelabelRuleGroup  `json:"prologue,omitempty"`
-	Vendor               []VersionedMimirRelabelRuleGroup `json:"vendor,omitempty"`
-	Base                 []VersionedMimirRelabelRuleGroup `json:"base,omitempty"`
-	Epilogue             *VersionedMimirRelabelRuleGroup  `json:"epilogue,omitempty"`
-	ModelMapped          []VersionedMimirRelabelRuleGroup `json:"modelMapped,omitempty"`
-	BaseGroups           []string                         `json:"baseGroups,omitempty"`
+	Generated            *VersionedMimirRelabelRuleGroup              `json:"generated,omitempty"`
+	Prologue             *VersionedMimirRelabelRuleGroup              `json:"prologue,omitempty"`
+	Vendor               *VersionedMimirRelabelRulesPayloadVendor     `json:"vendor,omitempty"`
+	Base                 *ImmutableListVersionedMimirRelabelRuleGroup `json:"base,omitempty"`
+	Epilogue             *VersionedMimirRelabelRuleGroup              `json:"epilogue,omitempty"`
+	ModelMapped          *ImmutableListVersionedMimirRelabelRuleGroup `json:"modelMapped,omitempty"`
+	BaseGroups           *VersionedMimirRelabelRulesPayloadBaseGroups `json:"baseGroups,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -114,17 +114,17 @@ func (o *VersionedMimirRelabelRulesPayload) SetPrologue(v VersionedMimirRelabelR
 }
 
 // GetVendor returns the Vendor field value if set, zero value otherwise.
-func (o *VersionedMimirRelabelRulesPayload) GetVendor() []VersionedMimirRelabelRuleGroup {
+func (o *VersionedMimirRelabelRulesPayload) GetVendor() VersionedMimirRelabelRulesPayloadVendor {
 	if o == nil || IsNil(o.Vendor) {
-		var ret []VersionedMimirRelabelRuleGroup
+		var ret VersionedMimirRelabelRulesPayloadVendor
 		return ret
 	}
-	return o.Vendor
+	return *o.Vendor
 }
 
 // GetVendorOk returns a tuple with the Vendor field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *VersionedMimirRelabelRulesPayload) GetVendorOk() ([]VersionedMimirRelabelRuleGroup, bool) {
+func (o *VersionedMimirRelabelRulesPayload) GetVendorOk() (*VersionedMimirRelabelRulesPayloadVendor, bool) {
 	if o == nil || IsNil(o.Vendor) {
 		return nil, false
 	}
@@ -140,23 +140,23 @@ func (o *VersionedMimirRelabelRulesPayload) HasVendor() bool {
 	return false
 }
 
-// SetVendor gets a reference to the given []VersionedMimirRelabelRuleGroup and assigns it to the Vendor field.
-func (o *VersionedMimirRelabelRulesPayload) SetVendor(v []VersionedMimirRelabelRuleGroup) {
-	o.Vendor = v
+// SetVendor gets a reference to the given VersionedMimirRelabelRulesPayloadVendor and assigns it to the Vendor field.
+func (o *VersionedMimirRelabelRulesPayload) SetVendor(v VersionedMimirRelabelRulesPayloadVendor) {
+	o.Vendor = &v
 }
 
 // GetBase returns the Base field value if set, zero value otherwise.
-func (o *VersionedMimirRelabelRulesPayload) GetBase() []VersionedMimirRelabelRuleGroup {
+func (o *VersionedMimirRelabelRulesPayload) GetBase() ImmutableListVersionedMimirRelabelRuleGroup {
 	if o == nil || IsNil(o.Base) {
-		var ret []VersionedMimirRelabelRuleGroup
+		var ret ImmutableListVersionedMimirRelabelRuleGroup
 		return ret
 	}
-	return o.Base
+	return *o.Base
 }
 
 // GetBaseOk returns a tuple with the Base field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *VersionedMimirRelabelRulesPayload) GetBaseOk() ([]VersionedMimirRelabelRuleGroup, bool) {
+func (o *VersionedMimirRelabelRulesPayload) GetBaseOk() (*ImmutableListVersionedMimirRelabelRuleGroup, bool) {
 	if o == nil || IsNil(o.Base) {
 		return nil, false
 	}
@@ -172,9 +172,9 @@ func (o *VersionedMimirRelabelRulesPayload) HasBase() bool {
 	return false
 }
 
-// SetBase gets a reference to the given []VersionedMimirRelabelRuleGroup and assigns it to the Base field.
-func (o *VersionedMimirRelabelRulesPayload) SetBase(v []VersionedMimirRelabelRuleGroup) {
-	o.Base = v
+// SetBase gets a reference to the given ImmutableListVersionedMimirRelabelRuleGroup and assigns it to the Base field.
+func (o *VersionedMimirRelabelRulesPayload) SetBase(v ImmutableListVersionedMimirRelabelRuleGroup) {
+	o.Base = &v
 }
 
 // GetEpilogue returns the Epilogue field value if set, zero value otherwise.
@@ -210,17 +210,17 @@ func (o *VersionedMimirRelabelRulesPayload) SetEpilogue(v VersionedMimirRelabelR
 }
 
 // GetModelMapped returns the ModelMapped field value if set, zero value otherwise.
-func (o *VersionedMimirRelabelRulesPayload) GetModelMapped() []VersionedMimirRelabelRuleGroup {
+func (o *VersionedMimirRelabelRulesPayload) GetModelMapped() ImmutableListVersionedMimirRelabelRuleGroup {
 	if o == nil || IsNil(o.ModelMapped) {
-		var ret []VersionedMimirRelabelRuleGroup
+		var ret ImmutableListVersionedMimirRelabelRuleGroup
 		return ret
 	}
-	return o.ModelMapped
+	return *o.ModelMapped
 }
 
 // GetModelMappedOk returns a tuple with the ModelMapped field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *VersionedMimirRelabelRulesPayload) GetModelMappedOk() ([]VersionedMimirRelabelRuleGroup, bool) {
+func (o *VersionedMimirRelabelRulesPayload) GetModelMappedOk() (*ImmutableListVersionedMimirRelabelRuleGroup, bool) {
 	if o == nil || IsNil(o.ModelMapped) {
 		return nil, false
 	}
@@ -236,23 +236,23 @@ func (o *VersionedMimirRelabelRulesPayload) HasModelMapped() bool {
 	return false
 }
 
-// SetModelMapped gets a reference to the given []VersionedMimirRelabelRuleGroup and assigns it to the ModelMapped field.
-func (o *VersionedMimirRelabelRulesPayload) SetModelMapped(v []VersionedMimirRelabelRuleGroup) {
-	o.ModelMapped = v
+// SetModelMapped gets a reference to the given ImmutableListVersionedMimirRelabelRuleGroup and assigns it to the ModelMapped field.
+func (o *VersionedMimirRelabelRulesPayload) SetModelMapped(v ImmutableListVersionedMimirRelabelRuleGroup) {
+	o.ModelMapped = &v
 }
 
 // GetBaseGroups returns the BaseGroups field value if set, zero value otherwise.
-func (o *VersionedMimirRelabelRulesPayload) GetBaseGroups() []string {
+func (o *VersionedMimirRelabelRulesPayload) GetBaseGroups() VersionedMimirRelabelRulesPayloadBaseGroups {
 	if o == nil || IsNil(o.BaseGroups) {
-		var ret []string
+		var ret VersionedMimirRelabelRulesPayloadBaseGroups
 		return ret
 	}
-	return o.BaseGroups
+	return *o.BaseGroups
 }
 
 // GetBaseGroupsOk returns a tuple with the BaseGroups field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *VersionedMimirRelabelRulesPayload) GetBaseGroupsOk() ([]string, bool) {
+func (o *VersionedMimirRelabelRulesPayload) GetBaseGroupsOk() (*VersionedMimirRelabelRulesPayloadBaseGroups, bool) {
 	if o == nil || IsNil(o.BaseGroups) {
 		return nil, false
 	}
@@ -268,9 +268,9 @@ func (o *VersionedMimirRelabelRulesPayload) HasBaseGroups() bool {
 	return false
 }
 
-// SetBaseGroups gets a reference to the given []string and assigns it to the BaseGroups field.
-func (o *VersionedMimirRelabelRulesPayload) SetBaseGroups(v []string) {
-	o.BaseGroups = v
+// SetBaseGroups gets a reference to the given VersionedMimirRelabelRulesPayloadBaseGroups and assigns it to the BaseGroups field.
+func (o *VersionedMimirRelabelRulesPayload) SetBaseGroups(v VersionedMimirRelabelRulesPayloadBaseGroups) {
+	o.BaseGroups = &v
 }
 
 func (o VersionedMimirRelabelRulesPayload) MarshalJSON() ([]byte, error) {

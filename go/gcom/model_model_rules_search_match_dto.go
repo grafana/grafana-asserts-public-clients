@@ -3,7 +3,7 @@ Asserts, Inc
 
 Asserts Public API
 
-API version: 2026.11.17-134232
+API version: 2.236.3
 Contact: support@asserts.ai
 */
 
@@ -40,10 +40,6 @@ type _ModelRulesSearchMatchDto ModelRulesSearchMatchDto
 // will change when the set of required properties is changed
 func NewModelRulesSearchMatchDto() *ModelRulesSearchMatchDto {
 	this := ModelRulesSearchMatchDto{}
-	var fileName string = ""
-	this.FileName = &fileName
-	var source string = ""
-	this.Source = &source
 	return &this
 }
 
@@ -52,10 +48,6 @@ func NewModelRulesSearchMatchDto() *ModelRulesSearchMatchDto {
 // but it doesn't guarantee that properties required by API are set
 func NewModelRulesSearchMatchDtoWithDefaults() *ModelRulesSearchMatchDto {
 	this := ModelRulesSearchMatchDto{}
-	var fileName string = ""
-	this.FileName = &fileName
-	var source string = ""
-	this.Source = &source
 	return &this
 }
 

@@ -3,7 +3,7 @@ Asserts, Inc
 
 Asserts Public API
 
-API version: 2026.11.17-134232
+API version: 2.236.3
 Contact: support@asserts.ai
 */
 
@@ -21,19 +21,22 @@ var _ MappedNullable = &StackStatusDto{}
 
 // StackStatusDto struct for StackStatusDto
 type StackStatusDto struct {
-	Status                      *string                   `json:"status,omitempty"`
-	DisabledTime                *time.Time                `json:"disabledTime,omitempty"`
-	Enabled                     *bool                     `json:"enabled,omitempty"`
-	AlertManagerConfigured      *bool                     `json:"alertManagerConfigured,omitempty"`
-	GraphInstanceCreated        *bool                     `json:"graphInstanceCreated,omitempty"`
-	SanityCheckResults          []MetricSanityCheckResult `json:"sanityCheckResults,omitempty"`
-	Version                     *int32                    `json:"version,omitempty"`
-	UseGrafanaManagedAlerts     *bool                     `json:"useGrafanaManagedAlerts,omitempty"`
-	OtelNative                  *bool                     `json:"otelNative,omitempty"`
-	BlockedOnManualIntervention *bool                     `json:"blockedOnManualIntervention,omitempty"`
-	BlockedReason               *string                   `json:"blockedReason,omitempty"`
-	KgWriteApiEnabled           *bool                     `json:"kgWriteApiEnabled,omitempty"`
-	AdditionalProperties        map[string]interface{}
+	Status                       *string                   `json:"status,omitempty"`
+	DisabledTime                 *time.Time                `json:"disabledTime,omitempty"`
+	Enabled                      *bool                     `json:"enabled,omitempty"`
+	AlertManagerConfigured       *bool                     `json:"alertManagerConfigured,omitempty"`
+	GraphInstanceCreated         *bool                     `json:"graphInstanceCreated,omitempty"`
+	AdaptiveTracesCleanupPending *bool                     `json:"adaptiveTracesCleanupPending,omitempty"`
+	AdaptiveTracesSetupStatus    *string                   `json:"adaptiveTracesSetupStatus,omitempty"`
+	SanityCheckResults           []MetricSanityCheckResult `json:"sanityCheckResults,omitempty"`
+	Version                      *int32                    `json:"version,omitempty"`
+	UseGrafanaManagedAlerts      *bool                     `json:"useGrafanaManagedAlerts,omitempty"`
+	OtelNative                   *bool                     `json:"otelNative,omitempty"`
+	NativeScope                  *bool                     `json:"nativeScope,omitempty"`
+	BlockedOnManualIntervention  *bool                     `json:"blockedOnManualIntervention,omitempty"`
+	BlockedReason                *string                   `json:"blockedReason,omitempty"`
+	KgWriteApiEnabled            *bool                     `json:"kgWriteApiEnabled,omitempty"`
+	AdditionalProperties         map[string]interface{}
 }
 
 type _StackStatusDto StackStatusDto
@@ -215,6 +218,70 @@ func (o *StackStatusDto) SetGraphInstanceCreated(v bool) {
 	o.GraphInstanceCreated = &v
 }
 
+// GetAdaptiveTracesCleanupPending returns the AdaptiveTracesCleanupPending field value if set, zero value otherwise.
+func (o *StackStatusDto) GetAdaptiveTracesCleanupPending() bool {
+	if o == nil || IsNil(o.AdaptiveTracesCleanupPending) {
+		var ret bool
+		return ret
+	}
+	return *o.AdaptiveTracesCleanupPending
+}
+
+// GetAdaptiveTracesCleanupPendingOk returns a tuple with the AdaptiveTracesCleanupPending field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *StackStatusDto) GetAdaptiveTracesCleanupPendingOk() (*bool, bool) {
+	if o == nil || IsNil(o.AdaptiveTracesCleanupPending) {
+		return nil, false
+	}
+	return o.AdaptiveTracesCleanupPending, true
+}
+
+// HasAdaptiveTracesCleanupPending returns a boolean if a field has been set.
+func (o *StackStatusDto) HasAdaptiveTracesCleanupPending() bool {
+	if o != nil && !IsNil(o.AdaptiveTracesCleanupPending) {
+		return true
+	}
+
+	return false
+}
+
+// SetAdaptiveTracesCleanupPending gets a reference to the given bool and assigns it to the AdaptiveTracesCleanupPending field.
+func (o *StackStatusDto) SetAdaptiveTracesCleanupPending(v bool) {
+	o.AdaptiveTracesCleanupPending = &v
+}
+
+// GetAdaptiveTracesSetupStatus returns the AdaptiveTracesSetupStatus field value if set, zero value otherwise.
+func (o *StackStatusDto) GetAdaptiveTracesSetupStatus() string {
+	if o == nil || IsNil(o.AdaptiveTracesSetupStatus) {
+		var ret string
+		return ret
+	}
+	return *o.AdaptiveTracesSetupStatus
+}
+
+// GetAdaptiveTracesSetupStatusOk returns a tuple with the AdaptiveTracesSetupStatus field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *StackStatusDto) GetAdaptiveTracesSetupStatusOk() (*string, bool) {
+	if o == nil || IsNil(o.AdaptiveTracesSetupStatus) {
+		return nil, false
+	}
+	return o.AdaptiveTracesSetupStatus, true
+}
+
+// HasAdaptiveTracesSetupStatus returns a boolean if a field has been set.
+func (o *StackStatusDto) HasAdaptiveTracesSetupStatus() bool {
+	if o != nil && !IsNil(o.AdaptiveTracesSetupStatus) {
+		return true
+	}
+
+	return false
+}
+
+// SetAdaptiveTracesSetupStatus gets a reference to the given string and assigns it to the AdaptiveTracesSetupStatus field.
+func (o *StackStatusDto) SetAdaptiveTracesSetupStatus(v string) {
+	o.AdaptiveTracesSetupStatus = &v
+}
+
 // GetSanityCheckResults returns the SanityCheckResults field value if set, zero value otherwise.
 func (o *StackStatusDto) GetSanityCheckResults() []MetricSanityCheckResult {
 	if o == nil || IsNil(o.SanityCheckResults) {
@@ -343,6 +410,38 @@ func (o *StackStatusDto) SetOtelNative(v bool) {
 	o.OtelNative = &v
 }
 
+// GetNativeScope returns the NativeScope field value if set, zero value otherwise.
+func (o *StackStatusDto) GetNativeScope() bool {
+	if o == nil || IsNil(o.NativeScope) {
+		var ret bool
+		return ret
+	}
+	return *o.NativeScope
+}
+
+// GetNativeScopeOk returns a tuple with the NativeScope field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *StackStatusDto) GetNativeScopeOk() (*bool, bool) {
+	if o == nil || IsNil(o.NativeScope) {
+		return nil, false
+	}
+	return o.NativeScope, true
+}
+
+// HasNativeScope returns a boolean if a field has been set.
+func (o *StackStatusDto) HasNativeScope() bool {
+	if o != nil && !IsNil(o.NativeScope) {
+		return true
+	}
+
+	return false
+}
+
+// SetNativeScope gets a reference to the given bool and assigns it to the NativeScope field.
+func (o *StackStatusDto) SetNativeScope(v bool) {
+	o.NativeScope = &v
+}
+
 // GetBlockedOnManualIntervention returns the BlockedOnManualIntervention field value if set, zero value otherwise.
 func (o *StackStatusDto) GetBlockedOnManualIntervention() bool {
 	if o == nil || IsNil(o.BlockedOnManualIntervention) {
@@ -464,6 +563,12 @@ func (o StackStatusDto) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.GraphInstanceCreated) {
 		toSerialize["graphInstanceCreated"] = o.GraphInstanceCreated
 	}
+	if !IsNil(o.AdaptiveTracesCleanupPending) {
+		toSerialize["adaptiveTracesCleanupPending"] = o.AdaptiveTracesCleanupPending
+	}
+	if !IsNil(o.AdaptiveTracesSetupStatus) {
+		toSerialize["adaptiveTracesSetupStatus"] = o.AdaptiveTracesSetupStatus
+	}
 	if !IsNil(o.SanityCheckResults) {
 		toSerialize["sanityCheckResults"] = o.SanityCheckResults
 	}
@@ -475,6 +580,9 @@ func (o StackStatusDto) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.OtelNative) {
 		toSerialize["otelNative"] = o.OtelNative
+	}
+	if !IsNil(o.NativeScope) {
+		toSerialize["nativeScope"] = o.NativeScope
 	}
 	if !IsNil(o.BlockedOnManualIntervention) {
 		toSerialize["blockedOnManualIntervention"] = o.BlockedOnManualIntervention
@@ -512,10 +620,13 @@ func (o *StackStatusDto) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "enabled")
 		delete(additionalProperties, "alertManagerConfigured")
 		delete(additionalProperties, "graphInstanceCreated")
+		delete(additionalProperties, "adaptiveTracesCleanupPending")
+		delete(additionalProperties, "adaptiveTracesSetupStatus")
 		delete(additionalProperties, "sanityCheckResults")
 		delete(additionalProperties, "version")
 		delete(additionalProperties, "useGrafanaManagedAlerts")
 		delete(additionalProperties, "otelNative")
+		delete(additionalProperties, "nativeScope")
 		delete(additionalProperties, "blockedOnManualIntervention")
 		delete(additionalProperties, "blockedReason")
 		delete(additionalProperties, "kgWriteApiEnabled")

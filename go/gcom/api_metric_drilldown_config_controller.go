@@ -3,7 +3,7 @@ Asserts, Inc
 
 Asserts Public API
 
-API version: 2026.11.17-134232
+API version: 2.236.3
 Contact: support@asserts.ai
 */
 
@@ -236,14 +236,14 @@ func (a *MetricDrilldownConfigControllerAPIService) GetTenantMetricConfigExecute
 }
 
 type ApiReorderMetricConfigPrioritiesRequest struct {
-	ctx         context.Context
-	ApiService  *MetricDrilldownConfigControllerAPIService
-	body        *string
-	xScopeOrgID *string
+	ctx                           context.Context
+	ApiService                    *MetricDrilldownConfigControllerAPIService
+	reorderMetricConfigRequestDto *ReorderMetricConfigRequestDto
+	xScopeOrgID                   *string
 }
 
-func (r ApiReorderMetricConfigPrioritiesRequest) Body(body string) ApiReorderMetricConfigPrioritiesRequest {
-	r.body = &body
+func (r ApiReorderMetricConfigPrioritiesRequest) ReorderMetricConfigRequestDto(reorderMetricConfigRequestDto ReorderMetricConfigRequestDto) ApiReorderMetricConfigPrioritiesRequest {
+	r.reorderMetricConfigRequestDto = &reorderMetricConfigRequestDto
 	return r
 }
 
@@ -293,8 +293,8 @@ func (a *MetricDrilldownConfigControllerAPIService) ReorderMetricConfigPrioritie
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.body == nil {
-		return localVarReturnValue, nil, reportError("body is required and must be specified")
+	if r.reorderMetricConfigRequestDto == nil {
+		return localVarReturnValue, nil, reportError("reorderMetricConfigRequestDto is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -318,7 +318,7 @@ func (a *MetricDrilldownConfigControllerAPIService) ReorderMetricConfigPrioritie
 		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Scope-OrgID", r.xScopeOrgID, "")
 	}
 	// body params
-	localVarPostBody = r.body
+	localVarPostBody = r.reorderMetricConfigRequestDto
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -378,14 +378,14 @@ func (a *MetricDrilldownConfigControllerAPIService) ReorderMetricConfigPrioritie
 }
 
 type ApiUpsertMetricDrilldownConfigRequest struct {
-	ctx         context.Context
-	ApiService  *MetricDrilldownConfigControllerAPIService
-	body        *string
-	xScopeOrgID *string
+	ctx                      context.Context
+	ApiService               *MetricDrilldownConfigControllerAPIService
+	metricDrilldownConfigDto *MetricDrilldownConfigDto
+	xScopeOrgID              *string
 }
 
-func (r ApiUpsertMetricDrilldownConfigRequest) Body(body string) ApiUpsertMetricDrilldownConfigRequest {
-	r.body = &body
+func (r ApiUpsertMetricDrilldownConfigRequest) MetricDrilldownConfigDto(metricDrilldownConfigDto MetricDrilldownConfigDto) ApiUpsertMetricDrilldownConfigRequest {
+	r.metricDrilldownConfigDto = &metricDrilldownConfigDto
 	return r
 }
 
@@ -432,8 +432,8 @@ func (a *MetricDrilldownConfigControllerAPIService) UpsertMetricDrilldownConfigE
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.body == nil {
-		return nil, reportError("body is required and must be specified")
+	if r.metricDrilldownConfigDto == nil {
+		return nil, reportError("metricDrilldownConfigDto is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -457,7 +457,7 @@ func (a *MetricDrilldownConfigControllerAPIService) UpsertMetricDrilldownConfigE
 		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Scope-OrgID", r.xScopeOrgID, "")
 	}
 	// body params
-	localVarPostBody = r.body
+	localVarPostBody = r.metricDrilldownConfigDto
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return nil, err

@@ -3,7 +3,7 @@ Asserts, Inc
 
 Asserts Public API
 
-API version: 2026.11.17-134232
+API version: 2.236.3
 Contact: support@asserts.ai
 */
 
@@ -40,8 +40,6 @@ type _KgQueryRequestDto KgQueryRequestDto
 func NewKgQueryRequestDto(select_ KgSelectDto) *KgQueryRequestDto {
 	this := KgQueryRequestDto{}
 	this.Select = select_
-	var validateOnly bool = false
-	this.ValidateOnly = &validateOnly
 	return &this
 }
 
@@ -50,8 +48,6 @@ func NewKgQueryRequestDto(select_ KgSelectDto) *KgQueryRequestDto {
 // but it doesn't guarantee that properties required by API are set
 func NewKgQueryRequestDtoWithDefaults() *KgQueryRequestDto {
 	this := KgQueryRequestDto{}
-	var validateOnly bool = false
-	this.ValidateOnly = &validateOnly
 	return &this
 }
 
