@@ -2656,7 +2656,8 @@ paths:
           $ref: "#/components/parameters/TenantId"
       requestBody:
         content:
-          application/json: {}
+          application/json:
+            schema: {\$ref: '#/components/schemas/DiscoveryReport'}
         required: true
       responses:
         "200":
@@ -10783,6 +10784,92 @@ components:
       type: string
       enum:
         - PROPERTY_MATCH
+    DiscoveryReport:
+      type: object
+      required: [version, agentId, summary, suggestions]
+      oneOf:
+        - required: [claimToken]
+          not: {required: [sourceAutomationId]}
+          oneOf:
+            - required: [sourceChatId]
+            - required: [sourceAnalysisId]
+        - required: [sourceAutomationId, sourceChatId]
+          not:
+            anyOf:
+              - required: [claimToken]
+              - required: [sourceAnalysisId]
+      properties:
+        version: {\$ref: '#/components/schemas/GraphAgentDiscoveryVersion'}
+        agentId: {\$ref: '#/components/schemas/GraphAgentDiscoveryAgentId'}
+        summary: {type: string, maxLength: 4000}
+        sourceChatId: {type: string, format: uuid}
+        sourceAnalysisId: {type: string, format: uuid, description: Must equal the owned scan analysisId. Used only for SDK results without a public Assistant chat receipt.}
+        sourceAutomationId: {type: string, format: uuid}
+        claimToken: {type: string, format: uuid, writeOnly: true, description: Required for interactive reports. Use the token returned when starting the scan. Omit for automation reports.}
+        recheckedReviewIds:
+          type: array
+          maxItems: 10
+          uniqueItems: true
+          description: Expired pending recommendations explicitly reassessed with fresh evidence. In an owned one-time scan, an expired recommendation listed here but not renewed in suggestions is withdrawn. Omit IDs when evidence is unavailable. Fresh, decided, concurrent, and other-agent recommendations are never withdrawn.
+          items: {type: string, pattern: '^[a-f0-9]{64}$'}
+        suggestions: {type: array, maxItems: 10, items: {$ref: '#/components/schemas/Proposal'}}
+    Proposal:
+      type: object
+      required: [title, namespace, scope, reason, currentBehavior, proposedBehavior, tradeoff, evidence, action]
+      properties:
+        title: {type: string, maxLength: 180}
+        summary: {type: string, maxLength: 280, description: One concise action sentence with observed current and proposed values}
+        impact:
+          type: object
+          required: [windowDays, method]
+          properties:
+            baselineEpisodes: {type: integer, minimum: 0, nullable: true}
+            proposedEpisodes: {type: integer, minimum: 0, nullable: true}
+            windowDays: {type: integer, enum: [7]}
+            evidenceIndex: {type: integer, minimum: 0}
+            method: {type: string, maxLength: 1200}
+            source: {type: string, description: Server estimates use historical-replay-v1}
+            status: {type: string, enum: [complete, partial, unsupported, unavailable]}
+            measuredAt: {type: string, format: date-time}
+            windowStart: {type: string, format: date-time}
+            windowEnd: {type: string, format: date-time}
+            coverage: {type: number, minimum: 0, maximum: 1}
+            seriesCount: {type: integer, minimum: 0}
+            excludedSeriesCount: {type: integer, minimum: 0}
+            queries: {type: array, items: {type: string}}
+        namespace: {type: string, maxLength: 160}
+        scope: {type: object, additionalProperties: {type: string}}
+        reason: {type: string, maxLength: 4000}
+        currentBehavior: {type: string, maxLength: 2000}
+        proposedBehavior: {type: string, maxLength: 2000}
+        tradeoff: {type: string, maxLength: 2000}
+        evidence:
+          type: array
+          minItems: 1
+          maxItems: 10
+          items:
+            type: object
+            required: [datasourceUid, query, observedAt, result]
+            properties:
+              datasourceUid: {type: string}
+              query: {type: string, maxLength: 8000}
+              observedAt: {type: string, format: date-time}
+              result: {type: string, maxLength: 4000}
+        action:
+          type: object
+          description: Explicit threshold upsert with expected baseline, or native model YAML with its exact previous value. No arbitrary URLs or tools are accepted.
+          required: [kind]
+          properties:
+            kind: {type: string, enum: [threshold, model]}
+            category: {type: string, enum: [request, resource]}
+            rule: {type: object}
+            expectedCurrent: {type: string}
+            expectedCustom: {type: boolean}
+            ruleName: {type: string}
+            yaml: {type: string, maxLength: 50000}
+            previousYaml: {type: string, maxLength: 50000}
+    GraphAgentDiscoveryVersion: {type: integer, enum: [1]}
+    GraphAgentDiscoveryAgentId: {type: string, enum: [insights-tuning, business-insights]}
   parameters:
     TenantId:
       name: X-Scope-OrgID
