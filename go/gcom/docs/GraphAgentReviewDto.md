@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **string** |  | [optional] 
 **AgentId** | Pointer to **string** |  | [optional] 
-**Proposal** | Pointer to **interface{}** |  | [optional] 
+**Proposal** | Pointer to [**ProposalDto**](ProposalDto.md) |  | [optional] 
 **SourceChatId** | Pointer to **string** |  | [optional] 
 **SourceAutomationId** | Pointer to **string** |  | [optional] 
 **Status** | Pointer to **string** |  | [optional] 
@@ -91,20 +91,20 @@ HasAgentId returns a boolean if a field has been set.
 
 ### GetProposal
 
-`func (o *GraphAgentReviewDto) GetProposal() interface{}`
+`func (o *GraphAgentReviewDto) GetProposal() ProposalDto`
 
 GetProposal returns the Proposal field if non-nil, zero value otherwise.
 
 ### GetProposalOk
 
-`func (o *GraphAgentReviewDto) GetProposalOk() (*interface{}, bool)`
+`func (o *GraphAgentReviewDto) GetProposalOk() (*ProposalDto, bool)`
 
 GetProposalOk returns a tuple with the Proposal field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetProposal
 
-`func (o *GraphAgentReviewDto) SetProposal(v interface{})`
+`func (o *GraphAgentReviewDto) SetProposal(v ProposalDto)`
 
 SetProposal sets Proposal field to given value.
 
@@ -114,16 +114,6 @@ SetProposal sets Proposal field to given value.
 
 HasProposal returns a boolean if a field has been set.
 
-### SetProposalNil
-
-`func (o *GraphAgentReviewDto) SetProposalNil(b bool)`
-
- SetProposalNil sets the value for Proposal to be an explicit nil
-
-### UnsetProposal
-`func (o *GraphAgentReviewDto) UnsetProposal()`
-
-UnsetProposal ensures that no value is present for Proposal, not even an explicit nil
 ### GetSourceChatId
 
 `func (o *GraphAgentReviewDto) GetSourceChatId() string`

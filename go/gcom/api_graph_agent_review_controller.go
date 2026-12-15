@@ -3,7 +3,7 @@ Asserts, Inc
 
 Asserts Public API
 
-API version: 2.236.3
+API version: 2026.12.15-130515
 Contact: support@asserts.ai
 */
 
@@ -728,17 +728,11 @@ type ApiPublishRequest struct {
 	ctx             context.Context
 	ApiService      *GraphAgentReviewControllerAPIService
 	discoveryReport *DiscoveryReport
-	xGraphAgentScan *string
 	xScopeOrgID     *string
 }
 
 func (r ApiPublishRequest) DiscoveryReport(discoveryReport DiscoveryReport) ApiPublishRequest {
 	r.discoveryReport = &discoveryReport
-	return r
-}
-
-func (r ApiPublishRequest) XGraphAgentScan(xGraphAgentScan string) ApiPublishRequest {
-	r.xGraphAgentScan = &xGraphAgentScan
 	return r
 }
 
@@ -806,9 +800,6 @@ func (a *GraphAgentReviewControllerAPIService) PublishExecute(r ApiPublishReques
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	if r.xGraphAgentScan != nil {
-		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Graph-Agent-Scan", r.xGraphAgentScan, "")
 	}
 	if r.xScopeOrgID != nil {
 		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Scope-OrgID", r.xScopeOrgID, "")

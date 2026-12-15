@@ -3,7 +3,7 @@ Asserts, Inc
 
 Asserts Public API
 
-API version: 2.236.3
+API version: 2026.12.15-130515
 Contact: support@asserts.ai
 */
 
@@ -22,7 +22,7 @@ var _ MappedNullable = &GraphAgentReviewDto{}
 type GraphAgentReviewDto struct {
 	Id                   *string      `json:"id,omitempty"`
 	AgentId              *string      `json:"agentId,omitempty"`
-	Proposal             interface{}  `json:"proposal,omitempty"`
+	Proposal             *ProposalDto `json:"proposal,omitempty"`
 	SourceChatId         *string      `json:"sourceChatId,omitempty"`
 	SourceAutomationId   *string      `json:"sourceAutomationId,omitempty"`
 	Status               *string      `json:"status,omitempty"`
@@ -121,23 +121,22 @@ func (o *GraphAgentReviewDto) SetAgentId(v string) {
 	o.AgentId = &v
 }
 
-// GetProposal returns the Proposal field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GraphAgentReviewDto) GetProposal() interface{} {
-	if o == nil {
-		var ret interface{}
+// GetProposal returns the Proposal field value if set, zero value otherwise.
+func (o *GraphAgentReviewDto) GetProposal() ProposalDto {
+	if o == nil || IsNil(o.Proposal) {
+		var ret ProposalDto
 		return ret
 	}
-	return o.Proposal
+	return *o.Proposal
 }
 
 // GetProposalOk returns a tuple with the Proposal field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GraphAgentReviewDto) GetProposalOk() (*interface{}, bool) {
+func (o *GraphAgentReviewDto) GetProposalOk() (*ProposalDto, bool) {
 	if o == nil || IsNil(o.Proposal) {
 		return nil, false
 	}
-	return &o.Proposal, true
+	return o.Proposal, true
 }
 
 // HasProposal returns a boolean if a field has been set.
@@ -149,9 +148,9 @@ func (o *GraphAgentReviewDto) HasProposal() bool {
 	return false
 }
 
-// SetProposal gets a reference to the given interface{} and assigns it to the Proposal field.
-func (o *GraphAgentReviewDto) SetProposal(v interface{}) {
-	o.Proposal = v
+// SetProposal gets a reference to the given ProposalDto and assigns it to the Proposal field.
+func (o *GraphAgentReviewDto) SetProposal(v ProposalDto) {
+	o.Proposal = &v
 }
 
 // GetSourceChatId returns the SourceChatId field value if set, zero value otherwise.
@@ -554,7 +553,7 @@ func (o GraphAgentReviewDto) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.AgentId) {
 		toSerialize["agentId"] = o.AgentId
 	}
-	if o.Proposal != nil {
+	if !IsNil(o.Proposal) {
 		toSerialize["proposal"] = o.Proposal
 	}
 	if !IsNil(o.SourceChatId) {

@@ -1701,6 +1701,12 @@ export interface DecisionDto {
      * @memberof DecisionDto
      */
     mode?: string;
+    /**
+     * 
+     * @type {RevisionDto}
+     * @memberof DecisionDto
+     */
+    revision?: RevisionDto;
 }
 /**
  * 
@@ -2026,6 +2032,12 @@ export interface DiscoveryReport {
      * @memberof DiscoveryReport
      */
     sourceAutomationId?: string;
+    /**
+     * Required for interactive reports. Use the token returned when starting the scan. Omit for automation reports.
+     * @type {string}
+     * @memberof DiscoveryReport
+     */
+    claimToken?: string;
     /**
      * Expired pending recommendations explicitly reassessed with fresh evidence. In an owned one-time scan, an expired recommendation listed here but not renewed in suggestions is withdrawn. Omit IDs when evidence is unavailable. Fresh, decided, concurrent, and other-agent recommendations are never withdrawn.
      * @type {Set<string>}
@@ -2830,6 +2842,30 @@ export interface EntityNamesDto {
      * @memberof EntityNamesDto
      */
     domainIndex: Array<number>;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof EntityNamesDto
+     */
+    otelNamespaces: Array<string>;
+    /**
+     * 
+     * @type {Array<number>}
+     * @memberof EntityNamesDto
+     */
+    otelNamespaceIndex: Array<number>;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof EntityNamesDto
+     */
+    tooLarge?: boolean;
+    /**
+     * 
+     * @type {number}
+     * @memberof EntityNamesDto
+     */
+    rowCount?: number;
 }
 /**
  * 
@@ -3431,6 +3467,37 @@ export interface EnvironmentDto {
 /**
  * 
  * @export
+ * @interface EvidenceDto
+ */
+export interface EvidenceDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof EvidenceDto
+     */
+    datasourceUid?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof EvidenceDto
+     */
+    query?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof EvidenceDto
+     */
+    observedAt?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof EvidenceDto
+     */
+    result?: string;
+}
+/**
+ * 
+ * @export
  * @interface ExternalLoggingRequestDto
  */
 export interface ExternalLoggingRequestDto {
@@ -3526,10 +3593,10 @@ export interface GraphAgentReviewDto {
     agentId?: string;
     /**
      * 
-     * @type {any}
+     * @type {ProposalDto}
      * @memberof GraphAgentReviewDto
      */
-    proposal?: any | null;
+    proposal?: ProposalDto;
     /**
      * 
      * @type {string}
@@ -4122,6 +4189,97 @@ export interface ImmutableMapStringString {
      * @memberof ImmutableMapStringString
      */
     empty?: boolean;
+}
+/**
+ * 
+ * @export
+ * @interface ImpactDto
+ */
+export interface ImpactDto {
+    /**
+     * 
+     * @type {number}
+     * @memberof ImpactDto
+     */
+    baselineEpisodes?: number;
+    /**
+     * 
+     * @type {number}
+     * @memberof ImpactDto
+     */
+    proposedEpisodes?: number;
+    /**
+     * 
+     * @type {number}
+     * @memberof ImpactDto
+     */
+    windowDays?: number;
+    /**
+     * 
+     * @type {number}
+     * @memberof ImpactDto
+     */
+    evidenceIndex?: number;
+    /**
+     * 
+     * @type {string}
+     * @memberof ImpactDto
+     */
+    method?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ImpactDto
+     */
+    source?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ImpactDto
+     */
+    status?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ImpactDto
+     */
+    measuredAt?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ImpactDto
+     */
+    windowStart?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ImpactDto
+     */
+    windowEnd?: string;
+    /**
+     * 
+     * @type {number}
+     * @memberof ImpactDto
+     */
+    coverage?: number;
+    /**
+     * 
+     * @type {number}
+     * @memberof ImpactDto
+     */
+    seriesCount?: number;
+    /**
+     * 
+     * @type {number}
+     * @memberof ImpactDto
+     */
+    excludedSeriesCount?: number;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof ImpactDto
+     */
+    queries?: Array<string>;
 }
 /**
  * 
@@ -7588,6 +7746,79 @@ export type ProposalActionCategoryEnum = typeof ProposalActionCategoryEnum[keyof
 /**
  * 
  * @export
+ * @interface ProposalDto
+ */
+export interface ProposalDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof ProposalDto
+     */
+    title?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProposalDto
+     */
+    namespace?: string;
+    /**
+     * 
+     * @type {{ [key: string]: string; }}
+     * @memberof ProposalDto
+     */
+    scope?: { [key: string]: string; };
+    /**
+     * 
+     * @type {string}
+     * @memberof ProposalDto
+     */
+    reason?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProposalDto
+     */
+    currentBehavior?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProposalDto
+     */
+    proposedBehavior?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProposalDto
+     */
+    tradeoff?: string;
+    /**
+     * 
+     * @type {Array<EvidenceDto>}
+     * @memberof ProposalDto
+     */
+    evidence?: Array<EvidenceDto>;
+    /**
+     * 
+     * @type {any}
+     * @memberof ProposalDto
+     */
+    action?: any | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProposalDto
+     */
+    summary?: string;
+    /**
+     * 
+     * @type {ImpactDto}
+     * @memberof ProposalDto
+     */
+    impact?: ImpactDto;
+}
+/**
+ * 
+ * @export
  * @interface ProposalEvidenceInner
  */
 export interface ProposalEvidenceInner {
@@ -8104,6 +8335,31 @@ export interface RetainedLabelConfig {
 /**
  * 
  * @export
+ * @interface RevisionDto
+ */
+export interface RevisionDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof RevisionDto
+     */
+    createdAt?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof RevisionDto
+     */
+    sourceChatId?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof RevisionDto
+     */
+    sourceAnalysisId?: string;
+}
+/**
+ * 
+ * @export
  * @interface RollbackDto
  */
 export interface RollbackDto {
@@ -8149,6 +8405,12 @@ export interface RollbackDto {
      * @memberof RollbackDto
      */
     revertedBy?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof RollbackDto
+     */
+    nativeAppliedAt?: string;
 }
 /**
  * 

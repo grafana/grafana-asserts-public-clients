@@ -7,7 +7,7 @@ info:
   description: Asserts Public API
   termsOfService: https://www.asserts.ai/terms-of-service
   title: "Asserts, Inc"
-  version: 2.236.3
+  version: 2026.12.15-130515
 servers:
 - description: Generated server url
   url: http://localhost:8030
@@ -2621,13 +2621,6 @@ paths:
     post:
       operationId: publish
       parameters:
-      - explode: false
-        in: header
-        name: X-Graph-Agent-Scan
-        required: false
-        schema:
-          type: string
-        style: simple
       - $ref: '#/components/parameters/TenantId'
       requestBody:
         content:
@@ -12554,7 +12547,6 @@ components:
           additionalProperties:
             items:
               type: string
-    ProposalDto: {}
     DefinedBy:
       discriminator:
         propertyName: source
@@ -12738,9 +12730,60 @@ components:
           type: array
         effectiveDomain:
           type: string
+    EvidenceDto:
+      example:
+        result: result
+        observedAt: observedAt
+        query: query
+        datasourceUid: datasourceUid
+      properties:
+        datasourceUid:
+          type: string
+        query:
+          type: string
+        observedAt:
+          type: string
+        result:
+          type: string
     GraphAgentReviewDto:
       example:
-        proposal: ""
+        proposal:
+          summary: summary
+          reason: reason
+          evidence:
+          - result: result
+            observedAt: observedAt
+            query: query
+            datasourceUid: datasourceUid
+          - result: result
+            observedAt: observedAt
+            query: query
+            datasourceUid: datasourceUid
+          scope:
+            key: scope
+          impact:
+            coverage: 5.637376656633329
+            proposedEpisodes: 6
+            method: method
+            windowStart: windowStart
+            baselineEpisodes: 0
+            source: source
+            queries:
+            - queries
+            - queries
+            excludedSeriesCount: 7
+            evidenceIndex: 5
+            measuredAt: measuredAt
+            seriesCount: 2
+            windowDays: 1
+            windowEnd: windowEnd
+            status: status
+          namespace: namespace
+          action: ""
+          currentBehavior: currentBehavior
+          title: title
+          proposedBehavior: proposedBehavior
+          tradeoff: tradeoff
         rollback:
           appliedThreshold:
             alert: alert
@@ -12971,6 +13014,7 @@ components:
             - when
             - when
           revertedAt: revertedAt
+          nativeAppliedAt: nativeAppliedAt
           previousThreshold:
             alert: alert
             record: record
@@ -13217,7 +13261,8 @@ components:
           type: string
         agentId:
           type: string
-        proposal: {}
+        proposal:
+          $ref: '#/components/schemas/ProposalDto'
         sourceChatId:
           type: string
         sourceAutomationId:
@@ -13242,6 +13287,62 @@ components:
           $ref: '#/components/schemas/RollbackDto'
         sourceAnalysisId:
           type: string
+    ImpactDto:
+      example:
+        coverage: 5.637376656633329
+        proposedEpisodes: 6
+        method: method
+        windowStart: windowStart
+        baselineEpisodes: 0
+        source: source
+        queries:
+        - queries
+        - queries
+        excludedSeriesCount: 7
+        evidenceIndex: 5
+        measuredAt: measuredAt
+        seriesCount: 2
+        windowDays: 1
+        windowEnd: windowEnd
+        status: status
+      properties:
+        baselineEpisodes:
+          format: int32
+          type: integer
+        proposedEpisodes:
+          format: int32
+          type: integer
+        windowDays:
+          format: int32
+          type: integer
+        evidenceIndex:
+          format: int32
+          type: integer
+        method:
+          type: string
+        source:
+          type: string
+        status:
+          type: string
+        measuredAt:
+          type: string
+        windowStart:
+          type: string
+        windowEnd:
+          type: string
+        coverage:
+          format: double
+          type: number
+        seriesCount:
+          format: int32
+          type: integer
+        excludedSeriesCount:
+          format: int32
+          type: integer
+        queries:
+          items:
+            type: string
+          type: array
     PropertyRule:
       example:
         labelValues:
@@ -13267,6 +13368,69 @@ components:
           type: boolean
         preserveInstancePort:
           type: boolean
+    ProposalDto:
+      example:
+        summary: summary
+        reason: reason
+        evidence:
+        - result: result
+          observedAt: observedAt
+          query: query
+          datasourceUid: datasourceUid
+        - result: result
+          observedAt: observedAt
+          query: query
+          datasourceUid: datasourceUid
+        scope:
+          key: scope
+        impact:
+          coverage: 5.637376656633329
+          proposedEpisodes: 6
+          method: method
+          windowStart: windowStart
+          baselineEpisodes: 0
+          source: source
+          queries:
+          - queries
+          - queries
+          excludedSeriesCount: 7
+          evidenceIndex: 5
+          measuredAt: measuredAt
+          seriesCount: 2
+          windowDays: 1
+          windowEnd: windowEnd
+          status: status
+        namespace: namespace
+        action: ""
+        currentBehavior: currentBehavior
+        title: title
+        proposedBehavior: proposedBehavior
+        tradeoff: tradeoff
+      properties:
+        title:
+          type: string
+        namespace:
+          type: string
+        scope:
+          additionalProperties:
+            type: string
+        reason:
+          type: string
+        currentBehavior:
+          type: string
+        proposedBehavior:
+          type: string
+        tradeoff:
+          type: string
+        evidence:
+          items:
+            $ref: '#/components/schemas/EvidenceDto'
+          type: array
+        action: {}
+        summary:
+          type: string
+        impact:
+          $ref: '#/components/schemas/ImpactDto'
     RelationRule:
       example:
         startEntityType: startEntityType
@@ -13527,6 +13691,7 @@ components:
           - when
           - when
         revertedAt: revertedAt
+        nativeAppliedAt: nativeAppliedAt
         previousThreshold:
           alert: alert
           record: record
@@ -13769,6 +13934,8 @@ components:
         revertedAt:
           type: string
         revertedBy:
+          type: string
+        nativeAppliedAt:
           type: string
     Rules:
       example:
@@ -14045,16 +14212,70 @@ components:
       example:
         mode: mode
         decision: decision
+        revision:
+          createdAt: createdAt
+          sourceChatId: sourceChatId
+          sourceAnalysisId: sourceAnalysisId
       properties:
         decision:
           type: string
         mode:
           type: string
+        revision:
+          $ref: '#/components/schemas/RevisionDto'
+    RevisionDto:
+      example:
+        createdAt: createdAt
+        sourceChatId: sourceChatId
+        sourceAnalysisId: sourceAnalysisId
+      properties:
+        createdAt:
+          type: string
+        sourceChatId:
+          type: string
+        sourceAnalysisId:
+          type: string
     ClaimDto:
       example:
         claimToken: claimToken
         review:
-          proposal: ""
+          proposal:
+            summary: summary
+            reason: reason
+            evidence:
+            - result: result
+              observedAt: observedAt
+              query: query
+              datasourceUid: datasourceUid
+            - result: result
+              observedAt: observedAt
+              query: query
+              datasourceUid: datasourceUid
+            scope:
+              key: scope
+            impact:
+              coverage: 5.637376656633329
+              proposedEpisodes: 6
+              method: method
+              windowStart: windowStart
+              baselineEpisodes: 0
+              source: source
+              queries:
+              - queries
+              - queries
+              excludedSeriesCount: 7
+              evidenceIndex: 5
+              measuredAt: measuredAt
+              seriesCount: 2
+              windowDays: 1
+              windowEnd: windowEnd
+              status: status
+            namespace: namespace
+            action: ""
+            currentBehavior: currentBehavior
+            title: title
+            proposedBehavior: proposedBehavior
+            tradeoff: tradeoff
           rollback:
             appliedThreshold:
               alert: alert
@@ -14285,6 +14506,7 @@ components:
               - when
               - when
             revertedAt: revertedAt
+            nativeAppliedAt: nativeAppliedAt
             previousThreshold:
               alert: alert
               record: record
@@ -18657,9 +18879,13 @@ components:
         domainIndex:
         - 1
         - 1
+        otelNamespaces:
+        - otelNamespaces
+        - otelNamespaces
         names:
         - names
         - names
+        tooLarge: true
         entityType: entityType
         generatedAt: 0
         domains:
@@ -18668,6 +18894,10 @@ components:
         scopes:
         - key: scopes
         - key: scopes
+        otelNamespaceIndex:
+        - 5
+        - 5
+        rowCount: 5
         scopeIndex:
         - 6
         - 6
@@ -18700,12 +18930,28 @@ components:
             format: int32
             type: integer
           type: array
+        otelNamespaces:
+          items:
+            type: string
+          type: array
+        otelNamespaceIndex:
+          items:
+            format: int32
+            type: integer
+          type: array
+        tooLarge:
+          type: boolean
+        rowCount:
+          format: int64
+          type: integer
       required:
       - domainIndex
       - domains
       - entityType
       - generatedAt
       - names
+      - otelNamespaceIndex
+      - otelNamespaces
       - scopeIndex
       - scopes
     EntityEventsDto:
@@ -19901,6 +20147,7 @@ components:
       example:
         summary: summary
         agentId: insights-tuning
+        claimToken: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
         sourceChatId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
         sourceAutomationId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
         suggestions:
@@ -20213,6 +20460,12 @@ components:
         sourceAutomationId:
           format: uuid
           type: string
+        claimToken:
+          description: Required for interactive reports. Use the token returned when
+            starting the scan. Omit for automation reports.
+          format: uuid
+          type: string
+          writeOnly: true
         recheckedReviewIds:
           description: "Expired pending recommendations explicitly reassessed with\
             \ fresh evidence. In an owned one-time scan, an expired recommendation\

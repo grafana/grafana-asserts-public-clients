@@ -3,7 +3,7 @@ Asserts, Inc
 
 Asserts Public API
 
-API version: 2.236.3
+API version: 2026.12.15-130515
 Contact: support@asserts.ai
 */
 
@@ -27,6 +27,7 @@ type RollbackDto struct {
 	CapturedAt           *string         `json:"capturedAt,omitempty"`
 	RevertedAt           *string         `json:"revertedAt,omitempty"`
 	RevertedBy           *string         `json:"revertedBy,omitempty"`
+	NativeAppliedAt      *string         `json:"nativeAppliedAt,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -273,6 +274,38 @@ func (o *RollbackDto) SetRevertedBy(v string) {
 	o.RevertedBy = &v
 }
 
+// GetNativeAppliedAt returns the NativeAppliedAt field value if set, zero value otherwise.
+func (o *RollbackDto) GetNativeAppliedAt() string {
+	if o == nil || IsNil(o.NativeAppliedAt) {
+		var ret string
+		return ret
+	}
+	return *o.NativeAppliedAt
+}
+
+// GetNativeAppliedAtOk returns a tuple with the NativeAppliedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RollbackDto) GetNativeAppliedAtOk() (*string, bool) {
+	if o == nil || IsNil(o.NativeAppliedAt) {
+		return nil, false
+	}
+	return o.NativeAppliedAt, true
+}
+
+// HasNativeAppliedAt returns a boolean if a field has been set.
+func (o *RollbackDto) HasNativeAppliedAt() bool {
+	if o != nil && !IsNil(o.NativeAppliedAt) {
+		return true
+	}
+
+	return false
+}
+
+// SetNativeAppliedAt gets a reference to the given string and assigns it to the NativeAppliedAt field.
+func (o *RollbackDto) SetNativeAppliedAt(v string) {
+	o.NativeAppliedAt = &v
+}
+
 func (o RollbackDto) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -304,6 +337,9 @@ func (o RollbackDto) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.RevertedBy) {
 		toSerialize["revertedBy"] = o.RevertedBy
 	}
+	if !IsNil(o.NativeAppliedAt) {
+		toSerialize["nativeAppliedAt"] = o.NativeAppliedAt
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -333,6 +369,7 @@ func (o *RollbackDto) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "capturedAt")
 		delete(additionalProperties, "revertedAt")
 		delete(additionalProperties, "revertedBy")
+		delete(additionalProperties, "nativeAppliedAt")
 		o.AdditionalProperties = additionalProperties
 	}
 
